@@ -1,4 +1,5 @@
 .DS_Store
 node_modules/
 .firestore-backup-campaigns-*.json
+.firestore-backup-underground-*.json
 .firestore-backup-zaro-*.tar.gz

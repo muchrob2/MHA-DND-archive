@@ -51,7 +51,13 @@ const FACTIONS = [
     public_awareness: 'Known locally as a street gang. The Heat track measures how much attention the class have drawn to themselves.',
     tier_introduced: 1,
     colour: '#E8E8E8',
-    members: ['byakko_stray', 'byakko_claw', 'byakko_fang', 'byakko_stripe', 'byakko_hazama', 'byakko_okita', 'byakko_domeki', 'byakko_saeki', 'byakko_ibuki', 'byakko_tsuru', 'byakko_kuze', 'byakko_hojo', 'byakko_genda', 'byakko_koga', 'byakko_hakuro'],
+    members: ['byakko_stray', 'byakko_claw', 'byakko_fang', 'byakko_stripe',
+      'byakko_hazama', 'byakko_okita', 'byakko_domeki', 'byakko_saeki', 'byakko_ibuki', 'byakko_tsuru',
+      'byakko_kuze', 'byakko_hojo', 'byakko_genda', 'byakko_koga', 'byakko_hakuro',
+      // the middle ranks, from "Byakko — the middle ranks, and who holds what"
+      'byakko_nagira_pylon', 'byakko_tobe_tally', 'byakko_okawachi_dropkick',
+      'byakko_murase_nettle', 'byakko_yanagi_halfstep', 'byakko_imai_sandbag',
+      'byakko_kono_hinge', 'byakko_fukami_ladder', 'byakko_sawaguchi_quiet', 'byakko_amano_footnote'],
   },
   {
     id: 'scarlet-legion',
@@ -61,7 +67,9 @@ const FACTIONS = [
     public_awareness: 'None. On paper they are old-money foreigners with no quirks.',
     tier_introduced: 3,
     colour: '#B3202C',
-    members: ['legion_thrall', 'legion_legionary', 'legion_mina', 'legion_grau', 'legion_akabane'],
+    members: ['legion_thrall', 'legion_legionary', 'legion_mina', 'legion_grau', 'legion_akabane',
+      // the rest of the order
+      'legion_oda', 'legion_tokumaru', 'legion_makise', 'legion_hisakawa', 'legion_takeda_isami'],
   },
   {
     id: 'astral-court',
@@ -71,7 +79,9 @@ const FACTIONS = [
     public_awareness: 'None. They are registered Quirkless and proud of it, and one of them teaches English at U.A.',
     tier_introduced: 3,
     colour: '#E8A020',
-    members: ['court_initiate', 'court_kaito', 'court_hinata', 'court_saotome'],
+    members: ['court_initiate', 'court_kaito', 'court_hinata', 'court_saotome',
+      // one at every rung
+      'court_shiba', 'court_tomioka', 'court_fuse', 'court_kanzaki', 'court_arimura', 'court_umezawa'],
   },
   {
     id: 'kuroshiki',
@@ -81,7 +91,34 @@ const FACTIONS = [
     public_awareness: 'None. They hide their work behind Veils that cameras cannot see through, and on the registry sorcerers are Quirkless or claim small, dull quirks.',
     tier_introduced: 3,
     colour: '#2E2A33',
-    members: ['kuro_tsubaki', 'kuro_ichiro', 'kuro_shirasagi', 'kegare_grade4', 'kegare_grade2', 'kegare_rollcall'],
+    members: ['kuro_tsubaki', 'kuro_ichiro', 'kuro_shirasagi', 'kegare_grade4', 'kegare_grade2', 'kegare_rollcall',
+      // the three houses, name by name
+      'kuro_otomo', 'kuro_hiba', 'kuro_akitsu', 'kuro_fuyuki', 'kuro_nunome', 'kuro_mibu_kanae', 'kuro_tachibana'],
+  },
+  {
+    id: 'the-ledger',
+    name: 'The Ledger',
+    description: 'A department. It has collected the dead of this city since the Heian court first wrote a date next to a name, and it does the work the way any department does: in rounds, on a schedule, with forms, in black uniforms, politely. Its establishment was set at four hundred wardens in 1869 and has never been revised, so the city is in arrears — and a thing left uncollected goes wrong.',
+    structure: 'Runner, Clerk, Hand, Desk — one of the Thirteen — and the First Desk, who holds the book everybody is in. Filed here alongside the Arrears they exist to collect.',
+    public_awareness: 'None, and no concealment either. Everybody has seen them: they wear black, they are courteous, and they turn up at accidents. Cameras record a warden as a smudge, and anybody who can see one clearly is assumed to have a perception quirk and is written down as having one.',
+    tier_introduced: 3,
+    colour: '#1F2430',
+    members: ['ledger_hibino_asa', 'ledger_omae', 'ledger_nasu', 'ledger_kajiura', 'ledger_muto',
+      'ledger_kuribayashi', 'ledger_shirouzu_genbei', 'ledger_tono_first_desk',
+      'ledger_arrear_month', 'ledger_arrear_year', 'ledger_arrear_mihara',
+      'ledger_arrear_barrier', 'ledger_arrear_century'],
+  },
+  {
+    id: 'tsukebarai',
+    name: 'Tsukebarai',
+    description: 'A teahouse four streets behind the Yanaka cemetery that will sell you anything and will not take money for it. A customer asks for something in their own words, the House names a price once, and the price is always something the customer already has. A tab has no date on it, which is the whole quarrel with the Ledger.',
+    structure: 'Guest, Debtor, Part-time, Keeper, and the Proprietress, of whom there has only ever been one. Nobody here fights the class.',
+    public_awareness: 'Total, and it has never mattered. It is a registered business with a food hygiene certificate in a frame by the till, a listing in the ward tourism leaflet and three reviews online, all four stars, all about the warabimochi.',
+    tier_introduced: 3,
+    colour: '#7A5C3E',
+    members: ['tsuke_kisaragi_towa', 'tsuke_endo_kunie', 'tsuke_utsugi_nao', 'tsuke_munakata_haru',
+      'tsuke_shiga_momoka', 'tsuke_sekine_fumi', 'tsuke_oba_kensuke', 'tsuke_ito_nanako',
+      'tsuke_kurihara_tatsu', 'tsuke_tachikawa_sumire', 'tsuke_the_cat'],
   },
 ];
 
@@ -120,6 +157,70 @@ const CAST = {
   kegare_grade4:   { name: 'Kegare, Grade Four', role: 'Kegare — a thing born out of human fear' },
   kegare_grade2:   { name: 'Kegare, Grade Two',  role: 'Kegare — a thing born out of human fear' },
   kegare_rollcall: { name: 'Kegare, Grade One',  alias: 'the Roll Call', role: 'Kegare — a thing born out of human fear' },
+
+  // ── Byakko's middle ranks ────────────────────────────────────────────────
+  byakko_nagira_pylon:      { name: 'Nagira Sou',       alias: 'Pylon',     role: 'Byakko — Claw (one stripe)' },
+  byakko_tobe_tally:        { name: 'Tobe Miyu',        alias: 'Tally',     role: 'Byakko — Claw (one stripe), and keeps the books' },
+  byakko_okawachi_dropkick: { name: 'Ōkawachi Jin',     alias: 'Dropkick',  role: 'Byakko — Claw (one stripe)' },
+  byakko_murase_nettle:     { name: 'Murase Kotoha',    alias: 'Nettle',    role: 'Byakko — Fang (two stripes)' },
+  byakko_yanagi_halfstep:   { name: 'Yanagi Daichi',    alias: 'Half-Step', role: 'Byakko — Fang (two stripes), and teaches the Claws' },
+  byakko_imai_sandbag:      { name: 'Imai Tatsuhiko',   alias: 'Sandbag',   role: 'Byakko — Fang (two stripes), and runs the betting book' },
+  byakko_kono_hinge:        { name: 'Kōno Sae',         alias: 'Hinge',     role: 'Byakko — Stripe (three stripes), and holds the chop shop' },
+  byakko_fukami_ladder:     { name: 'Fukami Ryōta',     alias: 'Ladder',    role: 'Byakko — Stripe (three stripes), and recruits' },
+  byakko_sawaguchi_quiet:   { name: 'Sawaguchi Hidemi', alias: 'Quiet',     role: 'Byakko — Stripe (three stripes), and patches everybody up' },
+  byakko_amano_footnote:    { name: 'Amano Keita',      alias: 'Footnote',  role: 'Byakko — four stripes, which is not a rank' },
+
+  // ── the rest of the Scarlet Legion ──────────────────────────────────────
+  legion_oda:          { name: 'Marguerite Oda', role: 'Scarlet Legion — Tribune' },
+  legion_tokumaru:     { name: 'Tokumaru Shō',   role: 'Scarlet Legion — Legionary, feeding without leave' },
+  legion_makise:       { name: 'Makise Tōru',    alias: 'Two-Stripe Makise', role: 'Scarlet Legion — Legionary, recruited out of Byakko' },
+  legion_hisakawa:     { name: 'Hisakawa Tae',   role: 'Scarlet Legion — solicitor, and alive' },
+  legion_takeda_isami: { name: 'Takeda Isami',   role: 'Scarlet Legion — a Thrall with a name' },
+
+  // ── the rest of the Astral Court ────────────────────────────────────────
+  court_shiba:    { name: 'Shiba Tomoya',  role: 'Astral Court — Daybreak initiate' },
+  court_tomioka:  { name: 'Tomioka Aoi',   role: 'Astral Court — Morning Courtier' },
+  court_fuse:     { name: 'Fuse Shizuka',  role: 'Astral Court — Morning, and Keeper of the Six' },
+  court_kanzaki:  { name: 'Kanzaki Ruri & NIGHT NURSE', role: 'Astral Court — Noon, Envoy-bearer' },
+  court_arimura:  { name: 'Arimura Ken & LAST TRAIN',   role: 'Astral Court — Noon, Envoy-bearer' },
+  court_umezawa:  { name: 'Umezawa Gin',   role: 'Astral Court — Zenith' },
+
+  // ── the three Kuroshiki houses ──────────────────────────────────────────
+  kuro_otomo:      { name: 'Ōtomo Setsu',    role: 'Kuroshiki sorcerer — Grade Three, the one who sees' },
+  kuro_hiba:       { name: 'Hiba Masayuki',  role: 'Kuroshiki sorcerer — Grade Three, the one who cuts' },
+  kuro_akitsu:     { name: 'Akitsu Nami',    role: 'Kuroshiki sorcerer — Grade Three, Reverse Ink' },
+  kuro_fuyuki:     { name: 'Fuyuki Ran',     role: 'Kuroshiki sorcerer — Grade Two, eleven years into a Pact' },
+  kuro_nunome:     { name: 'Nunome Hoshi',   role: 'Kuroshiki student — Grade Four' },
+  kuro_mibu_kanae: { name: 'Mibu Kanae',     role: 'Kuroshiki — head of the Mibu house, Grade One' },
+  kuro_tachibana:  { name: 'Tachibana Gen',  role: 'Kuroshiki — headmaster of the Kurama Rite School, Grade One' },
+
+  // ── the Ledger ──────────────────────────────────────────────────────────
+  ledger_hibino_asa:      { name: 'Hibino Asa',        role: 'The Ledger — Runner of the Ninth Round' },
+  ledger_omae:            { name: 'Ōmae Toshi',        role: 'The Ledger — Clerk of the Third Round' },
+  ledger_nasu:            { name: 'Nasu Koharu',       role: 'The Ledger — Clerk, six weeks in post' },
+  ledger_kajiura:         { name: 'Kajiura',           role: 'The Ledger — Hand of the Fourth Desk' },
+  ledger_muto:            { name: 'Mutō Rika',         role: 'The Ledger — Hand of the Eleventh Desk' },
+  ledger_kuribayashi:     { name: 'Kuribayashi Ayame', role: 'The Ledger — the Ninth Desk' },
+  ledger_shirouzu_genbei: { name: 'Shirouzu Genbei',   role: 'The Ledger — struck off in 1954' },
+  ledger_tono_first_desk: { name: 'Tōno Shigemori',    role: 'The Ledger — the First Desk' },
+  ledger_arrear_month:    { name: 'Arrear, One Month Overdue',    role: 'An Arrear — a soul that was not collected on time' },
+  ledger_arrear_year:     { name: 'Arrear, One Year Overdue',     role: 'An Arrear — a soul that was not collected on time' },
+  ledger_arrear_mihara:   { name: 'Mihara Sachiko',    role: 'An Arrear — nine years overdue, and a name' },
+  ledger_arrear_barrier:  { name: 'Arrear, Nine Months Overdue',  alias: 'the one under the barrier', role: 'An Arrear — and a Kegare, which is why nobody has dealt with it' },
+  ledger_arrear_century:  { name: 'Arrear, A Century Overdue',    role: 'An Arrear — a soul that was not collected on time' },
+
+  // ── Tsukebarai ──────────────────────────────────────────────────────────
+  tsuke_kisaragi_towa:    { name: 'Kisaragi Towa',  role: 'Tsukebarai — the Proprietress' },
+  tsuke_endo_kunie:       { name: 'Endō Kunie',     role: 'Tsukebarai — Keeper, appraisals' },
+  tsuke_utsugi_nao:       { name: 'Utsugi Nao',     role: 'Tsukebarai — Keeper, collections' },
+  tsuke_munakata_haru:    { name: 'Munakata Haru',  role: 'Tsukebarai — part-time, Thursdays and Sundays' },
+  tsuke_shiga_momoka:     { name: 'Shiga Momoka',   role: 'Tsukebarai — part-time, Tuesdays' },
+  tsuke_sekine_fumi:      { name: 'Sekine Fumi',    role: 'Tsukebarai — a regular, and owes nothing' },
+  tsuke_oba_kensuke:      { name: 'Ōba Kensuke',    role: 'Tsukebarai — a debtor who will not pay' },
+  tsuke_ito_nanako:       { name: 'Itō Nanako',     role: 'Tsukebarai — a Guest, aged eleven' },
+  tsuke_kurihara_tatsu:   { name: 'Kurihara Tatsu', role: 'Tsukebarai — deliveries, and has never been inside' },
+  tsuke_tachikawa_sumire: { name: 'Tachikawa Sumire', role: 'Tsukebarai — a ranked Pro Hero with a tab' },
+  tsuke_the_cat:          { name: 'The cat that is not a cat', role: 'Tsukebarai — it counts the customers' },
 };
 
 const TAG = 'After Hours';
@@ -205,43 +306,70 @@ function toCharacter(preset, spec) {
   }
   if (claimed.size !== inScope.length) throw new Error(`faction membership covers ${claimed.size} presets but ${inScope.length} are in scope`);
 
+  /* RECONCILE, rather than append. This script ran once, for PR #126, and was
+     written to add four factions that did not exist yet: it refused outright if
+     a faction or a name was already there. Three content drops later that made
+     it unrunnable, and the Characters tab was 52 presets behind — Byakko's ten
+     middle ranks, the Ledger and Tsukebarai entire, and thirty new faces across
+     the five societies — because the only tool for the job would not start.
+
+     So it now reconciles: every in-scope preset should appear exactly once in
+     villains.json, and anything missing gets added to its faction. What is
+     already there is never rewritten, reordered or removed, because those
+     entries may have been edited by hand since — this only ever appends, and it
+     says exactly what it is about to append. Running it twice is a no-op. */
+
   // characters.js dedupes villains by name, so a collision would silently drop
   // whichever entry came second.
-  const existingNames = new Set();
-  for (const f of villains.factions || []) for (const v of f.villains || []) existingNames.add(v.name);
+  const nameOwner = new Map();
+  for (const f of villains.factions || []) {
+    for (const v of f.villains || []) {
+      if (nameOwner.has(v.name)) throw new Error(`villains.json already holds "${v.name}" twice — fix that first`);
+      nameOwner.set(v.name, f.name);
+    }
+  }
   const seen = new Set();
   for (const id of claimed) {
     const n = CAST[id].name;
-    if (existingNames.has(n)) throw new Error(`refusing to write: "${n}" already exists in villains.json`);
     if (seen.has(n)) throw new Error(`refusing to write: "${n}" is used twice in CAST`);
     seen.add(n);
   }
+  // A name already in the file is only safe to skip if it is sitting in the
+  // faction this script would have put it in. Anywhere else means two people
+  // share a name, or somebody has been moved, and that is not ours to resolve.
   for (const f of FACTIONS) {
-    if ((villains.factions || []).some(x => x.name === f.name)) throw new Error(`refusing to write: faction "${f.name}" already exists`);
+    for (const id of f.members) {
+      const owner = nameOwner.get(CAST[id].name);
+      if (owner !== undefined && owner !== f.name) {
+        throw new Error(`"${CAST[id].name}" is already in villains.json under "${owner}", not "${f.name}"`);
+      }
+    }
   }
 
-  const newFactions = FACTIONS.map(f => ({
-    id: f.id,
-    name: f.name,
-    description: f.description,
-    structure: f.structure,
-    public_awareness: f.public_awareness,
-    tier_introduced: f.tier_introduced,
-    colour: f.colour,
-    villains: f.members.map(id => toCharacter(byId.get(id), CAST[id])),
-  }));
+  const plan = [];
+  for (const f of FACTIONS) {
+    const existing = (villains.factions || []).find(x => x.name === f.name);
+    const missing = f.members.filter(id => !nameOwner.has(CAST[id].name));
+    if (!existing || missing.length) plan.push({ spec: f, existing, missing });
+  }
 
   console.log(`presets in scope : ${inScope.length} (Byakko + Underground)`);
-  console.log(`factions before  : ${(villains.factions || []).map(f => f.name).join(', ')}`);
-  console.log(`factions after   : ${[...(villains.factions || []).map(f => f.name), ...newFactions.map(f => f.name)].join(', ')}`);
+  console.log(`factions in file : ${(villains.factions || []).map(f => f.name).join(', ')}`);
   console.log('');
-  for (const f of newFactions) {
-    console.log(`${f.name} (${f.villains.length})`);
-    for (const v of f.villains) {
-      const ab = v.quirk_mechanics.abilities.length;
-      console.log(`  ${v.name}${v.alias ? ` “${v.alias}”` : ''}`.padEnd(42)
-        + `${v.role}`.padEnd(42)
-        + `abilities=${ab}${v.quirk_mechanics.weakness ? ' weakness' : ''}`);
+
+  if (!plan.length) {
+    console.log('Nothing to do — every in-scope preset is already on the Characters tab.');
+    return;
+  }
+
+  for (const { spec, existing, missing } of plan) {
+    const have = existing ? (existing.villains || []).length : 0;
+    console.log(`${spec.name} — ${existing ? `${have} on the tab, adding ${missing.length}` : `NEW faction, adding all ${missing.length}`}`);
+    for (const id of missing) {
+      const c = toCharacter(byId.get(id), CAST[id]);
+      console.log(`  ${c.name}${c.alias ? ` “${c.alias}”` : ''}`.padEnd(42)
+        + `${c.role}`.padEnd(54)
+        + `abilities=${c.quirk_mechanics.abilities.length}${c.quirk_mechanics.weakness ? ' weakness' : ''}`);
     }
     console.log('');
   }
@@ -251,7 +379,24 @@ function toCharacter(preset, spec) {
     return;
   }
 
-  villains.factions = [...(villains.factions || []), ...newFactions];
+  villains.factions = villains.factions || [];
+  for (const { spec, existing, missing } of plan) {
+    const records = missing.map(id => toCharacter(byId.get(id), CAST[id]));
+    if (existing) {
+      existing.villains = [...(existing.villains || []), ...records];
+    } else {
+      villains.factions.push({
+        id: spec.id,
+        name: spec.name,
+        description: spec.description,
+        structure: spec.structure,
+        public_awareness: spec.public_awareness,
+        tier_introduced: spec.tier_introduced,
+        colour: spec.colour,
+        villains: records,
+      });
+    }
+  }
   fs.writeFileSync(villainsPath, JSON.stringify(villains, null, 2) + '\n');
 
   const check = JSON.parse(fs.readFileSync(villainsPath, 'utf8'));

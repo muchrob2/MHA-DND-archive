@@ -43,6 +43,12 @@ const FOLDERS = {
   'Scarlet Legion': { name: 'Scarlet Legion', color: '#EF4444' },
   'Astral Court':   { name: 'Astral Court',   color: '#E8A020' },
   'Kuroshiki':      { name: 'Kuroshiki',      color: '#8B47D4' },
+  // The fourth and fifth doors, which villains.json did not carry until now.
+  // Blue for the department and teal for the teahouse: both are in
+  // FOLDER_COLORS, which is the condition for keeping the tuned text and
+  // background pairing rather than falling back to a grey tint.
+  'The Ledger':     { name: 'The Ledger',     color: '#3B82F6' },
+  'Tsukebarai':     { name: 'Tsukebarai',     color: '#0EA572' },
 };
 
 function encode(v, trail = '$') {
@@ -90,7 +96,7 @@ const docUrl = id => `${ROOT}/characters/${encodeURIComponent(id)}`;
 (async () => {
   const villains = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'CAMPAIGN', 'villains.json'), 'utf8'));
 
-  const targets = [];
+  let targets = [];
   for (const f of villains.factions || []) {
     const spec = FOLDERS[f.name];
     if (!spec) continue;
@@ -134,37 +140,54 @@ const docUrl = id => `${ROOT}/characters/${encodeURIComponent(id)}`;
     characters: targets.filter(t => t.existed).map(t => ({ docId: t.docId, data: t.live })),
   }, null, 1));
 
-  // Preconditions: don't collide with a folder that exists, and don't move a
-  // character somebody has already filed somewhere.
-  for (const spec of Object.values(FOLDERS)) {
-    const clash = Object.entries(liveFolders).find(([, f]) => f.name === spec.name);
-    if (clash) throw new Error(`refusing to write: a folder named "${spec.name}" already exists (${clash[0]})`);
-  }
-  for (const t of targets) {
-    const current = (t.live.fields || {}).folderId;
-    if (current) throw new Error(`refusing to write: "${t.docId}" is already filed in folder ${current}`);
-  }
+  /* RECONCILE, rather than create. Like its companion, this script was a
+     one-shot for PR #126: it refused outright if a folder of the same name
+     already existed, which made it unrunnable the moment it had run once — so
+     every faction filed later had nowhere to go, and the Ledger and Tsukebarai
+     were never filed at all.
 
+     Now an existing folder is reused by name, only missing folders are made,
+     and a character who already has a folderId is left exactly where somebody
+     put them. What stays refused is the thing that would lose work: changing
+     or recolouring a folder that is already there. */
   const nameToId = {};
   const merged = Object.assign({}, liveFolders);
   for (const spec of Object.values(FOLDERS)) {
-    const id = newFolderId();
-    nameToId[spec.name] = id;
-    merged[id] = { name: spec.name, color: spec.color };
+    const found = Object.entries(liveFolders).find(([, f]) => f.name === spec.name);
+    if (found) {
+      nameToId[spec.name] = found[0];
+    } else {
+      const id = newFolderId();
+      nameToId[spec.name] = id;
+      merged[id] = { name: spec.name, color: spec.color };
+    }
   }
   for (const [id, f] of Object.entries(liveFolders)) {
     if (JSON.stringify(merged[id]) !== JSON.stringify(f)) throw new Error(`refusing to write: folder "${f.name}" would change`);
   }
 
+  // Already filed is already done — and filed somewhere else is somebody's
+  // deliberate choice, which this must not overrule.
+  const already = targets.filter(t => (t.live.fields || {}).folderId);
+  const misfiled = already.filter(t => (t.live.fields || {}).folderId !== nameToId[t.folderName]);
+  targets = targets.filter(t => !(t.live.fields || {}).folderId);
+
   console.log(`folders doc updateTime : ${foldersRaw.updateTime}`);
   console.log(`backup written to      : ${path.relative(process.cwd(), backupPath)}`);
   console.log(`\nfolders before : ${Object.values(liveFolders).map(f => f.name).sort().join(', ')}`);
   console.log(`folders after  : ${Object.values(merged).map(f => f.name).sort().join(', ')}`);
-  console.log(`characters     : ${targets.length} (${targets.filter(t => t.existed).length} already have a Firestore doc)`);
+  console.log(`already filed  : ${already.length}${misfiled.length ? ` (${misfiled.length} in a folder of somebody else's choosing, left alone)` : ''}`);
+  console.log(`to file        : ${targets.length} (${targets.filter(t => t.existed).length} already have a Firestore doc)`);
+  for (const t of misfiled) console.log(`  leaving "${t.docId}" where it is`);
   for (const spec of Object.values(FOLDERS)) {
     const mine = targets.filter(t => t.folderName === spec.name);
+    if (!mine.length) continue;
     console.log(`\n${spec.name} (${mine.length})`);
     for (const t of mine) console.log(`  ${t.docId}`);
+  }
+  if (!targets.length && JSON.stringify(merged) === JSON.stringify(liveFolders)) {
+    console.log('\nNothing to do — every character is already filed.');
+    return;
   }
 
   if (!doWrite) {

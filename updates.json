@@ -16,6 +16,27 @@
   ],
   "updates": [
     {
+      "version": "1.0.275",
+      "build": 275,
+      "date": "2026-12-04",
+      "commit": "4969870",
+      "pr": 179,
+      "title": "Every door in the Underground has ten names now",
+      "tags": [
+        "campaign",
+        "encounter",
+        "reader"
+      ],
+      "items": [
+        "Thirty new characters across the five Underground societies — the Scarlet Legion, the Astral Court, the Kuroshiki, the Ledger and Tsukebarai. Each of them had three to five named people and now has ten, which is what Byakko has had all along, and Byakko is one gang in two wards.",
+        "They are staff rather than threats. The Legion finally has the Tribune it always claimed, a Thrall with a name and a chart and a next-of-kin line, and a solicitor who is Quirkless, has never broken a law, arrives within forty minutes and is the hardest thing in the faction to get past.",
+        "The Court has somebody on every rung, including the woman who keeps the six remaining arrowheads in a tool roll in a Nerima locksmith's and has not taken one out for anybody in thirty-one years. The Kuroshiki have the tired adult pair who actually work the sites nobody else will, and the only healer in three families.",
+        "The Ledger has its missing Clerks and Desks, and a Hand who has her countersignature — the entire difference between her and Kajiura. And the Fourth Desk, vacant since 1945, with no stat block and no scene, because he is the hole the department is shaped around.",
+        "Tsukebarai's six new regulars cannot be fought, which is that faction's rule. They include a councillor who has refused to pay three times and is perfectly well, and an eleven-year-old who has been in the back room because nobody told her not to.",
+        "Nine new appendices: a roster for each faction grouped by its own ranks, and four sets of stat blocks. Twenty-nine of the thirty are in the encounter manager under Underground, with the numbers taken from the appendix text rather than invented."
+      ]
+    },
+    {
       "version": "1.0.273",
       "build": 273,
       "date": "2026-11-27",

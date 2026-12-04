@@ -1296,6 +1296,538 @@
           "dm_notes": {
             "combat_role": "Not a monster, not a villain in the Appetite sense — a champion. She wants the best fight in Tokyo and she thinks the festival winners might be it. Play her with total sincerity."
           }
+        },
+        {
+          "name": "Nagira Sou",
+          "alias": "Pylon",
+          "role": "Byakko — Claw (one stripe)",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_nagira_pylon",
+            "abilities": [
+              {
+                "name": "Shoulder",
+                "type": "Action",
+                "attackBonus": "+5",
+                "damage": "2d6+2 bludgeoning",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "DEADWEIGHT (bonus action)",
+                "type": "Trait",
+                "description": "until his next turn he cannot be moved, pushed or knocked prone by anything short of Huge, and his speed is 0."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1",
+            "tier": 1,
+            "HP": 30,
+            "AC": 13,
+            "speed": "25 ft",
+            "STR": 15,
+            "DEX": 11,
+            "CON": 15,
+            "INT": 10,
+            "WIS": 11,
+            "CHA": 12,
+            "quirk_save_DC": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Seventeen, holds the laundrette corner, makes himself heavy enough to be immovable and hates every part of his job except that. Apologises before and after.",
+          "dm_notes": {
+            "combat_role": "Plants himself in a doorway so nobody can get past, which is the entire extent of his ambition. Will stand aside if asked nicely, and then be in trouble for it."
+          }
+        },
+        {
+          "name": "Tobe Miyu",
+          "alias": "Tally",
+          "role": "Byakko — Claw (one stripe), and keeps the books",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_tobe_tally",
+            "abilities": [
+              {
+                "name": "A chair",
+                "type": "Action",
+                "attackBonus": "+2",
+                "damage": "1d6 bludgeoning",
+                "range": "Melee",
+                "description": "She is not a fighter and the stat block is a formality."
+              },
+              {
+                "name": "THE BOOKS",
+                "type": "Trait",
+                "description": "she knows what every member of Byakko is owed, owes and is worth, and where the money goes, and she has never shown anybody."
+              },
+              {
+                "name": "NOT A FIGHT",
+                "type": "Trait",
+                "description": "the most useful non-combatant in the backstreets."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1/4",
+            "tier": 1,
+            "HP": 16,
+            "AC": 12,
+            "speed": "30 ft",
+            "STR": 9,
+            "DEX": 14,
+            "CON": 10,
+            "INT": 16,
+            "WIS": 14,
+            "CHA": 13,
+            "quirk_save_DC": 11
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Sixteen, one stripe, earned with a chair in front of nine witnesses. Keeps the gang’s books in three exercise books and a phone. Not a fight — a conversation.",
+          "dm_notes": {
+            "combat_role": "Talk to her. Everything in \"the turf economy\" is in her exercise books, and she will trade it for help with a problem that has nothing to do with the gang."
+          }
+        },
+        {
+          "name": "Ōkawachi Jin",
+          "alias": "Dropkick",
+          "role": "Byakko — Claw (one stripe)",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_okawachi_dropkick",
+            "abilities": [
+              {
+                "name": "Flying kick",
+                "type": "Action",
+                "attackBonus": "+4",
+                "damage": "2d8+2 bludgeoning",
+                "range": "Melee",
+                "description": "If he moved 20 ft first, add 1d8 — and he lands prone, every time, without fail."
+              },
+              {
+                "name": "UNDETERRED",
+                "type": "Trait",
+                "description": "he fights until he is unconscious and is cheerful about it the next day."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1",
+            "tier": 1,
+            "HP": 28,
+            "AC": 13,
+            "speed": "35 ft",
+            "STR": 14,
+            "DEX": 15,
+            "CON": 13,
+            "INT": 8,
+            "WIS": 8,
+            "CHA": 14,
+            "quirk_save_DC": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Eighteen, challenges upward constantly, loses constantly, undeterred. The reason rule six exists.",
+          "dm_notes": {
+            "combat_role": "Announce him. Have him challenge the most famous PC in the street in front of everybody, lose in two rounds, and come back next window."
+          }
+        },
+        {
+          "name": "Murase Kotoha",
+          "alias": "Nettle",
+          "role": "Byakko — Fang (two stripes)",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_murase_nettle",
+            "abilities": [
+              {
+                "name": "Multiattack — two sting strikes",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "2d6+3 slashing + 1d6 poison each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "Nettle (recharge 5–6)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "3d6 poison, 15-ft radius",
+                "range": "15 ft radius",
+                "description": "CON DC 13; half and no condition on a save. On a failure, poisoned until the end of its next turn."
+              },
+              {
+                "name": "RULE FOUR",
+                "type": "Trait",
+                "description": "anybody who threatens the noodle bar or an unstriped kid in her presence gets her full attention, and nothing else does."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "3",
+            "tier": 2,
+            "HP": 48,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 14,
+            "DEX": 16,
+            "CON": 14,
+            "INT": 11,
+            "WIS": 14,
+            "CHA": 12,
+            "quirk_save_DC": 13
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Nineteen, holds the noodle bar’s street, personally enforces rule four. Kind to the unstriped kids and frightening to everybody else.",
+          "dm_notes": {
+            "combat_role": "The Byakko most likely to end up helping the class, which she will deny. Fight her once and she is a contact for the rest of the campaign."
+          }
+        },
+        {
+          "name": "Yanagi Daichi",
+          "alias": "Half-Step",
+          "role": "Byakko — Fang (two stripes), and teaches the Claws",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_yanagi_halfstep",
+            "abilities": [
+              {
+                "name": "Multiattack — three palm strikes",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "1d10+4 bludgeoning each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "HALF-STEP",
+                "type": "Trait",
+                "description": "once per round, as a reaction to being targeted by a melee attack, he moves 5 ft and the attack misses."
+              },
+              {
+                "name": "HE HAS WATCHED YOUR MATCH, AND NOT ON CLEAN READ",
+                "type": "Trait",
+                "description": "he watched the broadcast, twice, because he loves it. He will tell a PC what they did well, specifically, and he will be right."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "4",
+            "tier": 2,
+            "HP": 55,
+            "AC": 16,
+            "speed": "30 ft",
+            "STR": 15,
+            "DEX": 18,
+            "CON": 14,
+            "INT": 13,
+            "WIS": 15,
+            "CHA": 13,
+            "quirk_save_DC": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Twenty-one, the gang’s teacher and the best pure technician in two wards. Failed the U.A. entrance exam twice at fifteen and never mentions it.",
+          "dm_notes": {
+            "combat_role": "A spar, not a fight. Honourable, delighted, and the most generous opponent in the campaign. Bose would have him tomorrow and the table should feel that."
+          }
+        },
+        {
+          "name": "Imai Tatsuhiko",
+          "alias": "Sandbag",
+          "role": "Byakko — Fang (two stripes), and runs the betting book",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_imai_sandbag",
+            "abilities": [
+              {
+                "name": "Multiattack — two body blows",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "2d8+3 bludgeoning each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "SOAK",
+                "type": "Trait",
+                "description": "the first 10 damage from each attack against him is reduced to half. He has been hit for a living for four years."
+              },
+              {
+                "name": "THE BOOK",
+                "type": "Trait",
+                "description": "quotes odds on the PCs to their faces and sells information about any fighter in two wards. In Chapter 7 he is the first to work out what Clean Read means for the Stripe Law, and he is frightened by it, and he is right to be."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "3",
+            "tier": 2,
+            "HP": 50,
+            "AC": 14,
+            "speed": "30 ft",
+            "STR": 16,
+            "DEX": 12,
+            "CON": 16,
+            "INT": 15,
+            "WIS": 12,
+            "CHA": 15,
+            "quirk_save_DC": 13
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Twenty, runs the Ring’s betting book out of Swing Town’s back office. Knows what everybody is worth to the yen. The first member of Byakko to buy a Clean Read page.",
+          "dm_notes": {
+            "combat_role": "A businessman who can take a punch. Would much rather have the class’s custom than their blood."
+          }
+        },
+        {
+          "name": "Kōno Sae",
+          "alias": "Hinge",
+          "role": "Byakko — Stripe (three stripes), and holds the chop shop",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_kono_hinge",
+            "abilities": [
+              {
+                "name": "Multiattack — two jimmy strikes",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "3d6+3 piercing each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "Unhinge (recharge 5–6)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "No damage",
+                "range": "5 ft",
+                "description": "One creature wearing armour or carrying a weapon: STR DC 14 or it comes apart and falls to the ground."
+              },
+              {
+                "name": "HINGE (action)",
+                "type": "Trait",
+                "description": "she touches any lock, door, restraint, panel or joint and it opens. Any of them. Including a cell, a cold-store hatch, or handcuffs on somebody else."
+              },
+              {
+                "name": "THE VAN",
+                "type": "Trait",
+                "description": "she remembers him exactly and will describe him once, properly, to anybody who asks properly. That is the whole of the Appetite connection and it should never be more."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 72,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 13,
+            "DEX": 17,
+            "CON": 15,
+            "INT": 14,
+            "WIS": 13,
+            "CHA": 12,
+            "quirk_save_DC": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Twenty-four, holds the chop shop, opens any lock by touch. The Stripe who sold a man with a scar a white van for cash in the spring and watched him bleed on the counter.",
+          "dm_notes": {
+            "combat_role": "Professional, bored, and completely willing to be arrested, which nobody expects. She will not resist."
+          }
+        },
+        {
+          "name": "Fukami Ryōta",
+          "alias": "Ladder",
+          "role": "Byakko — Stripe (three stripes), and recruits",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_fukami_ladder",
+            "abilities": [
+              {
+                "name": "Multiattack — two hooks",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "3d8+3 bludgeoning each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "Climb with me (once per fight)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "No damage",
+                "range": "30 ft",
+                "description": "One creature that can hear him: WIS DC 15 or it cannot attack him until the end of its next turn. He is not charming them — he is telling them, sincerely, that they are better than this street."
+              },
+              {
+                "name": "EVERY SINGLE THING HE SAYS to an unstriped fourteen-year-old is something U.A. said to the class in Chapter 1",
+                "type": "Trait",
+                "description": ""
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 78,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 16,
+            "DEX": 14,
+            "CON": 16,
+            "INT": 13,
+            "WIS": 14,
+            "CHA": 18,
+            "quirk_save_DC": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Twenty-six, holds the Shinjuku west-exit alleys, and recruits. Finds the fourteen-year-olds on the crash barriers and gives them somewhere to belong. The most dangerous man in Byakko, and he has never hurt anybody in his life.",
+          "dm_notes": {
+            "combat_role": "Warm. Genuinely warm. He believes he is doing those kids a favour, and for about a third of them he is."
+          }
+        },
+        {
+          "name": "Sawaguchi Hidemi",
+          "alias": "Quiet",
+          "role": "Byakko — Stripe (three stripes), and patches everybody up",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_sawaguchi_quiet",
+            "abilities": [
+              {
+                "name": "Multiattack — two pressure strikes",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "2d8+2 bludgeoning each",
+                "range": "Melee",
+                "description": "CON DC 15 or disadvantage on its next attack."
+              },
+              {
+                "name": "Field dressing (3/day)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "Heals 4d8",
+                "range": "5 ft",
+                "description": "She will use these on the PCs, in a fight, without being asked, if somebody is badly hurt."
+              },
+              {
+                "name": "THE GREY ONES",
+                "type": "Trait",
+                "description": "since spring she has treated four Claws who turned up pale, slow and missing a night, with two neat marks on the neck, and she stopped asking. Nobody has ever talked to her about it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 85,
+            "AC": 14,
+            "speed": "30 ft",
+            "STR": 14,
+            "DEX": 13,
+            "CON": 17,
+            "INT": 15,
+            "WIS": 18,
+            "CHA": 13,
+            "quirk_save_DC": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Thirty-three, holds the hospital street, murmurs, patches up every fighter in the backstreets and asks nothing. A nurse for eleven years first. The Scarlet Legion’s loudest trace in the city.",
+          "dm_notes": {
+            "combat_role": "Barely a fight at all; she would rather treat than hit. If the class are kind to her once, she is the Underground’s best doorway and does not know it."
+          }
+        },
+        {
+          "name": "Amano Keita",
+          "alias": "Footnote",
+          "role": "Byakko — four stripes, which is not a rank",
+          "quirk_mechanics": {
+            "source": "Encounter preset — byakko_amano_footnote",
+            "abilities": [
+              {
+                "name": "Multiattack — two plain strikes",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d8+3 bludgeoning each",
+                "range": "Melee",
+                "description": "No quirk in them at all."
+              },
+              {
+                "name": "PREPARED FOR YOU (once per round)",
+                "type": "Trait",
+                "description": "he names, out loud and accurately, one thing a target’s quirk cannot do, read off a teardown he watched before the fight, and gains advantage on his next attack roll against them. Say the actual limitation from the PC’s sheet."
+              },
+              {
+                "name": "SECOND WIND",
+                "type": "Trait",
+                "description": "the first time he drops to 0 HP, he stands back up with 25."
+              },
+              {
+                "name": "FOOTWORK, NOTHING ELSE",
+                "type": "Trait",
+                "description": "no signature move at all. Any creature that uses a technique, training benefit or Underground gift that has never been filmed strips Prepared For You for the rest of the fight, against everybody. Do not tell the players this."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "6",
+            "tier": 2,
+            "HP": 80,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 14,
+            "DEX": 16,
+            "CON": 16,
+            "INT": 16,
+            "WIS": 15,
+            "CHA": 11,
+            "quirk_save_DC": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Nineteen. A Stray eight months ago. His quirk lets him stand up once. He has beaten a Claw, two Fangs, Three-Stripe Kō and Saeki Momo, every one of them by knowing exactly what they could not do.",
+          "dm_notes": {
+            "combat_role": "Polite, apologetic, and genuinely puzzled that anybody minds. He did not break the Law; he read it. See Chapter 7, \"A Challenge, Bought and Paid For.\""
+          }
         }
       ]
     },
@@ -1621,6 +2153,314 @@
           "dm_notes": {
             "combat_role": "She does not fight students. She invites them to dinner, and the danger is in what she offers."
           }
+        },
+        {
+          "name": "Marguerite Oda",
+          "role": "Scarlet Legion — Tribune",
+          "quirk_mechanics": {
+            "source": "Encounter preset — legion_oda",
+            "weakness": "as a Legionary: sunlight, radiant, silver, a threshold, running water.",
+            "abilities": [
+              {
+                "name": "Multiattack — two claws",
+                "type": "Action",
+                "attackBonus": "+11",
+                "damage": "3d8+5 slashing each",
+                "range": "Melee",
+                "description": "Two claws per turn."
+              },
+              {
+                "name": "Bite",
+                "type": "Action",
+                "attackBonus": "+11",
+                "damage": "2d8+5 piercing + 3d6 necrotic",
+                "range": "Melee",
+                "description": "She regains HP equal to the necrotic damage."
+              },
+              {
+                "name": "REGENERATION 20",
+                "type": "Trait",
+                "description": "as a Legionary."
+              },
+              {
+                "name": "GAZE",
+                "type": "Trait",
+                "description": "one creature within 30 ft, WIS DC 17 or charmed for 1 minute."
+              },
+              {
+                "name": "RESTRICTION RELEASE",
+                "type": "Trait",
+                "description": "as Mina Toda. She has not gone past Level Two since 1945 and says so as though it were a diet."
+              },
+              {
+                "name": "THE CODE IS NOT A POSE",
+                "type": "Trait",
+                "description": "she will break off a fight, instantly, to stop a Legionary feeding in front of a civilian, and will deal with that first, and the class can simply watch her do it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "11",
+            "tier": 3,
+            "HP": 200,
+            "AC": 18,
+            "speed": "40 ft",
+            "STR": 18,
+            "DEX": 18,
+            "CON": 20,
+            "INT": 18,
+            "WIS": 17,
+            "CHA": 19
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Scarlet Legion. A hundred and nine, turned in Yokohama in 1917, and the only person in the order who can tell a Centurion no. Runs the night shipping at Kurogane Wharf, keeps the code to the letter, and is quietly at war with her own Legionaries over the Byakko feeding.",
+          "dm_notes": {
+            "combat_role": "Procedural, cold, and on the class’s side by accident. One meeting only, and only if they were polite.",
+            "weakness_to_exploit": "as a Legionary: sunlight, radiant, silver, a threshold, running water."
+          }
+        },
+        {
+          "name": "Tokumaru Shō",
+          "role": "Scarlet Legion — Legionary, feeding without leave",
+          "quirk_mechanics": {
+            "source": "Encounter preset — legion_tokumaru",
+            "weakness": "as a Legionary.",
+            "abilities": [
+              {
+                "name": "Multiattack — two claws",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d8+4 slashing each",
+                "range": "Melee",
+                "description": "Two claws per turn."
+              },
+              {
+                "name": "Bite",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d6+4 piercing + 2d6 necrotic",
+                "range": "Melee",
+                "description": "He regains HP equal to the necrotic damage."
+              },
+              {
+                "name": "REGENERATION 10",
+                "type": "Trait",
+                "description": "as a Legionary."
+              },
+              {
+                "name": "GAZE",
+                "type": "Trait",
+                "description": "WIS DC 15."
+              },
+              {
+                "name": "FED RECENTLY",
+                "type": "Trait",
+                "description": "if he has taken somebody within the last day, he starts the fight with 20 temporary HP. By Chapter 7 he has, every time."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "6",
+            "tier": 2,
+            "HP": 90,
+            "AC": 15,
+            "speed": "35 ft",
+            "STR": 17,
+            "DEX": 18,
+            "CON": 17,
+            "INT": 13,
+            "WIS": 11,
+            "CHA": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Scarlet Legion. Thirty-one on the register and ninety by the Legion’s count. Thinks the code is a hundred and fifty years of cowardice and has been taking Claws off the crash barriers since February, because nobody files a missing Stray.",
+          "dm_notes": {
+            "combat_role": "The Legion fight the class can actually have, and everything above him in the order would quietly prefer that they had it. He talks about the ladder of power while he does it.",
+            "weakness_to_exploit": "as a Legionary."
+          }
+        },
+        {
+          "name": "Makise Tōru",
+          "alias": "Two-Stripe Makise",
+          "role": "Scarlet Legion — Legionary, recruited out of Byakko",
+          "quirk_mechanics": {
+            "source": "Encounter preset — legion_makise",
+            "weakness": "as a Legionary.",
+            "abilities": [
+              {
+                "name": "Multiattack — two claws",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d8+4 slashing each",
+                "range": "Melee",
+                "description": "Two claws per turn."
+              },
+              {
+                "name": "Bite",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d6+4 piercing + 2d6 necrotic",
+                "range": "Melee",
+                "description": "He regains HP equal to the necrotic damage."
+              },
+              {
+                "name": "REGENERATION 10",
+                "type": "Trait",
+                "description": "as a Legionary."
+              },
+              {
+                "name": "THE STRIPE LAW, STILL",
+                "type": "Trait",
+                "description": "he will accept a one-on-one challenge, under the Law, and will honour it exactly, and that is the only reason anybody who has met him is alive. Offer him a fair fight and he takes it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 75,
+            "AC": 15,
+            "speed": "35 ft",
+            "STR": 18,
+            "DEX": 16,
+            "CON": 16,
+            "INT": 11,
+            "WIS": 12,
+            "CHA": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Scarlet Legion. Twenty-two. A Byakko Fang until the spring, when he lost a Cage fight badly, went missing for nine days, and came back winning. Still drinks at Swing Town. Still friendly. Does not sweat.",
+          "dm_notes": {
+            "combat_role": "If a PC fought him in the Ring before the spring, let them notice what has changed before anybody says it. Sawaguchi Hidemi already has.",
+            "weakness_to_exploit": "as a Legionary."
+          }
+        },
+        {
+          "name": "Hisakawa Tae",
+          "role": "Scarlet Legion — solicitor, and alive",
+          "quirk_mechanics": {
+            "source": "Encounter preset — legion_hisakawa",
+            "abilities": [
+              {
+                "name": "SHE IS NOT AN ENCOUNTER AND SHE IS THE HARDEST OBSTACLE IN THIS FACTION",
+                "type": "Trait",
+                "description": "she arrives within forty minutes of anything going wrong at the wharf, with a card and a very reasonable manner."
+              },
+              {
+                "name": "A COMPLETE COMMAND OF WHAT A STUDENT MAY DO",
+                "type": "Trait",
+                "description": "she knows the provisional licence rules better than the class do, cites them correctly, and is right. A PC who keeps searching, detaining or filming after she has asked them to stop is in breach, and the consequence should be administrative, real, and land on them at school on Monday."
+              },
+              {
+                "name": "FORTY MINUTES",
+                "type": "Trait",
+                "description": "that is the window. Everything the class are going to learn at the wharf, they learn before she parks."
+              },
+              {
+                "name": "HAS NEVER BROKEN A LAW IN HER LIFE",
+                "type": "Trait",
+                "description": "do not give her a weapon, a quirk or a secret. She is a solicitor. That is the whole horror."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1/2",
+            "tier": 1,
+            "HP": 24,
+            "AC": 11,
+            "speed": "30 ft",
+            "STR": 9,
+            "DEX": 12,
+            "CON": 11,
+            "INT": 17,
+            "WIS": 16,
+            "CHA": 18
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Scarlet Legion, in daylight. Forty-four, alive, Quirkless, on the register as such. Acts for the Hiruma Clinic. Has never been told what her clients are. Has worked it out. Bills for it.",
+          "dm_notes": {
+            "combat_role": "Polite, efficient, faintly sympathetic, and leaving with her clients’ interests entirely intact."
+          }
+        },
+        {
+          "name": "Takeda Isami",
+          "role": "Scarlet Legion — a Thrall with a name",
+          "quirk_mechanics": {
+            "source": "Encounter preset — legion_takeda_isami",
+            "abilities": [
+              {
+                "name": "Claw",
+                "type": "Action",
+                "attackBonus": "+4",
+                "damage": "1d8+2 slashing",
+                "range": "Melee",
+                "description": "On a hit, CON DC 11 or gain a rank of Queasy."
+              },
+              {
+                "name": "MINDLESS",
+                "type": "Trait",
+                "description": "immune to being charmed or frightened; obeys the nearest Legion vampire."
+              },
+              {
+                "name": "SUNLIGHT",
+                "type": "Trait",
+                "description": "crumbles to ash at the end of any turn it spends in direct sunlight."
+              },
+              {
+                "name": "HIS SISTER WORKS THE LATE SHIFT at the noodle bar under Lucky Seven and has been told he took work in Nagoya. She is going to ask somebody eventually",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "THE CHART EXISTS",
+                "type": "Trait",
+                "description": "a PC who gets into the clinic can read it, and the DM should have the real one ready: name, age, employer, date, and the line where somebody wrote \"no family contacted.\""
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1/2",
+            "tier": 1,
+            "HP": 22,
+            "AC": 11,
+            "speed": "25 ft",
+            "STR": 14,
+            "DEX": 10,
+            "CON": 14,
+            "INT": 3,
+            "WIS": 6,
+            "CHA": 3
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Scarlet Legion. A Thrall with a name, which is the only thing that makes him different from the six that come out of the dark at the wharf. Twenty-six, a forklift driver, fed on in April and not finished. Wristband, chart, next-of-kin line filled in.",
+          "dm_notes": {
+            "combat_role": "Do not single him out in the fight. Single him out afterwards, on the chart, and let the table work out that they have already met him."
+          }
         }
       ]
     },
@@ -1859,6 +2699,357 @@
           "personality": "Astral Court. Thirty-four, a former Courtier who believes Envoys should belong to the strong. Byakko's ladder of power is his idea of heaven, and he has been feeding it.",
           "dm_notes": {
             "combat_role": "The Court storyline's villain if you want one. Fights from inside his Eclipse so that nothing the Court taught can touch him."
+          }
+        },
+        {
+          "name": "Shiba Tomoya",
+          "role": "Astral Court — Daybreak initiate",
+          "quirk_mechanics": {
+            "source": "Encounter preset — court_shiba",
+            "abilities": [
+              {
+                "name": "Sunbreath strike",
+                "type": "Action",
+                "attackBonus": "+3",
+                "damage": "1d4+2 bludgeoning + 1d4 radiant",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "SUNBREATH (2 per short rest)",
+                "type": "Trait",
+                "description": "add 1d4 radiant to a hit; or walk on water or up a wall until the end of the turn; or heal 1d8 by touch."
+              },
+              {
+                "name": "A GOOD LUNGFUL",
+                "type": "Trait",
+                "description": "he can hold his breath for four minutes and will tell you so."
+              },
+              {
+                "name": "HE KNOWS WHO YOU ARE",
+                "type": "Trait",
+                "description": "he can name every student in Class 1-A, their quirks and their festival placings, and the Court does not advertise, and he very nearly does."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1/4",
+            "tier": 1,
+            "HP": 16,
+            "AC": 12,
+            "speed": "30 ft",
+            "STR": 10,
+            "DEX": 14,
+            "CON": 15,
+            "INT": 11,
+            "WIS": 12,
+            "CHA": 13
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Astral Court. Thirteen, the youngest at Matsu-no-Yu, in the cold pool at six in the morning six days a week because Grandmother Hinata told him once that he had a good lungful.",
+          "dm_notes": {
+            "combat_role": "Not a fight. He follows a PC home. The Court’s largest security hole and its best reason to care about the Court at all."
+          }
+        },
+        {
+          "name": "Tomioka Aoi",
+          "role": "Astral Court — Morning Courtier",
+          "quirk_mechanics": {
+            "source": "Encounter preset — court_tomioka",
+            "abilities": [
+              {
+                "name": "Multiattack — two Sunbreath palms",
+                "type": "Action",
+                "attackBonus": "+5",
+                "damage": "1d8+3 bludgeoning + 1d6 radiant each",
+                "range": "Melee",
+                "description": "Two palms per turn."
+              },
+              {
+                "name": "SUNBREATH (5 per short rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "EIGHT STUDENTS, TWO OF THEM UNDER FIFTEEN",
+                "type": "Trait",
+                "description": "she will put herself between any of them and anything, and she is CR 3."
+              },
+              {
+                "name": "SHE WILL JUST EXPLAIN IT",
+                "type": "Trait",
+                "description": "the Court’s friendliest door. Hinata permits this, because somebody has to."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "3",
+            "tier": 2,
+            "HP": 45,
+            "AC": 14,
+            "speed": "30 ft, swim 40 ft",
+            "STR": 12,
+            "DEX": 16,
+            "CON": 15,
+            "INT": 12,
+            "WIS": 14,
+            "CHA": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Astral Court. Twenty-four, a municipal pool instructor in Suginami, teaching Sunbreath in the deep end at the end of the public session because nobody looks twice at breathing drills in a swimming pool.",
+          "dm_notes": {
+            "combat_role": "Harried, warm, out of her depth and doing it anyway. The likeliest adult ally in the Court."
+          }
+        },
+        {
+          "name": "Fuse Shizuka",
+          "role": "Astral Court — Morning, and Keeper of the Six",
+          "quirk_mechanics": {
+            "source": "Encounter preset — court_fuse",
+            "abilities": [
+              {
+                "name": "Sunbreath palm",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "1d8+3 bludgeoning + 2d6 radiant",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "SUNBREATH (6 per short rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "THE TOOL ROLL",
+                "type": "Trait",
+                "description": "six meteorite arrowheads. She has not taken one out for anybody in thirty-one years and is not going to start. They cannot be stolen from her; she is a locksmith, and the workshop is hers."
+              },
+              {
+                "name": "A NO WITH NO YES IN IT",
+                "type": "Trait",
+                "description": "she will make the tea, hear the whole case, agree that it is a good case, say no, and ask after their mother."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 70,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 12,
+            "DEX": 17,
+            "CON": 14,
+            "INT": 16,
+            "WIS": 18,
+            "CHA": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Astral Court. Sixty-eight, a locksmith in Nerima, Morning rank by choice after refusing Noon twice. The Court’s six remaining arrowheads are in a canvas tool roll in her workshop between a tension wrench and a set of feeler gauges.",
+          "dm_notes": {
+            "combat_role": "Not a fight, ever. If the class force it, she defends the roll and nothing else, and she is very hard to get past, and she will be sad about it for weeks."
+          }
+        },
+        {
+          "name": "Kanzaki Ruri & NIGHT NURSE",
+          "role": "Astral Court — Noon, Envoy-bearer",
+          "quirk_mechanics": {
+            "source": "Encounter preset — court_kanzaki",
+            "abilities": [
+              {
+                "name": "Multiattack — NIGHT NURSE’s hands",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d6+3 bludgeoning each",
+                "range": "10 ft",
+                "description": "Two hands per turn."
+              },
+              {
+                "name": "ENVOY: NIGHT NURSE",
+                "type": "Trait",
+                "description": "Power E, Speed C, Range B, Durability B, Precision A, Potential C. As an action it heals one creature within 30 ft of all damage, and Ruri immediately takes half that amount as damage that cannot be reduced, prevented or healed by Sunbreath."
+              },
+              {
+                "name": "ENVOY RULES",
+                "type": "Trait",
+                "description": "an Envoy can only be hurt by another Envoy or by radiant damage, and damage dealt to it is dealt to its bearer. Hit Ruri, which is also what happens every time she helps anybody."
+              },
+              {
+                "name": "SUNBREATH (5 per short rest), spent almost entirely on other people",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "NINE YEARS OF THIS",
+                "type": "Trait",
+                "description": "she will not stop, will not be argued out of it, and will heal a PC in the middle of a fight whether or not they asked."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "7",
+            "tier": 3,
+            "HP": 85,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 11,
+            "DEX": 15,
+            "CON": 14,
+            "INT": 13,
+            "WIS": 17,
+            "CHA": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Astral Court. Thirty-one, a porter at a private hospital in Minato, which is a coincidence she has not examined closely enough. Has the hands of a much older woman.",
+          "dm_notes": {
+            "combat_role": "The kindest character in the Underground. The encounter is not whether the class can beat her; it is whether they will let her."
+          }
+        },
+        {
+          "name": "Arimura Ken & LAST TRAIN",
+          "role": "Astral Court — Noon, Envoy-bearer",
+          "quirk_mechanics": {
+            "source": "Encounter preset — court_arimura",
+            "abilities": [
+              {
+                "name": "Multiattack — LAST TRAIN’s fists",
+                "type": "Action",
+                "attackBonus": "+9",
+                "damage": "3d8+4 bludgeoning each",
+                "range": "10 ft",
+                "description": "Two fists per turn."
+              },
+              {
+                "name": "One Stop (action, recharge 5–6)",
+                "type": "Action",
+                "attackBonus": "+9",
+                "damage": "4d10+5 force",
+                "range": "20 ft",
+                "description": "One creature it can get both hands on is moved 60 ft in a straight line of Ken’s choosing, through anything that is not load-bearing."
+              },
+              {
+                "name": "ENVOY: LAST TRAIN",
+                "type": "Trait",
+                "description": "Power A, Speed A, Range E, Durability B, Precision D, Potential D."
+              },
+              {
+                "name": "ENVOY RULES",
+                "type": "Trait",
+                "description": "as Hōshō Kaito. Hit Ken."
+              },
+              {
+                "name": "SUNBREATH (6 per short rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "HE HAS THE ARGUMENT ABOUT ONCE A MONTH",
+                "type": "Trait",
+                "description": "with Grandmother Hinata, at the bathhouse, to her face, about how many students her patience has buried."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "9",
+            "tier": 3,
+            "HP": 130,
+            "AC": 16,
+            "speed": "30 ft",
+            "STR": 15,
+            "DEX": 18,
+            "CON": 16,
+            "INT": 13,
+            "WIS": 14,
+            "CHA": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Astral Court. Forty-six, a Yamanote line driver, four nights a week, and the Court’s soldier whether or not the Court admits it has one. Nine Legion vampires.",
+          "dm_notes": {
+            "combat_role": "Not the class’s enemy unless they stand between him and a Legion vampire, which they might. Twenty feet of range and the most lethal single action in the appendix."
+          }
+        },
+        {
+          "name": "Umezawa Gin",
+          "role": "Astral Court — Zenith",
+          "quirk_mechanics": {
+            "source": "Encounter preset — court_umezawa",
+            "abilities": [
+              {
+                "name": "Multiattack — two Sunbreath palms",
+                "type": "Action",
+                "attackBonus": "+10",
+                "damage": "2d8+4 bludgeoning + 3d8 radiant each",
+                "range": "Melee",
+                "description": "Two palms per turn."
+              },
+              {
+                "name": "Noon’s Roll (recharge 6)",
+                "type": "Action",
+                "attackBonus": "DEX DC 17",
+                "damage": "6d8 radiant",
+                "range": "20-ft radius",
+                "description": "Legion vampires save at disadvantage."
+              },
+              {
+                "name": "SUNBREATH (unlimited)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "THE LIST",
+                "type": "Trait",
+                "description": "every Envoy-bearer in Japan, their grades, their ages and their loyalties, beautifully kept. Ren Suzuki’s beam is radiant, and Umezawa has written that down."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "10",
+            "tier": 3,
+            "HP": 135,
+            "AC": 17,
+            "speed": "35 ft",
+            "STR": 12,
+            "DEX": 17,
+            "CON": 15,
+            "INT": 19,
+            "WIS": 19,
+            "CHA": 17
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Astral Court. Seventy-three, a retired tax inspector in Setagaya, and the Zenith who thinks the Throne should be filled. Keeps a list. Hinata has seen it and called it an inventory of children.",
+          "dm_notes": {
+            "combat_role": "Courteous, correct about the Legion, and the reason the Court might one day move on a U.A. student rather than away from one. A negotiation first and a fight only if the class refuse to be counted."
           }
         }
       ]
@@ -2206,6 +3397,1763 @@
           "personality": "Kuroshiki. Born in the Heights Alliance ground-floor corridor out of a class that lost somebody. It counts.",
           "dm_notes": {
             "combat_role": "Run it only if the table has the appetite — see the safety note in \"The Thing in the Laundry Room.\" It is beaten by people who refuse to be counted: anybody who answers the count out loud with their own name is immune to Counting for the rest of the fight."
+          }
+        },
+        {
+          "name": "Ōtomo Setsu",
+          "role": "Kuroshiki sorcerer — Grade Three, the one who sees",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_otomo",
+            "abilities": [
+              {
+                "name": "Sumi-inked blade",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "2d6+3 slashing",
+                "range": "Melee",
+                "description": "Hurts a Kegare or an Arrear fully."
+              },
+              {
+                "name": "SUMI (7 per long rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "VEIL (action, 2 Sumi)",
+                "type": "Trait",
+                "description": "a black dome up to 60 ft across. From outside, nothing is happening."
+              },
+              {
+                "name": "THE NOTEBOOK",
+                "type": "Trait",
+                "description": "every Kegare at every place Appetite has been, mapped, dated and graded, in a notebook she keeps in a sandwich bag. The single most useful object in the Underground, and she will photocopy it for a U.A. student without being asked twice."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "4",
+            "tier": 2,
+            "HP": 58,
+            "AC": 14,
+            "speed": "30 ft",
+            "STR": 11,
+            "DEX": 16,
+            "CON": 14,
+            "INT": 13,
+            "WIS": 17,
+            "CHA": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Forty-one, a night-shift hospital cleaner, nine years with the same partner, three kids, chronically tired. The seeing half. She works the Appetite sites because nobody else will.",
+          "dm_notes": {
+            "combat_role": "She accepts help instantly and without ceremony, and she is the first adult in this module to treat the class as colleagues. Let that land."
+          }
+        },
+        {
+          "name": "Hiba Masayuki",
+          "role": "Kuroshiki sorcerer — Grade Three, the one who cuts",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_hiba",
+            "abilities": [
+              {
+                "name": "Sumi cleaver",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d10+4 slashing",
+                "range": "Melee",
+                "description": "Hurts a Kegare or an Arrear fully."
+              },
+              {
+                "name": "SUMI (7 per long rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "CLOT (reaction, 2 Sumi)",
+                "type": "Trait",
+                "description": "halve the damage of one hit on himself or on Setsu. Usually Setsu."
+              },
+              {
+                "name": "ADEQUATE",
+                "type": "Trait",
+                "description": "he has one trick, it works, and he has done it without a night off for nine years. That is the Kuroshiki in one person."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "4",
+            "tier": 2,
+            "HP": 66,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 16,
+            "DEX": 14,
+            "CON": 15,
+            "INT": 10,
+            "WIS": 13,
+            "CHA": 11
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Forty-four, the cutting half, Setsu’s partner since 2017, and a man who talks almost entirely in weather and football.",
+          "dm_notes": {
+            "combat_role": "Flat, unbothered, competent. If a PC saves his life he will be mortified and will bring them a melon."
+          }
+        },
+        {
+          "name": "Akitsu Nami",
+          "role": "Kuroshiki sorcerer — Grade Three, Reverse Ink",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_akitsu",
+            "abilities": [
+              {
+                "name": "Touch",
+                "type": "Action",
+                "attackBonus": "+4",
+                "damage": "1d6 bludgeoning",
+                "range": "Melee",
+                "description": "She has never hit anybody on purpose."
+              },
+              {
+                "name": "SUMI (10 per long rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "REVERSE INK (action, 3 Sumi, three times per long rest)",
+                "type": "Trait",
+                "description": "heals a creature 4d8 and removes one condition. It works on anybody, including a PC, including at four in the morning, including when she is asleep when they arrive."
+              },
+              {
+                "name": "NEVER THE ONE WHO NEEDS IT",
+                "type": "Trait",
+                "description": "every house protects her so completely that she has not chosen anything for herself since she was fifteen, and she does not notice, and a PC asking her what she wants is the most destabilising question in the appendix."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "4",
+            "tier": 2,
+            "HP": 60,
+            "AC": 13,
+            "speed": "30 ft",
+            "STR": 10,
+            "DEX": 14,
+            "CON": 13,
+            "INT": 14,
+            "WIS": 16,
+            "CHA": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Twenty-two, the only Reverse Ink healer in the three houses. Two hundred and eleven sorcerers healed, thanked by perhaps thirty. A futon that is never put away.",
+          "dm_notes": {
+            "combat_role": "Not a fight. She is where the class carry somebody. Gentle, funny, and visibly running on nothing."
+          }
+        },
+        {
+          "name": "Fuyuki Ran",
+          "role": "Kuroshiki sorcerer — Grade Two, eleven years into a Pact",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_fuyuki",
+            "abilities": [
+              {
+                "name": "Multiattack — two Sumi strikes",
+                "type": "Action",
+                "attackBonus": "+8",
+                "damage": "2d10+4 force each",
+                "range": "Melee",
+                "description": "Two strikes per turn. These numbers assume the Pact is being kept."
+              },
+              {
+                "name": "SUMI (12 per long rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "THE PACT, KEPT",
+                "type": "Trait",
+                "description": "outdoors, and silent: +2 to his save DC and +2d8 damage once per turn. He has never broken it."
+              },
+              {
+                "name": "INDOORS HE IS GRADE FOUR",
+                "type": "Trait",
+                "description": "no bonus, no confidence, and he will leave a building rather than fight in one. He has not been in a room with his own family in a decade."
+              },
+              {
+                "name": "VEIL (action, 2 Sumi)",
+                "type": "Trait",
+                "description": "up to 100 ft across."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "8",
+            "tier": 3,
+            "HP": 110,
+            "AC": 16,
+            "speed": "35 ft",
+            "STR": 15,
+            "DEX": 18,
+            "CON": 16,
+            "INT": 14,
+            "WIS": 12,
+            "CHA": 8
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Thirty-eight, and eleven years into a Pact: he declared aloud in 2015 that he would not speak indoors, and he has kept it. The strongest Grade Two in the Kanto region and very nearly not a person. He writes on a small slate.",
+          "dm_notes": {
+            "combat_role": "The faction’s cost, standing in a car park at two in the morning, extremely good at this. The Kuroshiki hold him up as proof a Pact works and avoid him at the New Year."
+          }
+        },
+        {
+          "name": "Nunome Hoshi",
+          "role": "Kuroshiki student — Grade Four",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_nunome",
+            "abilities": [
+              {
+                "name": "Brush",
+                "type": "Action",
+                "attackBonus": "+2",
+                "damage": "1d4 force",
+                "range": "Melee",
+                "description": "And she apologises."
+              },
+              {
+                "name": "SUMI (2 per long rest), both of which she will waste",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "SHE SEES EVERYTHING",
+                "type": "Trait",
+                "description": "Kegare, Veils, Arrears and wardens, without Sumi, without a Mark, at any range she has line of sight to. Nobody else in this module can do that, including Shirasagi Rei."
+              },
+              {
+                "name": "SHE HAS THE APPLICATION ON HER PHONE",
+                "type": "Trait",
+                "description": "U.A., next intake. Tachibana Gen will not sign it either."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1/4",
+            "tier": 1,
+            "HP": 20,
+            "AC": 12,
+            "speed": "30 ft",
+            "STR": 9,
+            "DEX": 14,
+            "CON": 11,
+            "INT": 12,
+            "WIS": 18,
+            "CHA": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Fifteen, at Kurama on sufferance, the only person in the Rite not born into a house. She has simply seen Kegare since she was four. Bad at Sumi, bad at fighting, extraordinary at seeing.",
+          "dm_notes": {
+            "combat_role": "Not a fight. The easiest person in the Underground for Class 1-A to love and the hardest one to help."
+          }
+        },
+        {
+          "name": "Mibu Kanae",
+          "role": "Kuroshiki — head of the Mibu house, Grade One",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_mibu_kanae",
+            "abilities": [
+              {
+                "name": "Multiattack — three blood lances",
+                "type": "Action",
+                "attackBonus": "+10",
+                "damage": "3d8+4 piercing each",
+                "range": "60 ft",
+                "description": "Three lances per turn."
+              },
+              {
+                "name": "SUMI (18 per long rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "MIBU BLOOD RITE, AT THE TOP OF THE HOUSE",
+                "type": "Trait",
+                "description": "Red Bind (STR DC 18 or restrained), Clot, and a VEIL the size of a ward."
+              },
+              {
+                "name": "NOT IN THE FIELD",
+                "type": "Trait",
+                "description": "she will not fight, and these numbers exist for the one session in which she has to. If the class ever see them used, something has gone extremely wrong in Hachiōji."
+              },
+              {
+                "name": "SHE WILL NOT THANK THEM",
+                "type": "Trait",
+                "description": "and will not refuse their help, and the second time they are useful she starts sending them where she cannot send a pair. That is the Kuroshiki alliance, and it is never announced."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "11",
+            "tier": 3,
+            "HP": 165,
+            "AC": 17,
+            "speed": "30 ft",
+            "STR": 12,
+            "DEX": 16,
+            "CON": 16,
+            "INT": 18,
+            "WIS": 19,
+            "CHA": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Sixty-four. Lost a daughter to a Grade One in 2009 and has not been in the field since. Runs the house from a tatami room in Hachiōji with a map, a phone and a list of nineteen pairs.",
+          "dm_notes": {
+            "combat_role": "Brisk, unsentimental, and deciding what Tsubaki is allowed to do in the next room."
+          }
+        },
+        {
+          "name": "Tachibana Gen",
+          "role": "Kuroshiki — headmaster of the Kurama Rite School, Grade One",
+          "quirk_mechanics": {
+            "source": "Encounter preset — kuro_tachibana",
+            "abilities": [
+              {
+                "name": "Multiattack — two Sumi palms",
+                "type": "Action",
+                "attackBonus": "+9",
+                "damage": "2d10+3 force each",
+                "range": "Melee",
+                "description": "Two palms per turn."
+              },
+              {
+                "name": "SUMI (16 per long rest)",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "THE SCHOOL VEIL",
+                "type": "Trait",
+                "description": "the whole Kurama site, permanently, which is why a seminary in the hills above Hachiōji has never once been photographed from the air."
+              },
+              {
+                "name": "NOT A FIGHT",
+                "type": "Trait",
+                "description": "he is a no. He says the reason calmly, once, offers tea, and means every word of it."
+              },
+              {
+                "name": "IF THE CLASS GO ROUND HIM",
+                "type": "Trait",
+                "description": "he knows within a day, and is disappointed rather than angry, which is worse, and he writes to U.A. about it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "10",
+            "tier": 3,
+            "HP": 150,
+            "AC": 18,
+            "speed": "30 ft",
+            "STR": 13,
+            "DEX": 14,
+            "CON": 17,
+            "INT": 19,
+            "WIS": 20,
+            "CHA": 17
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Kuroshiki. Fifty-eight, and the closed door. A sorcerer who can see Kegare cannot stop seeing them, there is no exam for whether a fifteen-year-old can carry that, and he has buried pupils who could not.",
+          "dm_notes": {
+            "combat_role": "Never a combat. The most reasonable refusal in the module, and the one the class will argue about on the way home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-ledger",
+      "name": "The Ledger",
+      "description": "A department. It has collected the dead of this city since the Heian court first wrote a date next to a name, and it does the work the way any department does: in rounds, on a schedule, with forms, in black uniforms, politely. Its establishment was set at four hundred wardens in 1869 and has never been revised, so the city is in arrears — and a thing left uncollected goes wrong.",
+      "structure": "Runner, Clerk, Hand, Desk — one of the Thirteen — and the First Desk, who holds the book everybody is in. Filed here alongside the Arrears they exist to collect.",
+      "public_awareness": "None, and no concealment either. Everybody has seen them: they wear black, they are courteous, and they turn up at accidents. Cameras record a warden as a smudge, and anybody who can see one clearly is assumed to have a perception quirk and is written down as having one.",
+      "tier_introduced": 3,
+      "colour": "#1F2430",
+      "villains": [
+        {
+          "name": "Hibino Asa",
+          "role": "The Ledger — Runner of the Ninth Round",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_hibino_asa",
+            "abilities": [
+              {
+                "name": "Notice",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "1d6+4 force",
+                "range": "Melee",
+                "description": "She hits people with a rolled-up form. It works better than it should."
+              },
+              {
+                "name": "A Mark (action, once per day)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "No damage",
+                "range": "Touch",
+                "description": "She inks a character on the back of a willing creature’s hand: they see wardens, writs and Arrears permanently. It costs them a page, and she explains that clearly first, every time."
+              },
+              {
+                "name": "FILED",
+                "type": "Trait",
+                "description": "a warden on duty does not appear on any camera, and anybody without a Mark, a Sumi pool or recent proximity to their own death sees only a person in black they will not remember. Quirk attacks still hit her perfectly well."
+              },
+              {
+                "name": "THE ROUND",
+                "type": "Trait",
+                "description": "she knows where every Arrear in her district is standing, and how long it has been there, and will tell anybody who asks politely."
+              },
+              {
+                "name": "NOT A FIGHT",
+                "type": "Trait",
+                "description": "the friendliest thing in the Underground, and the most upsetting: four of the Case 9 names are in her notebook with ticks against them, filed correctly, and she would like to know whether there was a problem with it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "2",
+            "tier": 1,
+            "HP": 40,
+            "AC": 14,
+            "speed": "35 ft",
+            "STR": 10,
+            "DEX": 18,
+            "CON": 12,
+            "INT": 14,
+            "WIS": 15,
+            "CHA": 16,
+            "quirk_save_DC": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Fifteen, and has been fifteen since 1998. A satchel, a bicycle, a pencil she licks, and the best records in the department. No writ — Runners do not get one, and she has asked four times.",
+          "dm_notes": {
+            "combat_role": "Cheerful, chatty, and relieved to have somebody to talk to. Deliver the notebook flatly and then say nothing."
+          }
+        },
+        {
+          "name": "Ōmae Toshi",
+          "role": "The Ledger — Clerk of the Third Round",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_omae",
+            "abilities": [
+              {
+                "name": "Writ: Short Notice",
+                "type": "Action",
+                "attackBonus": "+8",
+                "damage": "2d10+4 slashing",
+                "range": "Melee",
+                "description": "Hurts an Arrear or a Kegare fully."
+              },
+              {
+                "name": "First Reading (once per fight)",
+                "type": "Action",
+                "attackBonus": "WIS DC 15",
+                "damage": "—",
+                "range": "30 ft",
+                "description": "\"Short Notice, with respect.\" On a failed save the target loses its reaction and bonus action until the end of its next turn, because it has been served."
+              },
+              {
+                "name": "FILED",
+                "type": "Trait",
+                "description": "on duty he does not appear on any camera, and anybody without a Mark, a Sumi pool or recent proximity to their own death sees only a person in black they will not remember. Quirk attacks still hit him perfectly well."
+              },
+              {
+                "name": "HIS ROUND IS CORRECT TO THE MINUTE",
+                "type": "Trait",
+                "description": "and he will not be late for it, including to finish a fight. If the round calls, he goes, mid-sentence."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "6",
+            "tier": 2,
+            "HP": 95,
+            "AC": 16,
+            "speed": "30 ft",
+            "STR": 15,
+            "DEX": 16,
+            "CON": 16,
+            "INT": 15,
+            "WIS": 16,
+            "CHA": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Looks fifty, has for ninety years, holds Shibuya, carries a writ called SHORT NOTICE. Four hundred and six written complaints about the establishment figure in sixty years, every one acknowledged, none answered.",
+          "dm_notes": {
+            "combat_role": "The Ledger’s institutional anger with a face on it. He will tell the class the whole truth about the department, bitterly, at length, while continuing to do the job perfectly."
+          }
+        },
+        {
+          "name": "Nasu Koharu",
+          "role": "The Ledger — Clerk, six weeks in post",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_nasu",
+            "abilities": [
+              {
+                "name": "Writ: it has not told her its name yet",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d8+4 slashing",
+                "range": "Melee",
+                "description": "A writ agrees with its bearer and then introduces itself, and hers has not, and nobody will tell her whether six weeks is a long time."
+              },
+              {
+                "name": "FILED",
+                "type": "Trait",
+                "description": "as every warden."
+              },
+              {
+                "name": "VERY GOOD AT THE WORK",
+                "type": "Trait",
+                "description": "the best collection rate of any new Clerk in forty years, which everybody has noticed and nobody has mentioned to her."
+              },
+              {
+                "name": "AND VERY BAD AT THE REST OF IT",
+                "type": "Trait",
+                "description": "she has started finding reasons to be on that street at the hour the lights go on. There is no rule against where she stands."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 72,
+            "AC": 15,
+            "speed": "35 ft",
+            "STR": 11,
+            "DEX": 18,
+            "CON": 13,
+            "INT": 14,
+            "WIS": 13,
+            "CHA": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Nineteen, and was alive in the spring. Her round is the Setagaya streets she grew up on, which is normal practice and is not meant as a cruelty. Her mother’s house is on it. She is not permitted to knock.",
+          "dm_notes": {
+            "combat_role": "Not a fight unless the class make one. The faction’s wound, and the only person who can tell her what happens if she knocks is a struck-off Desk who sells sweets three wards away."
+          }
+        },
+        {
+          "name": "Kajiura",
+          "role": "The Ledger — Hand of the Fourth Desk",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_kajiura",
+            "abilities": [
+              {
+                "name": "Writ: Second Frost",
+                "type": "Action",
+                "attackBonus": "+9",
+                "damage": "3d10+5 slashing + 2d10 cold",
+                "range": "Melee",
+                "description": "Hurts an Arrear or a Kegare fully."
+              },
+              {
+                "name": "First Reading (once per fight)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "4d10 cold",
+                "range": "30 ft cone",
+                "description": "\"Second Frost, settle.\" DEX DC 16 or 4d10 cold and speed 0 until the end of its next turn."
+              },
+              {
+                "name": "FILED",
+                "type": "Trait",
+                "description": "as Hibino Asa."
+              },
+              {
+                "name": "NO COUNTERSIGNATURE",
+                "type": "Trait",
+                "description": "he will not draw Second Frost outside his jurisdiction, and almost nothing in Tokyo is inside it. He is a CR 9 stat block standing perfectly still with his hands at his sides, and that is not a bug."
+              },
+              {
+                "name": "WITH A COUNTERSIGNATURE",
+                "type": "Trait",
+                "description": "forged, granted, or signed by a PC who did not read the form — he is the best ally in the Underground and ends most fights in two rounds."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "9",
+            "tier": 3,
+            "HP": 150,
+            "AC": 17,
+            "speed": "30 ft",
+            "STR": 20,
+            "DEX": 14,
+            "CON": 18,
+            "INT": 12,
+            "WIS": 16,
+            "CHA": 10,
+            "quirk_save_DC": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Seven feet, black uniform, a writ called Second Frost, and a Desk above him that has been vacant since 1945 — which means his countersignatures come from nowhere and most of his authority is theoretical.",
+          "dm_notes": {
+            "combat_role": "One sentence per scene, maximum, and always a procedural observation. The sentence he says when a PC is about to die is the most useful thing anybody says all chapter."
+          }
+        },
+        {
+          "name": "Mutō Rika",
+          "role": "The Ledger — Hand of the Eleventh Desk",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_muto",
+            "abilities": [
+              {
+                "name": "Writ: Long Round",
+                "type": "Action",
+                "attackBonus": "+10",
+                "damage": "3d10+5 slashing + 2d8 force",
+                "range": "Melee",
+                "description": "Hurts an Arrear or a Kegare fully."
+              },
+              {
+                "name": "First Reading",
+                "type": "Action",
+                "attackBonus": "CON DC 17",
+                "damage": "5d10 force",
+                "range": "20-ft radius",
+                "description": "\"Long Round, close it.\" An Arrear that fails is collected outright, with no death saves and no second round."
+              },
+              {
+                "name": "FILED",
+                "type": "Trait",
+                "description": "as every warden."
+              },
+              {
+                "name": "SHE HAS HER COUNTERSIGNATURE",
+                "type": "Trait",
+                "description": "the whole difference between her and Kajiura, and the DM should put them in the same scene exactly once."
+              },
+              {
+                "name": "SHE WILL DEPUTISE A STUDENT",
+                "type": "Trait",
+                "description": "in writing, on the spot, to save forty minutes. She is allowed to. She should not. Whatever the class sign, let it be real, and let it still be real three chapters later."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "10",
+            "tier": 3,
+            "HP": 160,
+            "AC": 18,
+            "speed": "35 ft",
+            "STR": 18,
+            "DEX": 18,
+            "CON": 17,
+            "INT": 14,
+            "WIS": 15,
+            "CHA": 11
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Forty-ish in appearance. Her Desk is filled and signs what she puts in front of it, so she has collected two thousand one hundred Arrears this year. The most effective warden in Tokyo, and finished.",
+          "dm_notes": {
+            "combat_role": "Flat, fast, courteous, asleep on her feet. Ends most fights in two rounds and is already looking at the next address."
+          }
+        },
+        {
+          "name": "Kuribayashi Ayame",
+          "role": "The Ledger — the Ninth Desk",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_kuribayashi",
+            "abilities": [
+              {
+                "name": "Writ: Fair Copy",
+                "type": "Action",
+                "attackBonus": "+12",
+                "damage": "4d10+6 force",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "SECOND READING: THE NINTH ROUND (once)",
+                "type": "Trait",
+                "description": "a 90-ft radius becomes her jurisdiction. Inside it, every creature’s name, date and column are read aloud in the order they entered, and nothing may be done inside it that is not written down."
+              },
+              {
+                "name": "NOT A FIGHT",
+                "type": "Trait",
+                "description": "she is the wall the class can actually argue with. Her answer about the thing under the barrier at Yanaka is that it is not in her jurisdiction, which is true; that she will not sign outside it, which is true; and that the Fourth Desk is where the request belongs, which is the problem."
+              },
+              {
+                "name": "SHE WILL MEET A FIFTEEN-YEAR-OLD",
+                "type": "Trait",
+                "description": "the only Desk who will. Twenty minutes, a straight answer, and no help whatsoever."
+              },
+              {
+                "name": "SHE CAN BE MOVED",
+                "type": "Trait",
+                "description": "it takes a reason good enough to put in writing, and the DM should decide in advance what that would look like and then let the players find something better."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "13",
+            "tier": 3,
+            "HP": 230,
+            "AC": 19,
+            "speed": "35 ft",
+            "STR": 15,
+            "DEX": 19,
+            "CON": 18,
+            "INT": 20,
+            "WIS": 21,
+            "CHA": 17
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Holds the jurisdiction Hibino Asa runs notices in, and reads every single thing she signs. Not an obstruction and not an ally. A reader, and a correct one.",
+          "dm_notes": {
+            "combat_role": "Courteous, unhurried, reading. She is not withholding anything. She is simply correct, which is worse."
+          }
+        },
+        {
+          "name": "Shirouzu Genbei",
+          "role": "The Ledger — struck off in 1954",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_shirouzu_genbei",
+            "abilities": [
+              {
+                "name": "Writ: Long Summer",
+                "type": "Action",
+                "attackBonus": "+10",
+                "damage": "4d8+5 slashing",
+                "range": "Melee",
+                "description": "It still answers to him, which is technically theft."
+              },
+              {
+                "name": "STRUCK OFF",
+                "type": "Trait",
+                "description": "he is not Filed. Cameras see him. He pays tax. He finds this hilarious."
+              },
+              {
+                "name": "A COUNTERSIGNATURE, FORGED (ritual, one hour)",
+                "type": "Trait",
+                "description": "indistinguishable from a real one. His price is never money: a favour, an errand, a true answer to a question he asks, or a jar of something from the Astral Court’s bathhouse."
+              },
+              {
+                "name": "NOT A FIGHT",
+                "type": "Trait",
+                "description": "the Ledger’s way in and its only sympathetic authority."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "11",
+            "tier": 3,
+            "HP": 180,
+            "AC": 18,
+            "speed": "35 ft",
+            "STR": 14,
+            "DEX": 20,
+            "CON": 16,
+            "INT": 18,
+            "WIS": 18,
+            "CHA": 17,
+            "quirk_save_DC": 17
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Struck off in 1954 for a countersignature he wrote himself. Runs a sweet shop in Yanaka, three streets from the crossing. Was a Desk. Still writes like one. Not a fight.",
+          "dm_notes": {
+            "combat_role": "Delighted to see visitors. Sells them something cheap first. Tells them the truth in the wrong order."
+          }
+        },
+        {
+          "name": "Tōno Shigemori",
+          "role": "The Ledger — the First Desk",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_tono_first_desk",
+            "abilities": [
+              {
+                "name": "Writ: The Whole Of It",
+                "type": "Action",
+                "attackBonus": "+13",
+                "damage": "4d12+6 force",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "SECOND READING: THE DEPARTMENT (once)",
+                "type": "Trait",
+                "description": "a 120-ft radius becomes his jurisdiction. Inside it he cannot be surprised or moved, no creature may take the Dash action, and every creature hears its own page read out."
+              },
+              {
+                "name": "ONE QUESTION",
+                "type": "Trait",
+                "description": "he will answer exactly one question truthfully, to anybody who reaches him. The price is a page with their name on it, and he will say so, and he will not show them the date."
+              },
+              {
+                "name": "NOT A FIGHT",
+                "type": "Trait",
+                "description": "like the Legate and Shirasagi Rei, beyond any level this module reaches. He is a negotiation."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "16",
+            "tier": 3,
+            "HP": 280,
+            "AC": 20,
+            "speed": "40 ft",
+            "STR": 18,
+            "DEX": 22,
+            "CON": 20,
+            "INT": 22,
+            "WIS": 22,
+            "CHA": 20,
+            "quirk_save_DC": 20
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Holds the book. Everybody in the city is in it, on a page, with a date, and the dates are not wrong. Unfailingly polite, entirely without malice, and the least negotiable thing in this campaign. Not a fight.",
+          "dm_notes": {
+            "combat_role": "He does not threaten and he does not bargain. He has an appointment at eleven. The horror is entirely in how reasonable he is about the price."
+          }
+        },
+        {
+          "name": "Arrear, One Month Overdue",
+          "role": "An Arrear — a soul that was not collected on time",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_arrear_month",
+            "abilities": [
+              {
+                "name": "Grasp",
+                "type": "Action",
+                "attackBonus": "+4",
+                "damage": "2d6+2 necrotic",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "OVERDUE",
+                "type": "Trait",
+                "description": "quirk damage is halved against it. Radiant damage, Sumi-infused attacks and writs hurt it fully."
+              },
+              {
+                "name": "WAITING",
+                "type": "Trait",
+                "description": "it cannot willingly move more than 30 ft from the spot it was told to wait in, and it will not pursue. It also will not stop."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1",
+            "tier": 1,
+            "HP": 30,
+            "AC": 12,
+            "speed": "20 ft",
+            "STR": 14,
+            "DEX": 10,
+            "CON": 14,
+            "INT": 6,
+            "WIS": 8,
+            "CHA": 5
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Somebody who was not collected on time and has been standing where they were told to stand for five weeks. Still mostly shaped like a person, which is worse.",
+          "dm_notes": {
+            "combat_role": "It does not hunt. It stands in a stairwell, or under a barrier, or at the back of a hospital car park, and anybody who comes within reach is within reach."
+          }
+        },
+        {
+          "name": "Arrear, One Year Overdue",
+          "role": "An Arrear — a soul that was not collected on time",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_arrear_year",
+            "abilities": [
+              {
+                "name": "Multiattack — two grasps",
+                "type": "Action",
+                "attackBonus": "+6",
+                "damage": "2d8+3 necrotic each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "Still due (recharge 5–6)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "No damage",
+                "range": "20 ft radius",
+                "description": "It says the date it was supposed to be collected on. WIS DC 13 or frightened until the end of its next turn."
+              },
+              {
+                "name": "OVERDUE",
+                "type": "Trait",
+                "description": "quirk damage halved; radiant, Sumi and writs hurt it fully."
+              },
+              {
+                "name": "WAITING",
+                "type": "Trait",
+                "description": "30 ft from its spot, no pursuit, no stopping."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "4",
+            "tier": 2,
+            "HP": 70,
+            "AC": 14,
+            "speed": "25 ft",
+            "STR": 17,
+            "DEX": 12,
+            "CON": 16,
+            "INT": 5,
+            "WIS": 9,
+            "CHA": 5,
+            "quirk_save_DC": 13
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. Twelve months of standing still. It has stopped having a face and started having a direction.",
+          "dm_notes": {
+            "combat_role": "Immobile, relentless, and loud about one number. The fight is a positioning puzzle, not a chase."
+          }
+        },
+        {
+          "name": "Mihara Sachiko",
+          "role": "An Arrear — nine years overdue, and a name",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_arrear_mihara",
+            "abilities": [
+              {
+                "name": "Multiattack — two grasps",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "2d8+3 necrotic each",
+                "range": "Melee",
+                "description": "Two grasps per turn."
+              },
+              {
+                "name": "The nineteenth of October (recharge 5–6)",
+                "type": "Action",
+                "attackBonus": "WIS DC 14",
+                "damage": "—",
+                "range": "20 ft",
+                "description": "She says the date. On a failure, frightened until the end of its next turn. A creature that answers with its own name is immune to it for the rest of the fight."
+              },
+              {
+                "name": "OVERDUE",
+                "type": "Trait",
+                "description": "quirk damage is halved against her. Radiant damage, Sumi-infused attacks and writs hurt her fully."
+              },
+              {
+                "name": "WAITING",
+                "type": "Trait",
+                "description": "the fourth landing, and thirty feet, and no further. She will not pursue. She also will not stop."
+              },
+              {
+                "name": "SHE HAS A PAGE AND A PHOTOGRAPH",
+                "type": "Trait",
+                "description": "Hibino Asa has flagged her eleven times and keeps a newspaper photograph of her clipped inside the notebook, in uniform, at a works outing."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "6",
+            "tier": 2,
+            "HP": 88,
+            "AC": 15,
+            "speed": "25 ft",
+            "STR": 17,
+            "DEX": 12,
+            "CON": 16,
+            "INT": 5,
+            "WIS": 9,
+            "CHA": 5
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. The stairwell behind the Ōta multi-storey. Forty-three, a contract cleaner, collapsed on the fourth landing on the nineteenth of October 2017, and was told to wait, and has. She says the date. She has said it roughly four hundred thousand times.",
+          "dm_notes": {
+            "combat_role": "Run the fight. Then run Asa at the bottom of the stairs, cheerful about her records, asking whether there was a problem with them."
+          }
+        },
+        {
+          "name": "Arrear, Nine Months Overdue",
+          "alias": "the one under the barrier",
+          "role": "An Arrear — and a Kegare, which is why nobody has dealt with it",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_arrear_barrier",
+            "abilities": [
+              {
+                "name": "Multiattack — three grasps",
+                "type": "Action",
+                "attackBonus": "+8",
+                "damage": "2d10+4 necrotic each",
+                "range": "15 ft reach",
+                "description": ""
+              },
+              {
+                "name": "Four minutes (start of each round)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "No damage",
+                "range": "20 ft of the rails",
+                "description": "The barriers come down. Everything within 20 ft of the rails is pushed 10 ft toward the crossing (STR DC 15 to resist), then a train goes over, then they go up."
+              },
+              {
+                "name": "BOTH AND NEITHER",
+                "type": "Trait",
+                "description": "it is an Arrear and a Kegare at once. Unseen without Sumi or a Mark, Born of Dread, and Overdue, and the three rules stack, which is exactly why nobody has dealt with it."
+              },
+              {
+                "name": "WAITING",
+                "type": "Trait",
+                "description": "it will not leave the crossing under any circumstances, including to save itself."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "8",
+            "tier": 3,
+            "HP": 120,
+            "AC": 15,
+            "speed": "25 ft",
+            "STR": 18,
+            "DEX": 14,
+            "CON": 18,
+            "INT": 6,
+            "WIS": 11,
+            "CHA": 6,
+            "quirk_save_DC": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. The Yanaka level crossing. Nine months in the four inches under the barrier arm, because the Rite calls it a Kegare and the Ledger calls it an Arrear and nobody will sign. Chapter 8’s Contact encounter.",
+          "dm_notes": {
+            "combat_role": "Not a hard fight for a party at level 11; a strange one. Two wardens will watch and will not help, and will be helpful about it."
+          }
+        },
+        {
+          "name": "Arrear, A Century Overdue",
+          "role": "An Arrear — a soul that was not collected on time",
+          "quirk_mechanics": {
+            "source": "Encounter preset — ledger_arrear_century",
+            "abilities": [
+              {
+                "name": "Multiattack — four grasps",
+                "type": "Action",
+                "attackBonus": "+10",
+                "damage": "3d10+5 necrotic each",
+                "range": "Melee",
+                "description": ""
+              },
+              {
+                "name": "The wrong date (recharge 5–6)",
+                "type": "Action",
+                "attackBonus": "—",
+                "damage": "6d8 psychic",
+                "range": "40 ft radius",
+                "description": "WIS DC 18 or 6d8 psychic and frightened 1 minute; half and no fear on a save. A creature that answers with its own name is immune to The Wrong Date for the rest of the fight."
+              },
+              {
+                "name": "OVERDUE, and BORN OF DREAD if you want it both ways",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "WAITING, STILL",
+                "type": "Trait",
+                "description": "a 60-ft radius it has not left since the Occupation. Inside it, advantage on everything. Outside it, it cannot go."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "13",
+            "tier": 3,
+            "HP": 210,
+            "AC": 17,
+            "speed": "30 ft",
+            "STR": 21,
+            "DEX": 16,
+            "CON": 20,
+            "INT": 8,
+            "WIS": 14,
+            "CHA": 8,
+            "quirk_save_DC": 18
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "The Ledger. A hundred and ten years at the back of a building that was knocked down in 1962. There is no person left in it and there is still a date.",
+          "dm_notes": {
+            "combat_role": "Only if a third season wants it. The Ledger’s version of the Roll Call: beaten by people who refuse to be a number, and by nothing else."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsukebarai",
+      "name": "Tsukebarai",
+      "description": "A teahouse four streets behind the Yanaka cemetery that will sell you anything and will not take money for it. A customer asks for something in their own words, the House names a price once, and the price is always something the customer already has. A tab has no date on it, which is the whole quarrel with the Ledger.",
+      "structure": "Guest, Debtor, Part-time, Keeper, and the Proprietress, of whom there has only ever been one. Nobody here fights the class.",
+      "public_awareness": "Total, and it has never mattered. It is a registered business with a food hygiene certificate in a frame by the till, a listing in the ward tourism leaflet and three reviews online, all four stars, all about the warabimochi.",
+      "tier_introduced": 3,
+      "colour": "#7A5C3E",
+      "villains": [
+        {
+          "name": "Kisaragi Towa",
+          "role": "Tsukebarai — the Proprietress",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_kisaragi_towa",
+            "abilities": [
+              {
+                "name": "THESE NUMBERS ARE CORRECT AND THEY ARE A TRAP",
+                "type": "Trait",
+                "description": "twenty-two hit points, no armour, no attacks, will not be moved from the room. Anybody can kill her. Nobody has."
+              },
+              {
+                "name": "QUESTIONS ARE FREE",
+                "type": "Trait",
+                "description": "she answers anything put to her straight, truthfully, at no charge, including about herself and the other four factions. Information is not her stock."
+              },
+              {
+                "name": "SHE NAMES A PRICE ONCE",
+                "type": "Trait",
+                "description": "never twice, never lower, never in writing."
+              },
+              {
+                "name": "IF A PC KILLS HER",
+                "type": "Trait",
+                "description": "every tab in Tokyo comes due that night, all at once, to whoever holds them. Nothing in this module is prepared for that. Stop the session and ask them to be sure."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 22,
+            "AC": 10,
+            "speed": "0 ft (she cannot leave the House)",
+            "STR": 8,
+            "DEX": 10,
+            "CON": 10,
+            "INT": 20,
+            "WIS": 20,
+            "CHA": 20
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Ageless, amused, straight with everybody. Owns every tab in Tokyo and cannot cross her own doorstep — not by custom, by the terms of her own account. The only character in the module who answers any question truthfully and for free.",
+          "dm_notes": {
+            "combat_role": "Never a combatant. If the encounter manager has her on the board, something has gone wrong at the table and the DM should say so out loud."
+          }
+        },
+        {
+          "name": "Endō Kunie",
+          "role": "Tsukebarai — Keeper, appraisals",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_endo_kunie",
+            "abilities": [
+              {
+                "name": "SHE DECIDES WHAT A THING IS WORTH",
+                "type": "Trait",
+                "description": "and she is never wrong and never consulted twice."
+              },
+              {
+                "name": "THE FOUR-SECOND LOOK",
+                "type": "Trait",
+                "description": "she can look at a person and name the thing they would least like to lose. The DM should decide what she sees in each PC before the session and should not say it unless a player asks her directly, and then should say it exactly."
+              },
+              {
+                "name": "SHE DOES NOT ENJOY IT",
+                "type": "Trait",
+                "description": "brisk, funny, extremely good company, and the only member of staff who has ever argued with Towa about a price, twice, and lost both times, and was right once."
+              },
+              {
+                "name": "IF ATTACKED",
+                "type": "Trait",
+                "description": "she puts the cups down first. She does not fight and does not run and is not afraid of the class, and it is very obvious that this is not the first time."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 70,
+            "AC": 13,
+            "speed": "30 ft",
+            "STR": 11,
+            "DEX": 15,
+            "CON": 14,
+            "INT": 18,
+            "WIS": 19,
+            "CHA": 17
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Sixty-one, thirty-four years behind that counter, and the one who decides what a thing is worth. Towa names the price out loud; Kunie worked out what it should be four seconds after the customer walked in.",
+          "dm_notes": {
+            "combat_role": "Never a combatant. Nobody here fights the class."
+          }
+        },
+        {
+          "name": "Utsugi Nao",
+          "role": "Tsukebarai — Keeper, collections",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_utsugi_nao",
+            "abilities": [
+              {
+                "name": "Unarmed strike",
+                "type": "Action",
+                "attackBonus": "+7",
+                "damage": "1d6+4 bludgeoning",
+                "range": "Melee",
+                "description": "Two per action. She fights to leave, never to win."
+              },
+              {
+                "name": "SHE IS NOT AN ENCOUNTER",
+                "type": "Trait",
+                "description": "she states what she has come for, takes it, and leaves. No roll to resist, because the thing was agreed."
+              },
+              {
+                "name": "AGREED AND WRITTEN",
+                "type": "Trait",
+                "description": "she can take only the named price, only once, and only from the person who named it. No save, no attack roll, no exception, and no substitute accepted in the moment even if it is better."
+              },
+              {
+                "name": "REFUSING IS NOT A FIGHT",
+                "type": "Trait",
+                "description": "she says \"then it stays open,\" writes nothing, and goes."
+              },
+              {
+                "name": "AT HALF HP",
+                "type": "Trait",
+                "description": "she stops, bows, and walks out through whoever is in the doorway. The tab is still open and the House still serves them next week."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "5",
+            "tier": 2,
+            "HP": 96,
+            "AC": 15,
+            "speed": "30 ft",
+            "STR": 12,
+            "DEX": 18,
+            "CON": 14,
+            "INT": 15,
+            "WIS": 18,
+            "CHA": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Thirty, polite, carries an empty furoshiki when she goes out and does not carry it back empty. She arrives on the day a tab comes due, takes the agreed thing, takes nothing else, and thanks the household.",
+          "dm_notes": {
+            "combat_role": "Run her flat and courteous and never raise her voice. She is the most frightening block in this file and she has no offensive trait worth the name."
+          }
+        },
+        {
+          "name": "Munakata Haru",
+          "role": "Tsukebarai — part-time, Thursdays and Sundays",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_munakata_haru",
+            "abilities": [
+              {
+                "name": "GOOD EAR",
+                "type": "Trait",
+                "description": "he hears a lie in a sentence. Advantage on Insight, and he never says so out loud in front of a customer."
+              },
+              {
+                "name": "HE WARNS THEM",
+                "type": "Trait",
+                "description": "the only member of staff who will. If the class are about to buy something stupid he finds a reason to drop a tray."
+              },
+              {
+                "name": "IF ATTACKED",
+                "type": "Trait",
+                "description": "hands up, apologises, genuinely upset. He does not defend the House and does not need to."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "1/2",
+            "tier": 1,
+            "HP": 38,
+            "AC": 12,
+            "speed": "30 ft",
+            "STR": 10,
+            "DEX": 14,
+            "CON": 12,
+            "INT": 13,
+            "WIS": 11,
+            "CHA": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Seventeen, apron, genuinely pleased to see customers. Bought something at fourteen and will not say what, and has four years left on it. Registered quirk: Good Ear, which is true and dull.",
+          "dm_notes": {
+            "combat_role": "Not a fight. He is the reason the fifth door is not cruel: the one person behind that counter who will tell a customer to listen to the whole price."
+          }
+        },
+        {
+          "name": "Shiga Momoka",
+          "role": "Tsukebarai — part-time, Tuesdays",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_shiga_momoka",
+            "abilities": [
+              {
+                "name": "QUIRK: TIDY (registered, true, dull)",
+                "type": "Trait",
+                "description": "things she puts down are where you would look for them. She finds this extremely funny as a quirk and it is, in fact, useful in a shop."
+              },
+              {
+                "name": "SHE WILL TELL THEM WHAT SHE PAID",
+                "type": "Trait",
+                "description": "the ability to taste coriander. She thinks it was a bargain, and she is right."
+              },
+              {
+                "name": "THE COUNTERWEIGHT TO HARU",
+                "type": "Trait",
+                "description": "he is four years into something he will not name, she is cheerful about hers, and both are true at once. Play her light and let the table hold two facts."
+              },
+              {
+                "name": "IF ATTACKED",
+                "type": "Trait",
+                "description": "baffled, then indignant, then holding a tray in front of herself like a shield. She is twenty-two."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 32,
+            "AC": 12,
+            "speed": "30 ft",
+            "STR": 10,
+            "DEX": 14,
+            "CON": 12,
+            "INT": 13,
+            "WIS": 11,
+            "CHA": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Twenty-two, art student, bought something at nineteen and tells customers exactly what she paid for it if they ask, which Towa permits, because the House does not hide its rates.",
+          "dm_notes": {
+            "combat_role": "Never a combatant. Nobody here fights the class."
+          }
+        },
+        {
+          "name": "Sekine Fumi",
+          "role": "Tsukebarai — a regular, and owes nothing",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_sekine_fumi",
+            "abilities": [
+              {
+                "name": "SHE OWES NOTHING",
+                "type": "Trait",
+                "description": "and she is sitting in the window every single time the class come in."
+              },
+              {
+                "name": "SHE WILL TELL A PC WHAT SHE BOUGHT AND WHAT IT COST, cheerfully, and it is not a horror story, and that is the most disarming thing in this faction. The DM should invent it kindly and keep it small",
+                "type": "Trait",
+                "description": ""
+              },
+              {
+                "name": "WHY SHE MATTERS",
+                "type": "Trait",
+                "description": "she is the proof that the House keeps people rather than consuming them."
+              },
+              {
+                "name": "NOT A FIGHT, NOT A SECRET, NOT A TWIST",
+                "type": "Trait",
+                "description": "resist all three."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 14,
+            "AC": 10,
+            "speed": "25 ft",
+            "STR": 8,
+            "DEX": 10,
+            "CON": 10,
+            "INT": 15,
+            "WIS": 17,
+            "CHA": 16
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Eighty-four. Bought something in 1966, paid it in full in 1971, owes the House nothing at all, and has come in every Wednesday since for tea and forty minutes of conversation about nothing in particular.",
+          "dm_notes": {
+            "combat_role": "Never a combatant. Scenery with a heartbeat, in the window, every Wednesday."
+          }
+        },
+        {
+          "name": "Ōba Kensuke",
+          "role": "Tsukebarai — a debtor who will not pay",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_oba_kensuke",
+            "abilities": [
+              {
+                "name": "HE IS WELL",
+                "type": "Trait",
+                "description": "re-elected, in good health, with an open tab that has no date on it."
+              },
+              {
+                "name": "THE ONE TELL",
+                "type": "Trait",
+                "description": "he has begun leaving the lights on. All of them. The DM should never say why and should never decide why."
+              },
+              {
+                "name": "TOWA’S POSITION, STATED ONCE",
+                "type": "Trait",
+                "description": "\"then it stays open.\" She has not sent Nao again and will not be drawn on it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 40,
+            "AC": 12,
+            "speed": "30 ft",
+            "STR": 12,
+            "DEX": 12,
+            "CON": 13,
+            "INT": 15,
+            "WIS": 11,
+            "CHA": 17
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Forty-seven, a ward councillor in Taitō, bought something in 2011 and has refused Utsugi Nao three times: in 2019, in 2023 and in March. Nothing has happened to him. Nothing is going to happen to him.",
+          "dm_notes": {
+            "combat_role": "Horror by patience. Perfectly friendly to the class, will talk about ward business for as long as they let him, and the single most frightening thing in a faction with no monsters in it. Never resolve him."
+          }
+        },
+        {
+          "name": "Itō Nanako",
+          "role": "Tsukebarai — a Guest, aged eleven",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_ito_nanako",
+            "abilities": [
+              {
+                "name": "SHE OWES NOTHING",
+                "type": "Trait",
+                "description": "errands for warabimochi is not a tab, and Towa has been careful about it for five years."
+              },
+              {
+                "name": "SHE HAS BEEN IN THE BACK ROOM",
+                "type": "Trait",
+                "description": "at the age of six, because nobody had told her not to. She remembers it as \"boring\" and \"a lot of shelves.\" Towa has never mentioned it to anybody, including Kunie."
+              },
+              {
+                "name": "THE CAT FOLLOWS HER",
+                "type": "Trait",
+                "description": "nobody has explained that either."
+              },
+              {
+                "name": "THE LEVER AND THE DANGER",
+                "type": "Trait",
+                "description": "she will fetch things for a PC who asks nicely, and will not understand what she has fetched, and the House’s rules do not protect somebody who did not name a price."
+              },
+              {
+                "name": "IF ATTACKED",
+                "type": "Trait",
+                "description": "the DM should stop the session."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 12,
+            "AC": 13,
+            "speed": "30 ft",
+            "STR": 8,
+            "DEX": 16,
+            "CON": 11,
+            "INT": 12,
+            "WIS": 13,
+            "CHA": 15
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. Eleven, lives two doors down the lane, runs errands for the House in exchange for warabimochi, and owes nothing, because she has never asked for anything.",
+          "dm_notes": {
+            "combat_role": "Never a combatant. The one thread in this faction that could end badly without anybody intending it."
+          }
+        },
+        {
+          "name": "Kurihara Tatsu",
+          "role": "Tsukebarai — deliveries, and has never been inside",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_kurihara_tatsu",
+            "abilities": [
+              {
+                "name": "HE HAS NEVER BEEN INSIDE",
+                "type": "Trait",
+                "description": "nineteen years, crates left in the lane."
+              },
+              {
+                "name": "THE ONLY ENTIRELY ORDINARY PERSON IN FIVE FACTIONS",
+                "type": "Trait",
+                "description": "and therefore the easiest way into this one. He will talk about his round to anybody, for ages."
+              },
+              {
+                "name": "INCLUDING ABOUT THE CRATE that was heavier going out than it was coming in. He mentions it as a funny thing about a strange job. He has mentioned it to about forty people. Nobody has ever asked a second question",
+                "type": "Trait",
+                "description": ""
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 30,
+            "AC": 11,
+            "speed": "30 ft",
+            "STR": 14,
+            "DEX": 12,
+            "CON": 14,
+            "INT": 11,
+            "WIS": 10,
+            "CHA": 12
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai, from the outside. Fifty-three, drives a small flatbed, brings the House its crates on Mondays and Thursdays, has never once been inside, no tab and no idea. He thinks they do a lot of wholesale catering.",
+          "dm_notes": {
+            "combat_role": "Cheerful, chatty, utterly unhaunted. If the class want to find a teahouse that never advertises, this is the man who delivers to it."
+          }
+        },
+        {
+          "name": "Tachikawa Sumire",
+          "role": "Tsukebarai — a ranked Pro Hero with a tab",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_tachikawa_sumire",
+            "abilities": [
+              {
+                "name": "Service weapon, baton",
+                "type": "Action",
+                "attackBonus": "+8",
+                "damage": "1d8+5 bludgeoning",
+                "range": "Melee",
+                "description": "She is a competent ranked pro and will never use this on the class."
+              },
+              {
+                "name": "THE OFFER",
+                "type": "Trait",
+                "description": "she will transfer the tab, with both parties present and agreeing out loud, and give the PC anything she has, and she is not pretending it is a good deal."
+              },
+              {
+                "name": "SHE IS A PLACED TRACE",
+                "type": "Trait",
+                "description": "use her once, in the queue, leaving when she is recognised."
+              },
+              {
+                "name": "BOTH ANSWERS ARE CORRECT",
+                "type": "Trait",
+                "description": "a PC who says no has failed nothing. A PC who says yes has a line on their page and a woman who can remember her sister."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "6",
+            "tier": 2,
+            "HP": 78,
+            "AC": 16,
+            "speed": "30 ft",
+            "STR": 16,
+            "DEX": 16,
+            "CON": 15,
+            "INT": 13,
+            "WIS": 14,
+            "CHA": 14
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. A ranked Pro Hero in her fifties, in plain clothes, in the corner of a teahouse. Bought something in 1997 and has paid the instalment every year since, and the instalment is that she cannot remember her sister. She wants to stop.",
+          "dm_notes": {
+            "combat_role": "Not an opponent. The negotiation this faction is built around, made quietly, to one PC, outside on the lane afterwards."
+          }
+        },
+        {
+          "name": "The cat that is not a cat",
+          "role": "Tsukebarai — it counts the customers",
+          "quirk_mechanics": {
+            "source": "Encounter preset — tsuke_the_cat",
+            "abilities": [
+              {
+                "name": "ONE HIT POINT AND IT CANNOT BE HIT",
+                "type": "Trait",
+                "description": "the attack always lands somewhere the cat has just stopped being."
+              },
+              {
+                "name": "IT COUNTS",
+                "type": "Trait",
+                "description": "nothing else."
+              },
+              {
+                "name": "DO NOT EXPLAIN IT",
+                "type": "Trait",
+                "description": "it is a cat in a teahouse. Let somebody at the table decide it is important and be unable to prove it."
+              }
+            ]
+          },
+          "stat_block": {
+            "CR": "0",
+            "tier": 1,
+            "HP": 1,
+            "AC": 13,
+            "speed": "40 ft",
+            "STR": 3,
+            "DEX": 16,
+            "CON": 8,
+            "INT": 10,
+            "WIS": 16,
+            "CHA": 7
+          },
+          "campaign_appearances": [
+            "The Shortlist: After Hours"
+          ],
+          "tags": [
+            "After Hours"
+          ],
+          "personality": "Tsukebarai. It counts the customers. That is its entire function, and it is why Towa knows how many people came in, in what order, and which one spoke first.",
+          "dm_notes": {
+            "combat_role": "Scenery with a function. Put it on the board only so that a player can fail to do anything about it."
           }
         }
       ]

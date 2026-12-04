@@ -104,6 +104,27 @@ jobs:
           echo "Stamped version 1.0.$BUILD ($SHA)"
           cat version.json
 
+      # Same trick, same reason, on the release notes. An entry is stamped
+      # with the commit that shipped it, and a squash merge destroys that
+      # stamp the instant it lands: the branch commits become one, so the SHA
+      # stops existing and the count drops. The entry was correct on the
+      # branch and is wrong on main, which used to turn main red one commit
+      # after a green PR and skip this job with it, so the notes reached the
+      # site only on a follow-up commit that fixed them by hand.
+      #
+      # Placing them is a deterministic function of the notes and the history
+      # (the entry records its PR number; the squash subject ends in it), so
+      # the deploy does it, into the artifact, and nothing is committed back.
+      # ⚠ This needs fetch-depth: 0 above — it reads the whole log.
+      #
+      # It exits non-zero if an entry cannot be matched to any commit, which
+      # is a real authoring mistake and should stop a deploy rather than
+      # publish a note claiming a release that never happened.
+      - name: Stamp the release notes
+        run: |
+          node scripts/restamp-updates.js --write
+          node scripts/verify-updates.js
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

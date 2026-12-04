@@ -18,6 +18,21 @@
  * breakage happens afterwards. It had to be fixed by hand three times
  * (4877a82, and twice more while doing exactly that). This does it instead.
  *
+ * ── WHO RUNS IT ─────────────────────────────────────────────────────────
+ * The deploy does, on every push to main, into the artifact it is about to
+ * publish — the same trick pages.yml has always used on version.json, and
+ * nothing is committed back. So the live notes are correctly stamped from
+ * the merge commit's own deploy onwards, and a squash merge no longer turns
+ * main red one commit after a branch that was green.
+ *
+ * verify-updates.js runs it too, as a pure function (--file/--out below), so
+ * that its question can be "is every stamp either correct or exactly
+ * placeable" without carrying a second copy of the placing logic.
+ *
+ * Running it by hand is now housekeeping rather than a repair: it keeps the
+ * committed updates.json agreeing with what the deploy publishes. Worth
+ * doing after a merge, but nothing breaks while it is outstanding.
+ *
  * ── HOW IT IDENTIFIES THE REPLACEMENT ───────────────────────────────────
  * Two signals, strongest first, and it refuses rather than guesses:
  *
@@ -36,6 +51,11 @@
  *   node scripts/restamp-updates.js            # report what it would change
  *   node scripts/restamp-updates.js --write    # change it
  *   node scripts/restamp-updates.js --base origin/main
+ *
+ * The last two make it callable on data that is not the repo's own file,
+ * which is what lets it be tested and lets the verifier use it:
+ *   --file <path>   read this document instead of updates.json
+ *   --out <path>    with --write, put the result here and leave the input be
  */
 
 const fs = require('fs');
@@ -61,16 +81,29 @@ const gitOk = (...args) => {
 
 const argv = process.argv.slice(2);
 const write = argv.includes('--write');
-const baseIdx = argv.indexOf('--base');
-const base = baseIdx !== -1 ? argv[baseIdx + 1] : 'HEAD';
+function flag(name, fallback) {
+  const i = argv.indexOf(name);
+  if (i === -1) return fallback;
+  const v = argv[i + 1];
+  if (!v || v.startsWith('--')) {
+    console.error(`ERROR: ${name} needs a value`);
+    process.exit(2);
+  }
+  return v;
+}
+const base = flag('--base', 'HEAD');
 
 if (!gitOk('rev-parse', '--verify', base)) {
   console.error(`ERROR: "${base}" is not a ref in this repository`);
   process.exit(2);
 }
 
-const docPath = path.join(repoRoot, 'updates.json');
-const doc = JSON.parse(fs.readFileSync(docPath, 'utf8'));
+// Reading and writing are separable so that this file is a pure function of
+// (document, history) and can be pointed at a fixture — see verify-updates.js,
+// which asks it to resolve a copy rather than reimplementing how it resolves.
+const inPath = path.resolve(repoRoot, flag('--file', 'updates.json'));
+const outPath = path.resolve(repoRoot, flag('--out', inPath));
+const doc = JSON.parse(fs.readFileSync(inPath, 'utf8'));
 const updates = doc.updates || [];
 
 /* Every commit on the base branch, newest first, with its subject. One pass
@@ -141,6 +174,14 @@ for (const u of updates) {
 
 if (!planned.length && !stuck.length) {
   console.log(`Nothing to do — all ${updates.length} entries match the history of ${base}.`);
+  // --out is a contract: a caller that asked for the resolved document gets
+  // one, even when resolving changed nothing. Without this the file would be
+  // missing exactly when everything was already fine, which is the most
+  // confusing time for it to be missing.
+  if (write && outPath !== inPath) {
+    fs.writeFileSync(outPath, JSON.stringify(doc, null, 2) + '\n');
+    console.log('Written unchanged to ' + outPath + '.');
+  }
   process.exit(0);
 }
 
@@ -177,8 +218,9 @@ if (!write) {
 
 for (const p of planned) Object.assign(p.u, p.to);
 doc.updates = updates.sort((a, b) => b.build - a.build);
-fs.writeFileSync(docPath, JSON.stringify(doc, null, 2) + '\n');
+fs.writeFileSync(outPath, JSON.stringify(doc, null, 2) + '\n');
 
 console.log(`Re-stamped ${planned.length} entr${planned.length === 1 ? 'y' : 'ies'} against ${base}.`);
-console.log('Run `node scripts/verify-updates.js` to confirm.');
+if (outPath === inPath) console.log('Run `node scripts/verify-updates.js` to confirm.');
+else console.log('Written to ' + outPath + ' — ' + inPath + ' is unchanged.');
 process.exit(stuck.length ? 1 : 0);

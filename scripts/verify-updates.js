@@ -15,12 +15,39 @@
 //      nobody opens.
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { execFileSync, spawnSync } = require('child_process');
 
 const repoRoot = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(repoRoot, p), 'utf8');
 const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' }).trim();
+
+/* "This stamp is correct" has to mean the same thing here as it does in
+   restamp-updates.js, or the two disagree about which entries need placing
+   and both behave oddly. It means: the SHA resolves, it is ON this branch,
+   and the build, date and version it implies are the ones recorded.
+
+   ⚠ The ancestor test is the half that is easy to leave out, and leaving it
+   out is subtle rather than harmless: a squash-merged branch's commits still
+   resolve in any clone that still has the branch, with their old counts
+   intact, so a stranded entry reads as perfectly fine locally and fails only
+   on CI, where the branch was never fetched. A local squash-merge rehearsal
+   is what found that. A commit that is not an ancestor of HEAD did not ship
+   the release, whoever still has it. */
+const isAncestor = (sha) => {
+  try { execFileSync('git', ['merge-base', '--is-ancestor', sha, 'HEAD'], { cwd: repoRoot, stdio: 'ignore' }); return true; }
+  catch { return false; }
+};
+function stampIsCorrect(u) {
+  let sha;
+  try { sha = git('rev-parse', '--short', u.commit); } catch { return false; }
+  if (!sha.startsWith(u.commit) && !u.commit.startsWith(sha)) return false;
+  if (!isAncestor(u.commit)) return false;
+  return Number(git('rev-list', '--count', u.commit)) === u.build
+    && git('log', '-1', '--format=%ad', '--date=short', u.commit) === u.date
+    && u.version === `1.0.${u.build}`;
+}
 
 let failures = 0;
 function check(label, cond, detail) {
@@ -65,10 +92,52 @@ const updates = doc.updates || [];
   check('and none of them is empty', emptyLine.length === 0, JSON.stringify(emptyLine));
 }
 
-/* ── 2. against the history ── */
+/* ── 2. against the history ──
+   A squash merge invalidates a stamp the moment it lands: the commits the
+   note was written against become one, so its SHA stops existing and the
+   commit count drops. Nothing on the branch can prevent that, so this check
+   used to fail on main one commit after a PR that was green — every single
+   time a PR carried a note. And because the deploy job needs this one, the
+   deploy was skipped with it, so the notes only reached the site on the
+   follow-up commit that repaired them by hand.
+
+   So the question is no longer "is every stamp correct right now". It is "is
+   every stamp either correct, or exactly placeable" — because the deploy
+   re-stamps the notes into the artifact before publishing them (pages.yml,
+   which has always done the same to version.json), so what the reader gets
+   is the placed stamp either way.
+
+   The placing is not reimplemented here. restamp-updates.js is asked to
+   resolve a copy, and the invariants below are then checked against what it
+   produced, so there is one implementation of "which commit shipped this"
+   and this file cannot drift from the thing the deploy runs. */
 {
+  /* Resolve only when something actually needs it: on a branch, and on a
+     clean main, every stamp is already correct and no child process runs. */
+  const stale = updates.filter(u => !stampIsCorrect(u));
+  let resolved = updates;
+  let placing = null;
+  if (stale.length) {
+    const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mha-updates-')), 'resolved.json');
+    placing = spawnSync(process.execPath,
+      [path.join(repoRoot, 'scripts/restamp-updates.js'), '--write', '--out', out],
+      { cwd: repoRoot, encoding: 'utf8' });
+    check('every squash-stranded entry can be placed on a commit that really shipped it',
+      placing.status === 0,
+      (placing.stderr || placing.stdout || '').trim().split('\n').join('\n        ')
+      + '\n        → an entry nothing can be matched to is a real failure: give it a'
+      + '\n          "pr" field, or fix its commit by hand.');
+    if (placing.status === 0) {
+      resolved = JSON.parse(fs.readFileSync(out, 'utf8')).updates || [];
+      console.log('     note — ' + stale.length + ' entr' + (stale.length === 1 ? 'y was' : 'ies were')
+        + ' stranded by a squash merge and will be re-stamped by the deploy.'
+        + '\n            `node scripts/restamp-updates.js --write` tidies the committed copy.');
+    }
+    fs.rmSync(path.dirname(out), { recursive: true, force: true });
+  }
+
   const wrong = [];
-  for (const u of updates) {
+  for (const u of resolved) {
     let sha, build, date;
     try {
       sha = git('rev-parse', '--short', u.commit);
@@ -79,24 +148,27 @@ const updates = doc.updates || [];
       continue;
     }
     if (!u.commit.startsWith(sha) && !sha.startsWith(u.commit)) wrong.push(`${u.version}: commit ${u.commit} resolves to ${sha}`);
+    else if (!isAncestor(u.commit)) wrong.push(`${u.version}: commit ${u.commit} is not on this branch, so it shipped nothing`);
     if (build !== u.build) wrong.push(`${u.version}: build says ${u.build}, git says ${build}`);
     if (`1.0.${build}` !== u.version) wrong.push(`${u.version}: the deploy would have stamped 1.0.${build}`);
     if (date !== u.date) wrong.push(`${u.version}: date says ${u.date}, commit is ${date}`);
   }
-  check('every entry matches the commit it claims to have shipped in',
+  check('every entry matches the commit that shipped it, once placed',
     wrong.length === 0,
     wrong.join('\n        ')
     + (wrong.length
-      ? '\n        → almost always a squash merge: the commits an entry was '
-        + 'written against\n          became one, so the SHA is gone and the '
-        + 'count dropped. Run\n          `node scripts/restamp-updates.js` to '
-        + 'see the repair, --write to apply it.'
+      ? '\n        → these survived the placing above, so they are wrong in a way a '
+        + 'squash\n          merge does not explain. Check the entry by hand.'
       : ''));
 
   // The newest entry should be the tip, or the notes are behind the code.
+  // Also on the placed view: a stranded stamp counts the branch commits a
+  // squash threw away, so it can read as *ahead* of main, which is the second
+  // way this section used to go red on a merge rather than on a mistake.
   const head = Number(git('rev-list', '--count', 'HEAD'));
+  const newest = resolved.reduce((m, u) => Math.max(m, u.build), 0);
   check('the newest entry is no newer than HEAD',
-    updates[0].build <= head, `newest 1.0.${updates[0].build}, HEAD is 1.0.${head}`);
+    newest <= head, `newest 1.0.${newest}, HEAD is 1.0.${head}`);
   /* Deliberately not a check that the notes are up to date. A changelog
      falling a few commits behind is normal, and failing the suite for it
      would turn every unrelated commit red and make the obligation somebody
@@ -226,6 +298,107 @@ const updates = doc.updates || [];
   check('and refuses a second entry for a release that already has one',
     /already has an entry/.test(add));
   check('and writes nothing without --write', /DRY RUN — nothing written/.test(add));
+}
+
+/* ── 7. a squash merge does not turn main red ──
+   Section 2 now trusts restamp-updates.js to place a stranded entry, and the
+   deploy trusts it to stamp the artifact. Both of those are worth nothing if
+   it cannot actually place one, or if it silently accepts an entry it has no
+   business guessing at. So this drives it, for real, over fixtures — which
+   is what --file and --out exist for. */
+{
+  const restamp = path.join(repoRoot, 'scripts/restamp-updates.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mha-restamp-test-'));
+  const run = (doc, args = []) => {
+    const inFile = path.join(dir, 'in-' + Math.random().toString(36).slice(2) + '.json');
+    const outFile = inFile.replace('in-', 'out-');
+    fs.writeFileSync(inFile, JSON.stringify(doc, null, 2));
+    const r = spawnSync(process.execPath, [restamp, '--file', inFile, '--write', '--out', outFile, ...args],
+      { cwd: repoRoot, encoding: 'utf8' });
+    return {
+      status: r.status,
+      output: (r.stdout || '') + (r.stderr || ''),
+      doc: fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null,
+    };
+  };
+
+  /* A real entry from this repo's own notes, stranded the way a squash merge
+     strands one: the SHA it was written against no longer exists, and the
+     count it recorded is the branch's rather than main's. Its PR number is
+     untouched, because that is the thing that survives a squash.
+
+     ⚠ The baseline cannot just be the newest entry, for two reasons, both of
+     which this got wrong first time round and a local squash-merge rehearsal
+     caught. On main one commit after a merge, the newest entry is the one the
+     squash just stranded, so the fixture would be built out of bogus values.
+     And on a branch, the newest entry is a note whose PR has not been merged
+     yet, so nothing in the history carries its "(#N)" and it is genuinely
+     unplaceable — which would have failed every single PR that added a note,
+     in a test about not failing on notes.
+
+     So: an entry that is correctly stamped AND whose PR number appears in the
+     history as a squash subject. That is the only kind this can place, which
+     makes it the only honest baseline. */
+  const mergedPrs = new Set(
+    git('log', '--format=%s', 'HEAD').split('\n')
+      .map(subject => subject.match(/\(#(\d+)\)\s*$/))
+      .filter(Boolean).map(m => Number(m[1])));
+  const live = updates.find(u => u.pr && mergedPrs.has(u.pr) && stampIsCorrect(u));
+  check('a merged, correctly stamped note exists to test the placing against',
+    !!live, 'needs an entry whose "(#N)" is in the log — the signal a squash leaves behind');
+
+  if (live) {
+    const strand = (over = {}) => ({
+      tags: doc.tags,
+      updates: [{ ...live, commit: 'deadbee', build: live.build + 7, version: '1.0.' + (live.build + 7), ...over }],
+    });
+
+    const placed = run(strand());
+    const back = placed.doc && placed.doc.updates[0];
+    check('a squash-stranded entry is placed back on the commit that shipped it',
+      placed.status === 0 && back && back.commit === live.commit && back.build === live.build
+        && back.version === live.version && back.date === live.date,
+      placed.output.trim());
+    check('and it says which signal placed it, rather than placing it quietly',
+      /its PR number \(#\d+\)/.test(placed.output), placed.output.trim());
+
+    // The guess it must refuse: no PR number, and a title no commit carries.
+    const nothingToMatch = run(strand({ pr: undefined, title: 'A release that never happened anywhere' }));
+    check('an entry nothing in the history matches is refused, not guessed at',
+      nothingToMatch.status !== 0 && /CANNOT PLACE/.test(nothingToMatch.output),
+      nothingToMatch.output.trim());
+
+    // And the input is never touched when --out is given, or using it inside
+    // the verifier would rewrite the repo's notes as a side effect of testing.
+    const inFile = path.join(dir, 'untouched.json');
+    const before = JSON.stringify(strand(), null, 2);
+    fs.writeFileSync(inFile, before);
+    spawnSync(process.execPath, [restamp, '--file', inFile, '--write', '--out', path.join(dir, 'elsewhere.json')],
+      { cwd: repoRoot, encoding: 'utf8' });
+    check('--out leaves the document it read alone', fs.readFileSync(inFile, 'utf8') === before);
+  }
+
+  // An unchanged document still produces the file a caller asked for; section
+  // 2 reads it unconditionally and would otherwise fall over on a clean run.
+  // Same baseline as above, and for the same reason.
+  const clean = run({ tags: doc.tags, updates: [live || updates[0]] });
+  check('--out writes the resolved document even when nothing changed',
+    clean.status === 0 && !!clean.doc, clean.output.trim());
+
+  fs.rmSync(dir, { recursive: true, force: true });
+
+  /* And the deploy has to actually do it, or the live notes stay stranded
+     however well the script works. */
+  const wf = read('.github/workflows/pages.yml');
+  check('the deploy stamps the notes into the artifact',
+    /restamp-updates\.js --write/.test(wf));
+  check('and does it before the artifact is uploaded',
+    wf.indexOf('restamp-updates.js --write') < wf.indexOf('upload-pages-artifact'),
+    'stamping after the upload would publish the stranded copy');
+  check('and verifies them afterwards, so a bad note stops the deploy',
+    /restamp-updates\.js --write[\s\S]{0,120}verify-updates\.js/.test(wf));
+  check('the deploy still checks out the whole history',
+    /fetch-depth: 0/.test(wf), 'placing an entry reads the full git log');
 }
 
 /* ── 4. somebody can find it ── */

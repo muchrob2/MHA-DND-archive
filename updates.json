@@ -16,6 +16,24 @@
   ],
   "updates": [
     {
+      "version": "1.0.277",
+      "build": 277,
+      "date": "2026-12-04",
+      "commit": "fe3fea4",
+      "pr": 180,
+      "title": "These notes now stamp themselves correctly on the way out",
+      "tags": [
+        "toolkit",
+        "fix"
+      ],
+      "items": [
+        "Every release note is tagged with the commit that shipped it, which is what makes the version on this page a fact rather than a claim. That tag was being destroyed by the merge itself: the note is written on a branch, the branch is then squashed into one commit, and the commit the note named stops existing.",
+        "The effect was visible here. A new note would land claiming a build number that was one short, and the banner at the top would announce that these notes stop before the release you were reading about. It was corrected by hand each time, on a second push, a few minutes later.",
+        "The deploy now works the tag out for itself from the pull request number and stamps it while publishing, so a note is right the moment it goes up. Nothing is corrected afterwards because nothing is wrong.",
+        "The check that guards all this used to fail for the same reason, which turned the build red on every release that carried a note. It now asks whether a note can be placed rather than whether it already is, and still refuses a note it cannot match to a real commit."
+      ]
+    },
+    {
       "version": "1.0.275",
       "build": 275,
       "date": "2026-12-04",

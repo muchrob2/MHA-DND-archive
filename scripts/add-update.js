@@ -85,13 +85,19 @@ try {
   process.exit(2);
 }
 
-// A note with no --pr can still be repaired after a squash, but only by
-// matching its title against a commit subject, which needs the two to stay
-// in step. The PR number is exact. See scripts/restamp-updates.js.
+// The PR number is load-bearing now, not a nicety. A squash merge strands
+// this stamp the moment it lands, and the deploy re-stamps the notes into the
+// artifact on every push to main (pages.yml) using restamp-updates.js, which
+// identifies the replacement commit by the "(#N)" a squash subject ends in.
+// Without --pr it has to fall back to matching the title against a commit
+// subject, which works only while the two stay in step and only when exactly
+// one commit matches — and if neither signal lands, the deploy fails rather
+// than publishing a note claiming a release that never happened.
 if (!args.pr) {
-  console.error('NOTE: no --pr given. If this lands via a squash merge, the entry\'s');
-  console.error('      commit and build will go stale, and restamp-updates.js will have');
-  console.error('      to match on the title instead of the PR number. Prefer --pr N.\n');
+  console.error('WARNING: no --pr given. A squash merge will strand this entry\'s commit');
+  console.error('         and build, and the deploy can then only place it by matching');
+  console.error('         its title against a commit subject — and will fail the build');
+  console.error('         if that is ambiguous. Pass --pr N.\n');
 }
 
 const entry = {

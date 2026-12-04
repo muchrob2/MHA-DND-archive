@@ -16,6 +16,24 @@
   ],
   "updates": [
     {
+      "version": "1.0.278",
+      "build": 278,
+      "date": "2026-12-04",
+      "commit": "8665787",
+      "pr": 181,
+      "title": "The Underground societies are on the Characters tab",
+      "tags": [
+        "characters",
+        "fix"
+      ],
+      "items": [
+        "Fifty-two people who existed in the campaign text and in the encounter builder, and nowhere on the Characters tab, are now on it. Byakko's ten middle ranks, every new face from the last release, and two whole factions that had never appeared there at all.",
+        "The Ledger and Tsukebarai now have folders of their own, alongside Byakko, the Scarlet Legion, the Astral Court and the Kuroshiki. Thirteen wardens and Arrears in one, eleven staff and regulars in the other, each with the stat block the encounter builder already had for them.",
+        "Named people per faction on the tab: Byakko twenty-one, the Kuroshiki ten, the Ledger ten, Tsukebarai eleven, the Astral Court nine and the Scarlet Legion eight. The last two are short because Rob Joestar is filed as a teacher and Alucard Chosoji is not a Legion member.",
+        "The two scripts that file this cast were written for a single migration and refused to run a second time, which is why three releases of characters never reached the tab. They now add what is missing and leave alone what is already there, so running them again does nothing."
+      ]
+    },
+    {
       "version": "1.0.277",
       "build": 277,
       "date": "2026-12-04",

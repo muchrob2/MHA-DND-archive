@@ -4976,6 +4976,1064 @@
       ],
       "tactics": "A stat block for a man the class should never fight, provided because a table will ask what he could do. The answer is: hold a cordon, very well, which is exactly what went wrong.",
       "stats_source": "Written for The Shortlist: After Hours, third season, on the campaign’s three-tier scale."
+    },
+    {
+      "id": "legion_oda",
+      "name": "Marguerite Oda, Tribune of the Scarlet Legion",
+      "category": "Underground",
+      "cr": "11",
+      "tier": 3,
+      "description": "Scarlet Legion. A hundred and nine, turned in Yokohama in 1917, and the only person in the order who can tell a Centurion no. Runs the night shipping at Kurogane Wharf, keeps the code to the letter, and is quietly at war with her own Legionaries over the Byakko feeding.",
+      "hp": 200,
+      "ac": 18,
+      "speed": "40 ft",
+      "dex_mod": 4,
+      "ability_scores": {
+        "STR": 18,
+        "DEX": 18,
+        "CON": 20,
+        "INT": 18,
+        "WIS": 17,
+        "CHA": 19
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two claws",
+          "to_hit": "+11",
+          "damage": "3d8+5 slashing each",
+          "range": "Melee",
+          "notes": "Two claws per turn."
+        },
+        {
+          "name": "Bite",
+          "to_hit": "+11",
+          "damage": "2d8+5 piercing + 3d6 necrotic",
+          "range": "Melee",
+          "notes": "She regains HP equal to the necrotic damage."
+        }
+      ],
+      "traits": [
+        "REGENERATION 20 — as a Legionary.",
+        "GAZE — one creature within 30 ft, WIS DC 17 or charmed for 1 minute.",
+        "RESTRICTION RELEASE — as Mina Toda. She has not gone past Level Two since 1945 and says so as though it were a diet.",
+        "WEAKNESSES — as a Legionary: sunlight, radiant, silver, a threshold, running water.",
+        "THE CODE IS NOT A POSE — she will break off a fight, instantly, to stop a Legionary feeding in front of a civilian, and will deal with that first, and the class can simply watch her do it."
+      ],
+      "tactics": "Procedural, cold, and on the class’s side by accident. One meeting only, and only if they were polite.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "legion_tokumaru",
+      "name": "Tokumaru Shō, Legionary, feeding without leave",
+      "category": "Underground",
+      "cr": "6",
+      "tier": 2,
+      "description": "Scarlet Legion. Thirty-one on the register and ninety by the Legion’s count. Thinks the code is a hundred and fifty years of cowardice and has been taking Claws off the crash barriers since February, because nobody files a missing Stray.",
+      "hp": 90,
+      "ac": 15,
+      "speed": "35 ft",
+      "dex_mod": 4,
+      "ability_scores": {
+        "STR": 17,
+        "DEX": 18,
+        "CON": 17,
+        "INT": 13,
+        "WIS": 11,
+        "CHA": 16
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two claws",
+          "to_hit": "+7",
+          "damage": "2d8+4 slashing each",
+          "range": "Melee",
+          "notes": "Two claws per turn."
+        },
+        {
+          "name": "Bite",
+          "to_hit": "+7",
+          "damage": "2d6+4 piercing + 2d6 necrotic",
+          "range": "Melee",
+          "notes": "He regains HP equal to the necrotic damage."
+        }
+      ],
+      "traits": [
+        "REGENERATION 10 — as a Legionary.",
+        "GAZE — WIS DC 15.",
+        "FED RECENTLY — if he has taken somebody within the last day, he starts the fight with 20 temporary HP. By Chapter 7 he has, every time.",
+        "WEAKNESSES — as a Legionary."
+      ],
+      "tactics": "The Legion fight the class can actually have, and everything above him in the order would quietly prefer that they had it. He talks about the ladder of power while he does it.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "legion_makise",
+      "name": "Makise Tōru, \"Two-Stripe Makise\" (Legionary)",
+      "category": "Underground",
+      "cr": "5",
+      "tier": 2,
+      "description": "Scarlet Legion. Twenty-two. A Byakko Fang until the spring, when he lost a Cage fight badly, went missing for nine days, and came back winning. Still drinks at Swing Town. Still friendly. Does not sweat.",
+      "hp": 75,
+      "ac": 15,
+      "speed": "35 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 18,
+        "DEX": 16,
+        "CON": 16,
+        "INT": 11,
+        "WIS": 12,
+        "CHA": 14
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two claws",
+          "to_hit": "+7",
+          "damage": "2d8+4 slashing each",
+          "range": "Melee",
+          "notes": "Two claws per turn."
+        },
+        {
+          "name": "Bite",
+          "to_hit": "+7",
+          "damage": "2d6+4 piercing + 2d6 necrotic",
+          "range": "Melee",
+          "notes": "He regains HP equal to the necrotic damage."
+        }
+      ],
+      "traits": [
+        "REGENERATION 10 — as a Legionary.",
+        "THE STRIPE LAW, STILL — he will accept a one-on-one challenge, under the Law, and will honour it exactly, and that is the only reason anybody who has met him is alive. Offer him a fair fight and he takes it.",
+        "WEAKNESSES — as a Legionary."
+      ],
+      "tactics": "If a PC fought him in the Ring before the spring, let them notice what has changed before anybody says it. Sawaguchi Hidemi already has.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "legion_hisakawa",
+      "name": "Hisakawa Tae, solicitor (not a fight)",
+      "category": "Underground",
+      "cr": "1/2",
+      "tier": 1,
+      "description": "Scarlet Legion, in daylight. Forty-four, alive, Quirkless, on the register as such. Acts for the Hiruma Clinic. Has never been told what her clients are. Has worked it out. Bills for it.",
+      "hp": 24,
+      "ac": 11,
+      "speed": "30 ft",
+      "dex_mod": 1,
+      "ability_scores": {
+        "STR": 9,
+        "DEX": 12,
+        "CON": 11,
+        "INT": 17,
+        "WIS": 16,
+        "CHA": 18
+      },
+      "attacks": [],
+      "traits": [
+        "SHE IS NOT AN ENCOUNTER AND SHE IS THE HARDEST OBSTACLE IN THIS FACTION — she arrives within forty minutes of anything going wrong at the wharf, with a card and a very reasonable manner.",
+        "A COMPLETE COMMAND OF WHAT A STUDENT MAY DO — she knows the provisional licence rules better than the class do, cites them correctly, and is right. A PC who keeps searching, detaining or filming after she has asked them to stop is in breach, and the consequence should be administrative, real, and land on them at school on Monday.",
+        "FORTY MINUTES — that is the window. Everything the class are going to learn at the wharf, they learn before she parks.",
+        "HAS NEVER BROKEN A LAW IN HER LIFE — do not give her a weapon, a quirk or a secret. She is a solicitor. That is the whole horror."
+      ],
+      "tactics": "Polite, efficient, faintly sympathetic, and leaving with her clients’ interests entirely intact.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "legion_takeda_isami",
+      "name": "Takeda Isami, Thrall (Ward Three, Bed Nine)",
+      "category": "Underground",
+      "cr": "1/2",
+      "tier": 1,
+      "description": "Scarlet Legion. A Thrall with a name, which is the only thing that makes him different from the six that come out of the dark at the wharf. Twenty-six, a forklift driver, fed on in April and not finished. Wristband, chart, next-of-kin line filled in.",
+      "hp": 22,
+      "ac": 11,
+      "speed": "25 ft",
+      "dex_mod": 0,
+      "ability_scores": {
+        "STR": 14,
+        "DEX": 10,
+        "CON": 14,
+        "INT": 3,
+        "WIS": 6,
+        "CHA": 3
+      },
+      "attacks": [
+        {
+          "name": "Claw",
+          "to_hit": "+4",
+          "damage": "1d8+2 slashing",
+          "range": "Melee",
+          "notes": "On a hit, CON DC 11 or gain a rank of Queasy."
+        }
+      ],
+      "traits": [
+        "MINDLESS — immune to being charmed or frightened; obeys the nearest Legion vampire.",
+        "SUNLIGHT — crumbles to ash at the end of any turn it spends in direct sunlight.",
+        "HIS SISTER WORKS THE LATE SHIFT at the noodle bar under Lucky Seven and has been told he took work in Nagoya. She is going to ask somebody eventually.",
+        "THE CHART EXISTS — a PC who gets into the clinic can read it, and the DM should have the real one ready: name, age, employer, date, and the line where somebody wrote \"no family contacted.\""
+      ],
+      "tactics": "Do not single him out in the fight. Single him out afterwards, on the chart, and let the table work out that they have already met him.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "court_shiba",
+      "name": "Shiba Tomoya, Daybreak initiate",
+      "category": "Underground",
+      "cr": "1/4",
+      "tier": 1,
+      "description": "Astral Court. Thirteen, the youngest at Matsu-no-Yu, in the cold pool at six in the morning six days a week because Grandmother Hinata told him once that he had a good lungful.",
+      "hp": 16,
+      "ac": 12,
+      "speed": "30 ft",
+      "dex_mod": 2,
+      "ability_scores": {
+        "STR": 10,
+        "DEX": 14,
+        "CON": 15,
+        "INT": 11,
+        "WIS": 12,
+        "CHA": 13
+      },
+      "attacks": [
+        {
+          "name": "Sunbreath strike",
+          "to_hit": "+3",
+          "damage": "1d4+2 bludgeoning + 1d4 radiant",
+          "range": "Melee",
+          "notes": ""
+        }
+      ],
+      "traits": [
+        "SUNBREATH (2 per short rest) — add 1d4 radiant to a hit; or walk on water or up a wall until the end of the turn; or heal 1d8 by touch.",
+        "A GOOD LUNGFUL — he can hold his breath for four minutes and will tell you so.",
+        "HE KNOWS WHO YOU ARE — he can name every student in Class 1-A, their quirks and their festival placings, and the Court does not advertise, and he very nearly does."
+      ],
+      "tactics": "Not a fight. He follows a PC home. The Court’s largest security hole and its best reason to care about the Court at all.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "court_tomioka",
+      "name": "Tomioka Aoi, Morning Courtier",
+      "category": "Underground",
+      "cr": "3",
+      "tier": 2,
+      "description": "Astral Court. Twenty-four, a municipal pool instructor in Suginami, teaching Sunbreath in the deep end at the end of the public session because nobody looks twice at breathing drills in a swimming pool.",
+      "hp": 45,
+      "ac": 14,
+      "speed": "30 ft, swim 40 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 12,
+        "DEX": 16,
+        "CON": 15,
+        "INT": 12,
+        "WIS": 14,
+        "CHA": 15
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two Sunbreath palms",
+          "to_hit": "+5",
+          "damage": "1d8+3 bludgeoning + 1d6 radiant each",
+          "range": "Melee",
+          "notes": "Two palms per turn."
+        }
+      ],
+      "traits": [
+        "SUNBREATH (5 per short rest).",
+        "EIGHT STUDENTS, TWO OF THEM UNDER FIFTEEN — she will put herself between any of them and anything, and she is CR 3.",
+        "SHE WILL JUST EXPLAIN IT — the Court’s friendliest door. Hinata permits this, because somebody has to."
+      ],
+      "tactics": "Harried, warm, out of her depth and doing it anyway. The likeliest adult ally in the Court.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "court_fuse",
+      "name": "Fuse Shizuka, Keeper of the Six",
+      "category": "Underground",
+      "cr": "5",
+      "tier": 2,
+      "description": "Astral Court. Sixty-eight, a locksmith in Nerima, Morning rank by choice after refusing Noon twice. The Court’s six remaining arrowheads are in a canvas tool roll in her workshop between a tension wrench and a set of feeler gauges.",
+      "hp": 70,
+      "ac": 15,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 12,
+        "DEX": 17,
+        "CON": 14,
+        "INT": 16,
+        "WIS": 18,
+        "CHA": 14
+      },
+      "attacks": [
+        {
+          "name": "Sunbreath palm",
+          "to_hit": "+6",
+          "damage": "1d8+3 bludgeoning + 2d6 radiant",
+          "range": "Melee",
+          "notes": ""
+        }
+      ],
+      "traits": [
+        "SUNBREATH (6 per short rest).",
+        "THE TOOL ROLL — six meteorite arrowheads. She has not taken one out for anybody in thirty-one years and is not going to start. They cannot be stolen from her; she is a locksmith, and the workshop is hers.",
+        "A NO WITH NO YES IN IT — she will make the tea, hear the whole case, agree that it is a good case, say no, and ask after their mother."
+      ],
+      "tactics": "Not a fight, ever. If the class force it, she defends the roll and nothing else, and she is very hard to get past, and she will be sad about it for weeks.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "court_kanzaki",
+      "name": "Kanzaki Ruri & NIGHT NURSE (Envoy-bearer)",
+      "category": "Underground",
+      "cr": "7",
+      "tier": 3,
+      "description": "Astral Court. Thirty-one, a porter at a private hospital in Minato, which is a coincidence she has not examined closely enough. Has the hands of a much older woman.",
+      "hp": 85,
+      "ac": 15,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 11,
+        "DEX": 15,
+        "CON": 14,
+        "INT": 13,
+        "WIS": 17,
+        "CHA": 15
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — NIGHT NURSE’s hands",
+          "to_hit": "+7",
+          "damage": "2d6+3 bludgeoning each",
+          "range": "10 ft",
+          "notes": "Two hands per turn."
+        }
+      ],
+      "traits": [
+        "ENVOY: NIGHT NURSE — Power E, Speed C, Range B, Durability B, Precision A, Potential C. As an action it heals one creature within 30 ft of all damage, and Ruri immediately takes half that amount as damage that cannot be reduced, prevented or healed by Sunbreath.",
+        "ENVOY RULES — an Envoy can only be hurt by another Envoy or by radiant damage, and damage dealt to it is dealt to its bearer. Hit Ruri, which is also what happens every time she helps anybody.",
+        "SUNBREATH (5 per short rest), spent almost entirely on other people.",
+        "NINE YEARS OF THIS — she will not stop, will not be argued out of it, and will heal a PC in the middle of a fight whether or not they asked."
+      ],
+      "tactics": "The kindest character in the Underground. The encounter is not whether the class can beat her; it is whether they will let her.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "court_arimura",
+      "name": "Arimura Ken & LAST TRAIN (Envoy-bearer)",
+      "category": "Underground",
+      "cr": "9",
+      "tier": 3,
+      "description": "Astral Court. Forty-six, a Yamanote line driver, four nights a week, and the Court’s soldier whether or not the Court admits it has one. Nine Legion vampires.",
+      "hp": 130,
+      "ac": 16,
+      "speed": "30 ft",
+      "dex_mod": 5,
+      "ability_scores": {
+        "STR": 15,
+        "DEX": 18,
+        "CON": 16,
+        "INT": 13,
+        "WIS": 14,
+        "CHA": 12
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — LAST TRAIN’s fists",
+          "to_hit": "+9",
+          "damage": "3d8+4 bludgeoning each",
+          "range": "10 ft",
+          "notes": "Two fists per turn."
+        },
+        {
+          "name": "One Stop (action, recharge 5–6)",
+          "to_hit": "+9",
+          "damage": "4d10+5 force",
+          "range": "20 ft",
+          "notes": "One creature it can get both hands on is moved 60 ft in a straight line of Ken’s choosing, through anything that is not load-bearing."
+        }
+      ],
+      "traits": [
+        "ENVOY: LAST TRAIN — Power A, Speed A, Range E, Durability B, Precision D, Potential D.",
+        "ENVOY RULES — as Hōshō Kaito. Hit Ken.",
+        "SUNBREATH (6 per short rest).",
+        "HE HAS THE ARGUMENT ABOUT ONCE A MONTH — with Grandmother Hinata, at the bathhouse, to her face, about how many students her patience has buried."
+      ],
+      "tactics": "Not the class’s enemy unless they stand between him and a Legion vampire, which they might. Twenty feet of range and the most lethal single action in the appendix.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "court_umezawa",
+      "name": "Umezawa Gin, Zenith of the Astral Court",
+      "category": "Underground",
+      "cr": "10",
+      "tier": 3,
+      "description": "Astral Court. Seventy-three, a retired tax inspector in Setagaya, and the Zenith who thinks the Throne should be filled. Keeps a list. Hinata has seen it and called it an inventory of children.",
+      "hp": 135,
+      "ac": 17,
+      "speed": "35 ft",
+      "dex_mod": 4,
+      "ability_scores": {
+        "STR": 12,
+        "DEX": 17,
+        "CON": 15,
+        "INT": 19,
+        "WIS": 19,
+        "CHA": 17
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two Sunbreath palms",
+          "to_hit": "+10",
+          "damage": "2d8+4 bludgeoning + 3d8 radiant each",
+          "range": "Melee",
+          "notes": "Two palms per turn."
+        },
+        {
+          "name": "Noon’s Roll (recharge 6)",
+          "to_hit": "DEX DC 17",
+          "damage": "6d8 radiant",
+          "range": "20-ft radius",
+          "notes": "Legion vampires save at disadvantage."
+        }
+      ],
+      "traits": [
+        "SUNBREATH (unlimited).",
+        "THE LIST — every Envoy-bearer in Japan, their grades, their ages and their loyalties, beautifully kept. Ren Suzuki’s beam is radiant, and Umezawa has written that down."
+      ],
+      "tactics": "Courteous, correct about the Legion, and the reason the Court might one day move on a U.A. student rather than away from one. A negotiation first and a fight only if the class refuse to be counted.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_otomo",
+      "name": "Ōtomo Setsu, Kuroshiki sorcerer (Grade Three)",
+      "category": "Underground",
+      "cr": "4",
+      "tier": 2,
+      "description": "Kuroshiki. Forty-one, a night-shift hospital cleaner, nine years with the same partner, three kids, chronically tired. The seeing half. She works the Appetite sites because nobody else will.",
+      "hp": 58,
+      "ac": 14,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 11,
+        "DEX": 16,
+        "CON": 14,
+        "INT": 13,
+        "WIS": 17,
+        "CHA": 12
+      },
+      "attacks": [
+        {
+          "name": "Sumi-inked blade",
+          "to_hit": "+6",
+          "damage": "2d6+3 slashing",
+          "range": "Melee",
+          "notes": "Hurts a Kegare or an Arrear fully."
+        }
+      ],
+      "traits": [
+        "SUMI (7 per long rest).",
+        "VEIL (action, 2 Sumi) — a black dome up to 60 ft across. From outside, nothing is happening.",
+        "THE NOTEBOOK — every Kegare at every place Appetite has been, mapped, dated and graded, in a notebook she keeps in a sandwich bag. The single most useful object in the Underground, and she will photocopy it for a U.A. student without being asked twice."
+      ],
+      "tactics": "She accepts help instantly and without ceremony, and she is the first adult in this module to treat the class as colleagues. Let that land.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_hiba",
+      "name": "Hiba Masayuki, Kuroshiki sorcerer (Grade Three)",
+      "category": "Underground",
+      "cr": "4",
+      "tier": 2,
+      "description": "Kuroshiki. Forty-four, the cutting half, Setsu’s partner since 2017, and a man who talks almost entirely in weather and football.",
+      "hp": 66,
+      "ac": 15,
+      "speed": "30 ft",
+      "dex_mod": 2,
+      "ability_scores": {
+        "STR": 16,
+        "DEX": 14,
+        "CON": 15,
+        "INT": 10,
+        "WIS": 13,
+        "CHA": 11
+      },
+      "attacks": [
+        {
+          "name": "Sumi cleaver",
+          "to_hit": "+7",
+          "damage": "2d10+4 slashing",
+          "range": "Melee",
+          "notes": "Hurts a Kegare or an Arrear fully."
+        }
+      ],
+      "traits": [
+        "SUMI (7 per long rest).",
+        "CLOT (reaction, 2 Sumi) — halve the damage of one hit on himself or on Setsu. Usually Setsu.",
+        "ADEQUATE — he has one trick, it works, and he has done it without a night off for nine years. That is the Kuroshiki in one person."
+      ],
+      "tactics": "Flat, unbothered, competent. If a PC saves his life he will be mortified and will bring them a melon.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_akitsu",
+      "name": "Akitsu Nami, Kuroshiki sorcerer (Grade Three, Reverse Ink)",
+      "category": "Underground",
+      "cr": "4",
+      "tier": 2,
+      "description": "Kuroshiki. Twenty-two, the only Reverse Ink healer in the three houses. Two hundred and eleven sorcerers healed, thanked by perhaps thirty. A futon that is never put away.",
+      "hp": 60,
+      "ac": 13,
+      "speed": "30 ft",
+      "dex_mod": 2,
+      "ability_scores": {
+        "STR": 10,
+        "DEX": 14,
+        "CON": 13,
+        "INT": 14,
+        "WIS": 16,
+        "CHA": 16
+      },
+      "attacks": [
+        {
+          "name": "Touch",
+          "to_hit": "+4",
+          "damage": "1d6 bludgeoning",
+          "range": "Melee",
+          "notes": "She has never hit anybody on purpose."
+        }
+      ],
+      "traits": [
+        "SUMI (10 per long rest).",
+        "REVERSE INK (action, 3 Sumi, three times per long rest) — heals a creature 4d8 and removes one condition. It works on anybody, including a PC, including at four in the morning, including when she is asleep when they arrive.",
+        "NEVER THE ONE WHO NEEDS IT — every house protects her so completely that she has not chosen anything for herself since she was fifteen, and she does not notice, and a PC asking her what she wants is the most destabilising question in the appendix."
+      ],
+      "tactics": "Not a fight. She is where the class carry somebody. Gentle, funny, and visibly running on nothing.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_fuyuki",
+      "name": "Fuyuki Ran, Kuroshiki sorcerer (Grade Two)",
+      "category": "Underground",
+      "cr": "8",
+      "tier": 3,
+      "description": "Kuroshiki. Thirty-eight, and eleven years into a Pact: he declared aloud in 2015 that he would not speak indoors, and he has kept it. The strongest Grade Two in the Kanto region and very nearly not a person. He writes on a small slate.",
+      "hp": 110,
+      "ac": 16,
+      "speed": "35 ft",
+      "dex_mod": 4,
+      "ability_scores": {
+        "STR": 15,
+        "DEX": 18,
+        "CON": 16,
+        "INT": 14,
+        "WIS": 12,
+        "CHA": 8
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two Sumi strikes",
+          "to_hit": "+8",
+          "damage": "2d10+4 force each",
+          "range": "Melee",
+          "notes": "Two strikes per turn. These numbers assume the Pact is being kept."
+        }
+      ],
+      "traits": [
+        "SUMI (12 per long rest).",
+        "THE PACT, KEPT — outdoors, and silent: +2 to his save DC and +2d8 damage once per turn. He has never broken it.",
+        "INDOORS HE IS GRADE FOUR — no bonus, no confidence, and he will leave a building rather than fight in one. He has not been in a room with his own family in a decade.",
+        "VEIL (action, 2 Sumi) — up to 100 ft across."
+      ],
+      "tactics": "The faction’s cost, standing in a car park at two in the morning, extremely good at this. The Kuroshiki hold him up as proof a Pact works and avoid him at the New Year.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_nunome",
+      "name": "Nunome Hoshi, Kuroshiki student (Grade Four)",
+      "category": "Underground",
+      "cr": "1/4",
+      "tier": 1,
+      "description": "Kuroshiki. Fifteen, at Kurama on sufferance, the only person in the Rite not born into a house. She has simply seen Kegare since she was four. Bad at Sumi, bad at fighting, extraordinary at seeing.",
+      "hp": 20,
+      "ac": 12,
+      "speed": "30 ft",
+      "dex_mod": 2,
+      "ability_scores": {
+        "STR": 9,
+        "DEX": 14,
+        "CON": 11,
+        "INT": 12,
+        "WIS": 18,
+        "CHA": 14
+      },
+      "attacks": [
+        {
+          "name": "Brush",
+          "to_hit": "+2",
+          "damage": "1d4 force",
+          "range": "Melee",
+          "notes": "And she apologises."
+        }
+      ],
+      "traits": [
+        "SUMI (2 per long rest), both of which she will waste.",
+        "SHE SEES EVERYTHING — Kegare, Veils, Arrears and wardens, without Sumi, without a Mark, at any range she has line of sight to. Nobody else in this module can do that, including Shirasagi Rei.",
+        "SHE HAS THE APPLICATION ON HER PHONE — U.A., next intake. Tachibana Gen will not sign it either."
+      ],
+      "tactics": "Not a fight. The easiest person in the Underground for Class 1-A to love and the hardest one to help.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_mibu_kanae",
+      "name": "Mibu Kanae, head of the Mibu house (Grade One)",
+      "category": "Underground",
+      "cr": "11",
+      "tier": 3,
+      "description": "Kuroshiki. Sixty-four. Lost a daughter to a Grade One in 2009 and has not been in the field since. Runs the house from a tatami room in Hachiōji with a map, a phone and a list of nineteen pairs.",
+      "hp": 165,
+      "ac": 17,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 12,
+        "DEX": 16,
+        "CON": 16,
+        "INT": 18,
+        "WIS": 19,
+        "CHA": 16
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — three blood lances",
+          "to_hit": "+10",
+          "damage": "3d8+4 piercing each",
+          "range": "60 ft",
+          "notes": "Three lances per turn."
+        }
+      ],
+      "traits": [
+        "SUMI (18 per long rest).",
+        "MIBU BLOOD RITE, AT THE TOP OF THE HOUSE — Red Bind (STR DC 18 or restrained), Clot, and a VEIL the size of a ward.",
+        "NOT IN THE FIELD — she will not fight, and these numbers exist for the one session in which she has to. If the class ever see them used, something has gone extremely wrong in Hachiōji.",
+        "SHE WILL NOT THANK THEM — and will not refuse their help, and the second time they are useful she starts sending them where she cannot send a pair. That is the Kuroshiki alliance, and it is never announced."
+      ],
+      "tactics": "Brisk, unsentimental, and deciding what Tsubaki is allowed to do in the next room.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "kuro_tachibana",
+      "name": "Tachibana Gen, headmaster of the Kurama Rite School (Grade One)",
+      "category": "Underground",
+      "cr": "10",
+      "tier": 3,
+      "description": "Kuroshiki. Fifty-eight, and the closed door. A sorcerer who can see Kegare cannot stop seeing them, there is no exam for whether a fifteen-year-old can carry that, and he has buried pupils who could not.",
+      "hp": 150,
+      "ac": 18,
+      "speed": "30 ft",
+      "dex_mod": 2,
+      "ability_scores": {
+        "STR": 13,
+        "DEX": 14,
+        "CON": 17,
+        "INT": 19,
+        "WIS": 20,
+        "CHA": 17
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two Sumi palms",
+          "to_hit": "+9",
+          "damage": "2d10+3 force each",
+          "range": "Melee",
+          "notes": "Two palms per turn."
+        }
+      ],
+      "traits": [
+        "SUMI (16 per long rest).",
+        "THE SCHOOL VEIL — the whole Kurama site, permanently, which is why a seminary in the hills above Hachiōji has never once been photographed from the air.",
+        "NOT A FIGHT — he is a no. He says the reason calmly, once, offers tea, and means every word of it.",
+        "IF THE CLASS GO ROUND HIM — he knows within a day, and is disappointed rather than angry, which is worse, and he writes to U.A. about it."
+      ],
+      "tactics": "Never a combat. The most reasonable refusal in the module, and the one the class will argue about on the way home.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "ledger_omae",
+      "name": "Ōmae Toshi, Clerk of the Third Round",
+      "category": "Underground",
+      "cr": "6",
+      "tier": 2,
+      "description": "The Ledger. Looks fifty, has for ninety years, holds Shibuya, carries a writ called SHORT NOTICE. Four hundred and six written complaints about the establishment figure in sixty years, every one acknowledged, none answered.",
+      "hp": 95,
+      "ac": 16,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 15,
+        "DEX": 16,
+        "CON": 16,
+        "INT": 15,
+        "WIS": 16,
+        "CHA": 12
+      },
+      "attacks": [
+        {
+          "name": "Writ: Short Notice",
+          "to_hit": "+8",
+          "damage": "2d10+4 slashing",
+          "range": "Melee",
+          "notes": "Hurts an Arrear or a Kegare fully."
+        },
+        {
+          "name": "First Reading (once per fight)",
+          "to_hit": "WIS DC 15",
+          "damage": "—",
+          "range": "30 ft",
+          "notes": "\"Short Notice, with respect.\" On a failed save the target loses its reaction and bonus action until the end of its next turn, because it has been served."
+        }
+      ],
+      "traits": [
+        "FILED — on duty he does not appear on any camera, and anybody without a Mark, a Sumi pool or recent proximity to their own death sees only a person in black they will not remember. Quirk attacks still hit him perfectly well.",
+        "HIS ROUND IS CORRECT TO THE MINUTE — and he will not be late for it, including to finish a fight. If the round calls, he goes, mid-sentence."
+      ],
+      "tactics": "The Ledger’s institutional anger with a face on it. He will tell the class the whole truth about the department, bitterly, at length, while continuing to do the job perfectly.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "ledger_nasu",
+      "name": "Nasu Koharu, Clerk, six weeks in post",
+      "category": "Underground",
+      "cr": "5",
+      "tier": 2,
+      "description": "The Ledger. Nineteen, and was alive in the spring. Her round is the Setagaya streets she grew up on, which is normal practice and is not meant as a cruelty. Her mother’s house is on it. She is not permitted to knock.",
+      "hp": 72,
+      "ac": 15,
+      "speed": "35 ft",
+      "dex_mod": 4,
+      "ability_scores": {
+        "STR": 11,
+        "DEX": 18,
+        "CON": 13,
+        "INT": 14,
+        "WIS": 13,
+        "CHA": 15
+      },
+      "attacks": [
+        {
+          "name": "Writ: it has not told her its name yet",
+          "to_hit": "+7",
+          "damage": "2d8+4 slashing",
+          "range": "Melee",
+          "notes": "A writ agrees with its bearer and then introduces itself, and hers has not, and nobody will tell her whether six weeks is a long time."
+        }
+      ],
+      "traits": [
+        "FILED — as every warden.",
+        "VERY GOOD AT THE WORK — the best collection rate of any new Clerk in forty years, which everybody has noticed and nobody has mentioned to her.",
+        "AND VERY BAD AT THE REST OF IT — she has started finding reasons to be on that street at the hour the lights go on. There is no rule against where she stands."
+      ],
+      "tactics": "Not a fight unless the class make one. The faction’s wound, and the only person who can tell her what happens if she knocks is a struck-off Desk who sells sweets three wards away.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "ledger_muto",
+      "name": "Mutō Rika, Hand of the Eleventh Desk",
+      "category": "Underground",
+      "cr": "10",
+      "tier": 3,
+      "description": "The Ledger. Forty-ish in appearance. Her Desk is filled and signs what she puts in front of it, so she has collected two thousand one hundred Arrears this year. The most effective warden in Tokyo, and finished.",
+      "hp": 160,
+      "ac": 18,
+      "speed": "35 ft",
+      "dex_mod": 4,
+      "ability_scores": {
+        "STR": 18,
+        "DEX": 18,
+        "CON": 17,
+        "INT": 14,
+        "WIS": 15,
+        "CHA": 11
+      },
+      "attacks": [
+        {
+          "name": "Writ: Long Round",
+          "to_hit": "+10",
+          "damage": "3d10+5 slashing + 2d8 force",
+          "range": "Melee",
+          "notes": "Hurts an Arrear or a Kegare fully."
+        },
+        {
+          "name": "First Reading",
+          "to_hit": "CON DC 17",
+          "damage": "5d10 force",
+          "range": "20-ft radius",
+          "notes": "\"Long Round, close it.\" An Arrear that fails is collected outright, with no death saves and no second round."
+        }
+      ],
+      "traits": [
+        "FILED — as every warden.",
+        "SHE HAS HER COUNTERSIGNATURE — the whole difference between her and Kajiura, and the DM should put them in the same scene exactly once.",
+        "SHE WILL DEPUTISE A STUDENT — in writing, on the spot, to save forty minutes. She is allowed to. She should not. Whatever the class sign, let it be real, and let it still be real three chapters later."
+      ],
+      "tactics": "Flat, fast, courteous, asleep on her feet. Ends most fights in two rounds and is already looking at the next address.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "ledger_kuribayashi",
+      "name": "Kuribayashi Ayame, the Ninth Desk (not a fight)",
+      "category": "Underground",
+      "cr": "13",
+      "tier": 3,
+      "description": "The Ledger. Holds the jurisdiction Hibino Asa runs notices in, and reads every single thing she signs. Not an obstruction and not an ally. A reader, and a correct one.",
+      "hp": 230,
+      "ac": 19,
+      "speed": "35 ft",
+      "dex_mod": 5,
+      "ability_scores": {
+        "STR": 15,
+        "DEX": 19,
+        "CON": 18,
+        "INT": 20,
+        "WIS": 21,
+        "CHA": 17
+      },
+      "attacks": [
+        {
+          "name": "Writ: Fair Copy",
+          "to_hit": "+12",
+          "damage": "4d10+6 force",
+          "range": "Melee",
+          "notes": ""
+        }
+      ],
+      "traits": [
+        "SECOND READING: THE NINTH ROUND (once) — a 90-ft radius becomes her jurisdiction. Inside it, every creature’s name, date and column are read aloud in the order they entered, and nothing may be done inside it that is not written down.",
+        "NOT A FIGHT — she is the wall the class can actually argue with. Her answer about the thing under the barrier at Yanaka is that it is not in her jurisdiction, which is true; that she will not sign outside it, which is true; and that the Fourth Desk is where the request belongs, which is the problem.",
+        "SHE WILL MEET A FIFTEEN-YEAR-OLD — the only Desk who will. Twenty minutes, a straight answer, and no help whatsoever.",
+        "SHE CAN BE MOVED — it takes a reason good enough to put in writing, and the DM should decide in advance what that would look like and then let the players find something better."
+      ],
+      "tactics": "Courteous, unhurried, reading. She is not withholding anything. She is simply correct, which is worse.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "ledger_arrear_mihara",
+      "name": "Mihara Sachiko, nine years overdue",
+      "category": "Underground",
+      "cr": "6",
+      "tier": 2,
+      "description": "The Ledger. The stairwell behind the Ōta multi-storey. Forty-three, a contract cleaner, collapsed on the fourth landing on the nineteenth of October 2017, and was told to wait, and has. She says the date. She has said it roughly four hundred thousand times.",
+      "hp": 88,
+      "ac": 15,
+      "speed": "25 ft",
+      "dex_mod": 1,
+      "ability_scores": {
+        "STR": 17,
+        "DEX": 12,
+        "CON": 16,
+        "INT": 5,
+        "WIS": 9,
+        "CHA": 5
+      },
+      "attacks": [
+        {
+          "name": "Multiattack — two grasps",
+          "to_hit": "+7",
+          "damage": "2d8+3 necrotic each",
+          "range": "Melee",
+          "notes": "Two grasps per turn."
+        },
+        {
+          "name": "The nineteenth of October (recharge 5–6)",
+          "to_hit": "WIS DC 14",
+          "damage": "—",
+          "range": "20 ft",
+          "notes": "She says the date. On a failure, frightened until the end of its next turn. A creature that answers with its own name is immune to it for the rest of the fight."
+        }
+      ],
+      "traits": [
+        "OVERDUE — quirk damage is halved against her. Radiant damage, Sumi-infused attacks and writs hurt her fully.",
+        "WAITING — the fourth landing, and thirty feet, and no further. She will not pursue. She also will not stop.",
+        "SHE HAS A PAGE AND A PHOTOGRAPH — Hibino Asa has flagged her eleven times and keeps a newspaper photograph of her clipped inside the notebook, in uniform, at a works outing."
+      ],
+      "tactics": "Run the fight. Then run Asa at the bottom of the stairs, cheerful about her records, asking whether there was a problem with them.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "tsuke_endo_kunie",
+      "name": "Endō Kunie, Keeper, appraisals (not a fight)",
+      "category": "Underground",
+      "cr": "0",
+      "tier": 1,
+      "description": "Tsukebarai. Sixty-one, thirty-four years behind that counter, and the one who decides what a thing is worth. Towa names the price out loud; Kunie worked out what it should be four seconds after the customer walked in.",
+      "hp": 70,
+      "ac": 13,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 11,
+        "DEX": 15,
+        "CON": 14,
+        "INT": 18,
+        "WIS": 19,
+        "CHA": 17
+      },
+      "attacks": [],
+      "traits": [
+        "SHE DECIDES WHAT A THING IS WORTH — and she is never wrong and never consulted twice.",
+        "THE FOUR-SECOND LOOK — she can look at a person and name the thing they would least like to lose. The DM should decide what she sees in each PC before the session and should not say it unless a player asks her directly, and then should say it exactly.",
+        "SHE DOES NOT ENJOY IT — brisk, funny, extremely good company, and the only member of staff who has ever argued with Towa about a price, twice, and lost both times, and was right once.",
+        "IF ATTACKED — she puts the cups down first. She does not fight and does not run and is not afraid of the class, and it is very obvious that this is not the first time."
+      ],
+      "tactics": "Never a combatant. Nobody here fights the class.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "tsuke_shiga_momoka",
+      "name": "Shiga Momoka, part-time, Tuesdays",
+      "category": "Underground",
+      "cr": "0",
+      "tier": 1,
+      "description": "Tsukebarai. Twenty-two, art student, bought something at nineteen and tells customers exactly what she paid for it if they ask, which Towa permits, because the House does not hide its rates.",
+      "hp": 32,
+      "ac": 12,
+      "speed": "30 ft",
+      "dex_mod": 2,
+      "ability_scores": {
+        "STR": 10,
+        "DEX": 14,
+        "CON": 12,
+        "INT": 13,
+        "WIS": 11,
+        "CHA": 16
+      },
+      "attacks": [],
+      "traits": [
+        "QUIRK: TIDY (registered, true, dull) — things she puts down are where you would look for them. She finds this extremely funny as a quirk and it is, in fact, useful in a shop.",
+        "SHE WILL TELL THEM WHAT SHE PAID — the ability to taste coriander. She thinks it was a bargain, and she is right.",
+        "THE COUNTERWEIGHT TO HARU — he is four years into something he will not name, she is cheerful about hers, and both are true at once. Play her light and let the table hold two facts.",
+        "IF ATTACKED — baffled, then indignant, then holding a tray in front of herself like a shield. She is twenty-two."
+      ],
+      "tactics": "Never a combatant. Nobody here fights the class.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "tsuke_sekine_fumi",
+      "name": "Sekine Fumi, Wednesdays (not a fight)",
+      "category": "Underground",
+      "cr": "0",
+      "tier": 1,
+      "description": "Tsukebarai. Eighty-four. Bought something in 1966, paid it in full in 1971, owes the House nothing at all, and has come in every Wednesday since for tea and forty minutes of conversation about nothing in particular.",
+      "hp": 14,
+      "ac": 10,
+      "speed": "25 ft",
+      "dex_mod": 0,
+      "ability_scores": {
+        "STR": 8,
+        "DEX": 10,
+        "CON": 10,
+        "INT": 15,
+        "WIS": 17,
+        "CHA": 16
+      },
+      "attacks": [],
+      "traits": [
+        "SHE OWES NOTHING — and she is sitting in the window every single time the class come in.",
+        "SHE WILL TELL A PC WHAT SHE BOUGHT AND WHAT IT COST, cheerfully, and it is not a horror story, and that is the most disarming thing in this faction. The DM should invent it kindly and keep it small.",
+        "WHY SHE MATTERS — she is the proof that the House keeps people rather than consuming them.",
+        "NOT A FIGHT, NOT A SECRET, NOT A TWIST — resist all three."
+      ],
+      "tactics": "Never a combatant. Scenery with a heartbeat, in the window, every Wednesday.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "tsuke_oba_kensuke",
+      "name": "Ōba Kensuke, the one who will not pay",
+      "category": "Underground",
+      "cr": "0",
+      "tier": 1,
+      "description": "Tsukebarai. Forty-seven, a ward councillor in Taitō, bought something in 2011 and has refused Utsugi Nao three times: in 2019, in 2023 and in March. Nothing has happened to him. Nothing is going to happen to him.",
+      "hp": 40,
+      "ac": 12,
+      "speed": "30 ft",
+      "dex_mod": 1,
+      "ability_scores": {
+        "STR": 12,
+        "DEX": 12,
+        "CON": 13,
+        "INT": 15,
+        "WIS": 11,
+        "CHA": 17
+      },
+      "attacks": [],
+      "traits": [
+        "HE IS WELL — re-elected, in good health, with an open tab that has no date on it.",
+        "THE ONE TELL — he has begun leaving the lights on. All of them. The DM should never say why and should never decide why.",
+        "TOWA’S POSITION, STATED ONCE — \"then it stays open.\" She has not sent Nao again and will not be drawn on it."
+      ],
+      "tactics": "Horror by patience. Perfectly friendly to the class, will talk about ward business for as long as they let him, and the single most frightening thing in a faction with no monsters in it. Never resolve him.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "tsuke_ito_nanako",
+      "name": "Itō Nanako, Guest, aged eleven (not a fight)",
+      "category": "Underground",
+      "cr": "0",
+      "tier": 1,
+      "description": "Tsukebarai. Eleven, lives two doors down the lane, runs errands for the House in exchange for warabimochi, and owes nothing, because she has never asked for anything.",
+      "hp": 12,
+      "ac": 13,
+      "speed": "30 ft",
+      "dex_mod": 3,
+      "ability_scores": {
+        "STR": 8,
+        "DEX": 16,
+        "CON": 11,
+        "INT": 12,
+        "WIS": 13,
+        "CHA": 15
+      },
+      "attacks": [],
+      "traits": [
+        "SHE OWES NOTHING — errands for warabimochi is not a tab, and Towa has been careful about it for five years.",
+        "SHE HAS BEEN IN THE BACK ROOM — at the age of six, because nobody had told her not to. She remembers it as \"boring\" and \"a lot of shelves.\" Towa has never mentioned it to anybody, including Kunie.",
+        "THE CAT FOLLOWS HER — nobody has explained that either.",
+        "THE LEVER AND THE DANGER — she will fetch things for a PC who asks nicely, and will not understand what she has fetched, and the House’s rules do not protect somebody who did not name a price.",
+        "IF ATTACKED — the DM should stop the session."
+      ],
+      "tactics": "Never a combatant. The one thread in this faction that could end badly without anybody intending it.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
+    },
+    {
+      "id": "tsuke_kurihara_tatsu",
+      "name": "Kurihara Tatsu, deliveries",
+      "category": "Underground",
+      "cr": "0",
+      "tier": 1,
+      "description": "Tsukebarai, from the outside. Fifty-three, drives a small flatbed, brings the House its crates on Mondays and Thursdays, has never once been inside, no tab and no idea. He thinks they do a lot of wholesale catering.",
+      "hp": 30,
+      "ac": 11,
+      "speed": "30 ft",
+      "dex_mod": 1,
+      "ability_scores": {
+        "STR": 14,
+        "DEX": 12,
+        "CON": 14,
+        "INT": 11,
+        "WIS": 10,
+        "CHA": 12
+      },
+      "attacks": [],
+      "traits": [
+        "HE HAS NEVER BEEN INSIDE — nineteen years, crates left in the lane.",
+        "THE ONLY ENTIRELY ORDINARY PERSON IN FIVE FACTIONS — and therefore the easiest way into this one. He will talk about his round to anybody, for ages.",
+        "INCLUDING ABOUT THE CRATE that was heavier going out than it was coming in. He mentions it as a funny thing about a strange job. He has mentioned it to about forty people. Nobody has ever asked a second question."
+      ],
+      "tactics": "Cheerful, chatty, utterly unhaunted. If the class want to find a teahouse that never advertises, this is the man who delivers to it.",
+      "stats_source": "Written for After Hours: The City on the campaign’s three-tier scale."
     }
   ]
 }

@@ -336,7 +336,7 @@ function shardDoc(c) {
 }
 
 let campaignsData = null;
-let currentCampaignId = null;
+let openModuleId = null;
 let editMode = false;
 let openEditId = null;
 let canWriteCampaigns = false;
@@ -467,8 +467,8 @@ async function saveCampaigns() {
       const mergedManifest = await fsMergeSave(FS_CAMPAIGNS_DOC, localManifest, _lastSyncedManifest, [{ path: 'campaigns', idKey: 'id' }]);
       _lastSyncedManifest = mergedManifest;
 
-      const open = currentCampaignId && hydrated.has(currentCampaignId)
-        ? findCampaign(currentCampaignId) : null;
+      const open = openModuleId && hydrated.has(openModuleId)
+        ? findCampaign(openModuleId) : null;
       if (open && !isStub(open)) {
         const mergedShard = await fsMergeSave(shardRef(open.id), shardDoc(open), _lastSyncedShards.get(open.id), CONTENT_ID_ARRAYS);
         _lastSyncedShards.set(open.id, mergedShard);
@@ -624,7 +624,7 @@ window.addEventListener('hashchange', () => {
   if (h === '' || h.startsWith('/campaign/')) {
     // Real route change (library <-> a campaign) — anything else is an
     // in-page anchor (TOC / chapter / section) and should just scroll natively.
-    currentCampaignId = parseHash();
+    openModuleId = parseHash();
     openEditId = null;
     render();
   }
@@ -676,7 +676,7 @@ function deleteCampaign(id) {
   // The manifest entry is what makes a campaign exist; the content document is
   // dead weight once it is gone. Failing to delete it is not worth blocking on.
   if (shardedMode) shardRef(id).delete().catch(e => console.error('[campaigns] could not delete content for ' + id + ':', e));
-  if (currentCampaignId === id) { location.hash = ''; } else { render(); }
+  if (openModuleId === id) { location.hash = ''; } else { render(); }
 }
 
 /* ─── Chapter CRUD ───────────────────────────────────── */
@@ -856,22 +856,22 @@ function deleteLink(campId, linkId) {
 
 /* ─── Render: dispatch ───────────────────────────────── */
 function render() {
-  if (!currentCampaignId) { watchOpenShard(null); renderLibrary(); return; }
+  if (!openModuleId) { watchOpenShard(null); renderLibrary(); return; }
   // A module's content may not be in hand yet: with one document per campaign
   // it arrives on demand. Show that it is coming rather than an empty module,
   // and re-render once it lands.
-  if (needsHydrating(currentCampaignId)) {
-    renderCampaignLoading(currentCampaignId);
-    const id = currentCampaignId;
+  if (needsHydrating(openModuleId)) {
+    renderCampaignLoading(openModuleId);
+    const id = openModuleId;
     hydrate(id).then(ok => {
-      if (currentCampaignId !== id) return; // navigated away while it loaded
+      if (openModuleId !== id) return; // navigated away while it loaded
       if (!ok) { renderCampaignLoadFailed(id); return; }
       watchOpenShard(id);
       render();
     });
     return;
   }
-  watchOpenShard(currentCampaignId);
+  watchOpenShard(openModuleId);
   renderCampaignView();
 }
 
@@ -953,7 +953,7 @@ function newCampaignFormHtml() {
 
 /* ─── Render: campaign detail ────────────────────────── */
 function renderCampaignView() {
-  const c = findCampaign(currentCampaignId);
+  const c = findCampaign(openModuleId);
   document.body.classList.add('reading');
   document.getElementById('view-library').style.display = 'none';
   const view = document.getElementById('view-campaign');
@@ -1070,7 +1070,7 @@ function escAttr(s) { return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'
 
 function openCampaignAt(campaignId, blockId) {
   pendingScrollId = blockId;
-  if (currentCampaignId === campaignId) {
+  if (openModuleId === campaignId) {
     // Already here — no route change is coming, so do the scroll now.
     consumePendingScroll();
     return;
@@ -1100,7 +1100,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = document.activeElement && document.activeElement.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  const box = document.getElementById(currentCampaignId ? 'camp-search' : 'lib-search');
+  const box = document.getElementById(openModuleId ? 'camp-search' : 'lib-search');
   if (!box) return;
   e.preventDefault();
   box.focus();
@@ -1137,7 +1137,7 @@ function renderCampaignSearch() {
   const wrap = document.getElementById('camp-search-results');
   const count = document.getElementById('camp-search-count');
   if (!wrap) return;
-  const c = findCampaign(currentCampaignId);
+  const c = findCampaign(openModuleId);
   const q = campaignQuery.trim();
   if (!c || q.length < 2) {
     wrap.innerHTML = '';
@@ -1625,7 +1625,7 @@ async function init() {
     ? { sharded: true, campaigns: campaignsData.campaigns.map(manifestEntry) }
     : campaignsData); // cloned: a baseline must never alias live state (see auth.js cloneDoc)
   document.getElementById('loading').style.display = 'none';
-  currentCampaignId = parseHash();
+  openModuleId = parseHash();
   render();
   startCampaignsLiveSync();
 }

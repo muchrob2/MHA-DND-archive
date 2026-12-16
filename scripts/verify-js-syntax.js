@@ -48,5 +48,62 @@ for (const file of files) {
   }
 }
 
-console.log(bad ? `>>> ${bad} file(s) failed to parse` : `>>> all ${files.length} shipped .js files parse`);
+/* ── Scripts that share a page must not redeclare each other's globals ──
+
+   Every file can parse on its own and a page can still die on load. Classic
+   scripts on one page share one global scope, and a top-level let / const /
+   class may not reuse a name another script already declared there. The
+   browser rejects the whole second file with a SyntaxError — Chrome says
+   "Identifier 'x' has already been declared", Safari "Can't create duplicate
+   variable that shadows a global property" — and nothing in it runs.
+
+   That is what left the Story page stuck on "Loading the story…" in every
+   browser: campaign.js gained a global function currentCampaignId(), and
+   campaigns.js already had `let currentCampaignId` for the open module.
+   Each file passed the check above.
+
+   Top-level declarations are read at column 0, which is how every page
+   script here is written. Two `function` or `var` declarations of one name
+   are legal (the later one wins), so only a clash involving let, const or
+   class is reported. */
+const LEXICAL = new Set(['let', 'const', 'class']);
+const topLevel = (src) => {
+  const out = new Map();
+  for (const m of src.matchAll(/^(?:async\s+)?(let|const|var|function\*?|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+    if (!out.has(m[2])) out.set(m[2], m[1].replace('*', ''));
+  }
+  return out;
+};
+
+const pages = fs.readdirSync(repoRoot).filter(f => f.endsWith('.html'))
+  .concat(fs.readdirSync(path.join(repoRoot, 'CLASS-1A'))
+    .filter(f => f.endsWith('.html')).map(f => 'CLASS-1A/' + f));
+
+const clashes = [];
+for (const page of pages) {
+  const dir = path.dirname(page);
+  const html = fs.readFileSync(path.join(repoRoot, page), 'utf8');
+  const declared = new Map();   // name -> [file, kind]
+  for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+\.js)"/g)) {
+    const rel = path.join(dir, m[1]);
+    const full = path.join(repoRoot, rel);
+    if (!fs.existsSync(full)) continue;   // CDN scripts and the like
+    for (const [name, kind] of topLevel(fs.readFileSync(full, 'utf8'))) {
+      const prior = declared.get(name);
+      if (!prior) { declared.set(name, [rel, kind]); continue; }
+      if (LEXICAL.has(kind) || LEXICAL.has(prior[1])) {
+        clashes.push(`${page}: ${name} is ${prior[1]} in ${prior[0]} and ${kind} in ${rel}`);
+      }
+    }
+  }
+}
+if (clashes.length) {
+  bad++;
+  console.log('FAIL — scripts on one page redeclare a global, so the browser refuses to run the later file:\n        '
+    + clashes.join('\n        ') + '\n        → rename one of them');
+} else {
+  console.log(`PASS — no page loads two scripts that redeclare a global (${pages.length} pages)`);
+}
+
+console.log(bad ? `>>> ${bad} check(s) failed` : `>>> all ${files.length} shipped .js files parse, and no page's scripts collide`);
 process.exit(bad ? 1 : 0);

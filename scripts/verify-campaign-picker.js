@@ -242,7 +242,9 @@ const visible = (env, id) => env.el(id).classList.contains('visible');
 /* ── 7. the registry's rules ── */
 {
   const rules = read('firestore.rules');
-  const block = (rules.match(/match \/games\/\{id\} \{[\s\S]*?\n    \}/) || [''])[0];
+  // The registry document's own two lines — the subcollections under it are
+  // checked in verify-campaign-scope.js.
+  const block = (rules.match(/match \/games\/\{g\} \{\s*allow read: if true;\s*allow write: if isAdmin\(\);/) || [''])[0];
   check('firestore.rules has a block for the registry', !!block);
   check('anyone may read it — the picker is drawn before sign-in', /allow read: if true;/.test(block));
   check('only the DM may write it', /allow write: if isAdmin\(\);/.test(block));

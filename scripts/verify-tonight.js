@@ -52,6 +52,7 @@ function build() {
   written.length = 0;
   for (const k of Object.keys(store)) delete store[k];
   return new Function('sandbox', `
+    ${read('campaign.js')}
     const { document, localStorage, console } = sandbox;
     ${read('byakko-data.js')}
     ${read('CLASS-1A/board-prefabs.js')}

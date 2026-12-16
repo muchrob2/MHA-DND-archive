@@ -39,7 +39,8 @@ function check(label, ok, detail) {
 
 /* ── One document, one name ─────────────────────────────────────── */
 for (const [name, src] of [['shop.js', shopSrc], ['admin.js', adminSrc], ['heropad.js', padSrc], ['relationships.js', toolkitSrc]]) {
-  check(`${name} addresses mha-dnd/ledger`, /doc\('ledger'\)/.test(src));
+  // Through campaign.js, so each campaign has its own statement.
+  check(`${name} addresses its campaign's ledger`, /campaignDoc\(db, 'ledger'\)/.test(src));
 }
 
 /* ── The entry shape ────────────────────────────────────────────── */

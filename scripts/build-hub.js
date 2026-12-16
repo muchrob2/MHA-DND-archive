@@ -188,13 +188,13 @@ const main = `<main>
        than one that failed to load. -->
   <div id="glance" class="glance hidden"></div>
 
-  <!-- Shown instead of the tiles for a campaign whose tools are not yet
-       wired to its own data (everything but the first campaign, until the
-       pages are scoped). Better an honest gap than a new campaign's Shop
-       quietly spending the first campaign's money. -->
+  <!-- Shown instead of most tiles for any campaign but the first. Its
+       data is its own now (campaign.js), but nearly every tool still builds
+       its party from the first campaign's roster file, so a new campaign's
+       Shop would list Class 1-A. Better an honest gap than that. -->
   <div id="campaign-setup-note" class="campaign-setup-note hidden">
-    <p class="campaign-setup-title">This campaign is set up, but its tools are not connected yet.</p>
-    <p class="campaign-setup-body">Every tool still reads and writes the first campaign&rsquo;s data, so they are hidden here until the next update gives this campaign its own characters, money and logs.</p>
+    <p class="campaign-setup-title">This campaign is set up, but its tools are not ready yet.</p>
+    <p class="campaign-setup-body">It has its own storage for characters, money and logs, but the tools still build their party from the first campaign&rsquo;s roster. They are hidden here until the next update gives this campaign a roster of its own.</p>
   </div>
 
 ${players}

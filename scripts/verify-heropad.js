@@ -93,7 +93,7 @@ check('every ranking mutation checks canRank first',
   }),
   'a mutation that skips the check would fail at the rules layer with an unexplained error');
 check('the ranking doc id matches the one named in the rules',
-  /doc\('masaranking'\)/.test(js));
+  /campaignDoc\(db, 'masaranking'\)/.test(js));
 
 /* ── Wallpapers ─────────────────────────────────────────────────── */
 // Entries may carry an optional `anim:` between the name and the css, so the

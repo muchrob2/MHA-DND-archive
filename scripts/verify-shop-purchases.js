@@ -31,6 +31,8 @@ function readFile(p) {
   return ObjC.unwrap($.NSString.stringWithContentsOfURLEncodingError(url, $.NSUTF8StringEncoding, null));
 }
 if (!fs) ObjC.import('Foundation');
+// campaign.js first: every page now reaches Firestore through its helpers.
+const campaignSrc = readFile(path ? path.join(__dirname, '..', 'campaign.js') : 'campaign.js');
 
 const repoRoot = path ? path.join(__dirname, '..') : '.';
 const join = (...p) => (path ? path.join(repoRoot, ...p) : p.join('/'));
@@ -315,7 +317,7 @@ const shopTests = `
 shared.shopCurrencyKeys = CURRENCY_KEYS.slice();
 `;
 
-eval(shopSrc + '\n;' + shopTests);
+eval(campaignSrc + '\n;' + shopSrc + '\n;' + shopTests);
 
 // ── Catalogue integrity ────────────────────────────────────────────────────
 const items = catalog.items || [];

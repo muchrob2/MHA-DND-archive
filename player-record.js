@@ -51,7 +51,7 @@ function recordId() {
 // phone cannot then be clobbered by a move written on a laptop, and the
 // document stays small.
 function recordRef(db, file) {
-  return db.collection('mha-dnd').doc('labsheet-' + String(file || '').replace(/\.json$/, ''));
+  return campaignDoc(db, 'labsheet-' + String(file || '').replace(/\.json$/, ''));
 }
 
 function recordKey(file) {

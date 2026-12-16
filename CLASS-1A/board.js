@@ -22,7 +22,7 @@ let encounter = boardEnsureLayers({ round: 1, currentIndex: 0, combatants: [], a
 // board-shared.js). Everyone can still pan/zoom/measure in the meantime.
 boardCanEdit = false;
 
-const FS_ENCOUNTER_DOC = db.collection('mha-dnd').doc('encounter-state');
+const FS_ENCOUNTER_DOC = campaignDoc(db, 'encounter-state');
 let encSaveTimer = null;
 let _lastSyncedEncounter = null;
 // Tracks whether a change is still on its way to the server (mousedown->drop

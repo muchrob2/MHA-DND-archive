@@ -41,6 +41,7 @@ for (const id of ['tb-header', 'tb-order', 'tb-log', 'tb-hp-note', 'tb-exact-btn
 const ACCESS = { admin: false, owned: [] };
 
 const env = new Function('sandbox', `
+    ${read('campaign.js')}
   const { document, console } = sandbox;
   ${read('rules-data.js')}
   const firebase = { firestore: () => ({ collection: () => ({ doc: () => ({

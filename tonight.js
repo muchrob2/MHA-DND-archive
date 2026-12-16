@@ -38,10 +38,10 @@
 // that cannot save.
 
 const db = firebase.firestore();
-const FS_CAMPAIGNS = db.collection('mha-dnd').doc('campaigns');
-const FS_SESSIONS = db.collection('mha-dnd').doc('session-log');
-const FS_HEAT = db.collection('mha-dnd').doc('heat');
-const FS_RUN = db.collection('mha-dnd').doc('run-sheet');
+const FS_CAMPAIGNS = campaignDoc(db, 'campaigns');
+const FS_SESSIONS = campaignDoc(db, 'session-log');
+const FS_HEAT = campaignDoc(db, 'heat');
+const FS_RUN = campaignDoc(db, 'run-sheet');
 const LS_RUN = 'mha-run-sheet-v1';
 
 let campaigns = [];

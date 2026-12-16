@@ -31,6 +31,8 @@ function readFile(p) {
   return ObjC.unwrap($.NSString.stringWithContentsOfURLEncodingError(url, $.NSUTF8StringEncoding, null));
 }
 if (!fs) ObjC.import('Foundation');
+// campaign.js first: every page now reaches Firestore through its helpers.
+const campaignSrc = readFile(path ? path.join(__dirname, '..', 'campaign.js') : 'campaign.js');
 
 const repoRoot = path ? path.join(__dirname, '..') : '.';
 const pagePath = path ? path.join(repoRoot, 'CLASS-1A', 'relationships.js')
@@ -471,7 +473,7 @@ refreshSidebar = function () { renderCount++; };
 })();
 `;
 
-eval(appSrc + '\n;' + testSrc);
+eval(campaignSrc + '\n;' + appSrc + '\n;' + testSrc);
 
 let allPass = true;
 for (const [name, ok] of results) {

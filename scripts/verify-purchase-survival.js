@@ -33,6 +33,8 @@ function readFile(p) {
   return ObjC.unwrap($.NSString.stringWithContentsOfURLEncodingError(url, $.NSUTF8StringEncoding, null));
 }
 if (!fs) ObjC.import('Foundation');
+// campaign.js first: every page now reaches Firestore through its helpers.
+const campaignSrc = readFile(path ? path.join(__dirname, '..', 'campaign.js') : 'campaign.js');
 
 const repoRoot = path ? path.join(__dirname, '..') : '.';
 const join = (...p) => (path ? path.join(repoRoot, ...p) : p.join('/'));
@@ -139,7 +141,7 @@ var fsMergeSave = function (ref, localDoc, lastSyncedDoc, idArrays) {
 };
 
 // ── shop.js: capture applyPurchase for the scenarios below ────────────────
-eval(shopSrc + '\n;shared.applyPurchase = applyPurchase; shared.walletTotalYen = walletTotalYen;');
+eval(campaignSrc + '\n;' + shopSrc + '\n;shared.applyPurchase = applyPurchase; shared.walletTotalYen = walletTotalYen;');
 
 // ── relationships.js + the scenarios ──────────────────────────────────────
 const KATANA = { id: 'katana', name: 'Katana', kind: 'item', price: 85000,
@@ -328,7 +330,7 @@ shared.run = async function () {
 // canWrite is what lets the item handlers run at all (the money handlers stay
 // refused, which scenario 5c leans on). These scenarios exercise the merge,
 // not the gate; the gate itself is covered in verify-relationship-sync.js.
-eval(toolkitSrc + '\n;canWrite = true;\n' + scenarios);
+eval(campaignSrc + '\n;' + toolkitSrc + '\n;canWrite = true;\n' + scenarios);
 
 shared.run().then(() => {
   let allPass = true;

@@ -89,8 +89,8 @@ function charLabel(c) {
 async function charLoadAll(db, opts) {
   const options = opts || {};
   const base = options.base || '';          // '' from the repo root, '../' from CLASS-1A
-  const bundleDoc = db.collection('mha-dnd').doc('relationships-bundle');
-  const inventories = db.collection('inventories');
+  const bundleDoc = campaignDoc(db, 'relationships-bundle');
+  const inventories = campaignCollection(db, 'inventories');
 
   const roster = await fetch(base + 'CLASS-1A/roster.json')
     .then(r => r.json()).catch(() => null);

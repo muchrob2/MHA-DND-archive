@@ -20,7 +20,7 @@ let canWrite = false;
 function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function uid() { return 'sl_' + Math.random().toString(36).slice(2, 8); }
 
-const FS_DOC = db.collection('mha-dnd').doc('session-log');
+const FS_DOC = campaignDoc(db, 'session-log');
 // Last session-log doc this client knows was on the server — diffed against
 // on save so concurrent edits to different sessions don't clobber each other.
 let _lastSyncedLog = null;

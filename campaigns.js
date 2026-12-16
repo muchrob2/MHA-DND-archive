@@ -311,8 +311,8 @@ function campaignLibraryHits(campaigns, query, limit) {
  * hydrate() fills one in; the static CAMPAIGN/campaigns.json fallback is
  * always whole, so offline and unmigrated both land fully hydrated.
  */
-const FS_CAMPAIGNS_DOC = db.collection('mha-dnd').doc('campaigns');
-const shardRef = id => db.collection('mha-dnd').doc('campaign-' + id);
+const FS_CAMPAIGNS_DOC = campaignDoc(db, 'campaigns');
+const shardRef = id => campaignDoc(db, 'campaign-' + id);
 
 // The split: everything else on a campaign object is metadata and rides in
 // the manifest. chapterCount is derived, so the cards can still say "9

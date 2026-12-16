@@ -54,6 +54,7 @@ for (const id of ['sheet', 'sheet-picker', 'sheet-notes-btn', 'sheet-source']) e
 const dataJs = read('char-data.js');
 
 const env = new Function('sandbox', `
+    ${read('campaign.js')}
   const { document, localStorage, history, location } = sandbox;
   function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   ${dataJs}
@@ -177,13 +178,13 @@ const characters = (roster.students || []).filter(s => s.file).map(s => {
 /* ── 5. the source of the data ── */
 {
   check('the shared loader reads the live character bundle',
-    /doc\('relationships-bundle'\)/.test(dataJs),
+    /campaignDoc\(db, 'relationships-bundle'\)/.test(dataJs),
     'the same document the Class 1-A toolkit writes');
   check('and the inventories collection for the purse and the carried items',
-    /collection\('inventories'\)/.test(dataJs),
+    /campaignCollection\(db, 'inventories'\)/.test(dataJs),
     'the Shop writes there, not into the bundle');
   check('and the page goes through it rather than keeping its own copy',
-    /charLoadAll\(db,/.test(pageJs) && !/collection\('inventories'\)/.test(pageJs));
+    /charLoadAll\(db,/.test(pageJs) && !/[cC]ollection\((db, )?'inventories'\)/.test(pageJs));
   check('the page loads the shared file before its own script',
     pageHtml.indexOf('src="char-data.js"') !== -1
     && pageHtml.indexOf('src="char-data.js"') < pageHtml.indexOf('src="sheet.js"'));
@@ -194,6 +195,7 @@ const characters = (roster.students || []).filter(s => s.file).map(s => {
   function runLoader({ bundleExists, bundleCharacters, inventories }) {
     const out = { fetched: [] };
     const loader = new Function('sandbox', `
+    ${read('campaign.js')}
       const { fetch, fbAuthReady, db, out } = sandbox;
       ${dataJs}
       return async () => {

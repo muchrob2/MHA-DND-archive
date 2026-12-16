@@ -111,8 +111,14 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      // Signing up writes your own document, so it may carry nothing that
+      // grants anything: a pending role, no characters, no campaigns. A
+      // signup that pre-filled those would hold them the moment the DM
+      // promoted it to editor, without the DM ever having ticked a box.
       allow create: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.role == 'pending';
+        && request.resource.data.role == 'pending'
+        && request.resource.data.keys().hasOnly(['email', 'role', 'editableCharacterIds', 'createdAt'])
+        && request.resource.data.get('editableCharacterIds', []).size() == 0;
       allow update, delete: if isAdmin();
     }
 
@@ -124,12 +130,48 @@ service cloud.firestore {
        makes, renames or archives one.
 
        The first campaign's data is NOT under here; it stays in mha-dnd,
-       characters and inventories, where it always was. Campaigns created
-       after it will keep theirs in subcollections of their own document,
-       and those get their rules when the pages learn to write there. */
-    match /games/{id} {
+       characters and inventories, where it always was. Every later
+       campaign keeps its own in three subcollections that mirror those
+       three, rule for rule, with one difference: an editor only counts as
+       one of THIS campaign's players if users/{uid}.campaigns has its key
+       (admin.js writes it). A player in one campaign is nobody in another.
+       ─────────────────────────────────────────────────────────────── */
+    function campaignSeat(g) {
+      return userDoc().get('campaigns', {}).get(g, null);
+    }
+    function playsIn(g) {
+      return isEditor() && campaignSeat(g) != null;
+    }
+
+    match /games/{g} {
       allow read: if true;
       allow write: if isAdmin();
+
+      // mha-dnd's twin, with the same three DM-only documents.
+      match /state/{doc} {
+        allow read: if true;
+        allow write: if isAdmin()
+          || (playsIn(g) && doc != 'encounter-state' && doc != 'masaranking'
+              && doc != 'heat');
+      }
+
+      match /characters/{id} {
+        allow read: if true;
+        allow write: if isAdmin()
+          || (playsIn(g) && id in campaignSeat(g).get('editableCharacterIds', []));
+      }
+
+      // The inventories rule above, scoped to this campaign's players.
+      match /inventories/{characterFile} {
+        allow read: if true;
+        allow create: if isAdmin();
+        allow update: if isAdmin()
+          || (playsIn(g)
+              && characterFile in campaignSeat(g).get('editableCharacterFiles', []))
+          || (playsIn(g)
+              && purseValue(request.resource.data) <= purseValue(resource.data));
+        allow delete: if isAdmin();
+      }
     }
 
     match /mha-dnd/{doc} {

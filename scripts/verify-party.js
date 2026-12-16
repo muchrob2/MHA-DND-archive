@@ -48,6 +48,7 @@ for (const id of ['party-table', 'party-count', 'party-pc-btn', 'party-source', 
 // Everything from the state down to init() is pure rendering, driven directly
 // rather than booting the page (which would want Firebase, auth.js and a DOM).
 const env = new Function('sandbox', `
+    ${read('campaign.js')}
   const { document } = sandbox;
   ${dataJs}
   ${pageJs.slice(pageJs.indexOf('let CHARS = [];'), pageJs.indexOf('async function init()'))}
@@ -258,12 +259,12 @@ const bodyRows = () => html().split('<tbody>')[1].split('</tbody>')[0]
 /* ── 6. the data, and what it admits ── */
 {
   check('the page goes through the shared loader rather than its own',
-    /charLoadAll\(db,/.test(pageJs) && !/collection\('inventories'\)/.test(pageJs));
+    /charLoadAll\(db,/.test(pageJs) && !/[cC]ollection\((db, )?'inventories'\)/.test(pageJs));
   check('and loads the shared file before its own script',
     pageHtml.indexOf('src="char-data.js"') !== -1
     && pageHtml.indexOf('src="char-data.js"') < pageHtml.indexOf('src="party.js"'));
   check('the shared loader prefers the live bundle',
-    /doc\('relationships-bundle'\)/.test(dataJs));
+    /campaignDoc\(db, 'relationships-bundle'\)/.test(dataJs));
 
   env.chars = [{ _file: 'a.json', name: 'A' }];
   env.src = 'local';

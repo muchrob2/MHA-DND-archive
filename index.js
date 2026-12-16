@@ -49,12 +49,12 @@
   let dmLoadsStarted = false;
   /* The live reads that belong to a campaign rather than to the DM. Same
      reason for the guard as below: the role and campaign can be restored
-     before the consts these close over exist. Only the first campaign's
-     documents are where these look, so nobody else's dashboard gets the
-     first campaign's fight or Heat in its glance strip. */
+     before the consts these close over exist. Each read goes to the
+     picked campaign's own documents (campaignRestDocUrl), so a fight in
+     one campaign never shows on another's glance strip. */
   let campaignLoadsStarted = false;
   function startCampaignLoads() {
-    if (!booted || campaignLoadsStarted || !currentCampaign || !currentCampaign.legacy) return;
+    if (!booted || campaignLoadsStarted || !currentCampaign) return;
     campaignLoadsStarted = true;
     loadGlance();
   }
@@ -168,6 +168,18 @@
     const STATIC_TOOLS = ['rules', 'handbook'];
     const usable = (key) => campaignToolOn(c, key) && (c.legacy || STATIC_TOOLS.includes(key));
     document.querySelectorAll('.tile[data-tool]').forEach(t => { t.hidden = !usable(t.dataset.tool); });
+    /* Every page works out its campaign from ?c= or this tab's memory,
+       and a tile opened into a new tab has no memory — it would fall back
+       to the first campaign and read, or write, the wrong game. So any
+       other campaign's tiles carry it in the link. */
+    if (!c.legacy) {
+      document.querySelectorAll('a.tile').forEach(t => {
+        const href = t.getAttribute('href') || '';
+        if (!/\.html(#|$)/.test(href) || /[?]c=/.test(href)) return;
+        const [page, hash] = href.split('#');
+        t.setAttribute('href', page + '?c=' + encodeURIComponent(c.id) + (hash ? '#' + hash : ''));
+      });
+    }
     // A group with every tile switched off is a heading over nothing; so is
     // a section with every group gone.
     document.querySelectorAll('.hub-group').forEach(g => {
@@ -460,7 +472,9 @@
 
      It renders inside #dm-only, so a player's device never shows it: "next
      time" is the DM's note to themselves and frequently a spoiler. */
-  const FS_REST = 'https://firestore.googleapis.com/v1/projects/mha-dnd-archive/databases/(default)/documents/mha-dnd/session-log';
+  // This campaign's log: mha-dnd/session-log for the first, its own
+  // games/{id}/state/session-log for any other (see campaign.js).
+  const FS_REST = () => campaignRestDocUrl('session-log');
 
   // Shared by both strips. It was declared inside renderLastSession, which
   // was fine while that was the only thing printing live data.
@@ -526,8 +540,7 @@
      are the two things a player most wants to know before they open
      anything, and both documents are world-readable by design.
      ─────────────────────────────────────────────────────────────── */
-  const FS_DOC = (name) =>
-    'https://firestore.googleapis.com/v1/projects/mha-dnd-archive/databases/(default)/documents/mha-dnd/' + name;
+  const FS_DOC = (name) => campaignRestDocUrl(name);
 
   // 0-1 quiet, 2-7 warming, 8-10 hot. The bands themselves live in
   // byakko-data.js, which this page does not load — this is only picking a
@@ -573,7 +586,8 @@
       }
     } catch {}
 
-    try {
+    // Heat is the Byakko track — a campaign with the tool off has none.
+    if (campaignToolOn(currentCampaign, 'heat')) try {
       const f = await readDoc('heat');
       const level = Number(fsValue(f.heat));
       if (Number.isFinite(level)) {
@@ -600,10 +614,9 @@
 
        So the fetch itself is now the DM's, not just the element. */
     if (!isDmView()) return;
-    // The first campaign's log; a newer campaign has none of its own yet.
-    if (!currentCampaign || !currentCampaign.legacy) return;
+    if (!currentCampaign) return;
     try {
-      const res = await fetch(FS_REST, { cache: 'no-cache' });
+      const res = await fetch(FS_REST(), { cache: 'no-cache' });
       if (!res.ok) throw new Error('bad status');
       const doc = await res.json();
       const sessions = fsValue((doc.fields || {}).sessions) || [];

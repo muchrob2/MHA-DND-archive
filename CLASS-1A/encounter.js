@@ -20,9 +20,8 @@ const SECTION_ORDER = ['class-1a'];
 function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 /* ── Firestore storage (read-only: character sheets live on the Class 1-A toolkit) ── */
-const FS_COLLECTION = 'mha-dnd';
 const FS_DOC        = 'relationships-bundle';
-const FS_REL_DOC = db.collection(FS_COLLECTION).doc(FS_DOC);
+const FS_REL_DOC = campaignDoc(db, FS_DOC);
 
 async function loadFromFirestore() {
   await fbAuthReady;
@@ -65,7 +64,7 @@ let encounter = boardEnsureLayers({ round: 1, currentIndex: 0, combatants: [], a
 // once in 1e11 adds even between two tabs saving at the same instant.
 function encId() { return Math.floor(Math.random() * 1e15) + 1; }
 
-const FS_ENCOUNTER_DOC = db.collection('mha-dnd').doc('encounter-state');
+const FS_ENCOUNTER_DOC = campaignDoc(db, 'encounter-state');
 let encSaveTimer = null;
 // The last encounter state this client knows was on the server (from either
 // its own last successful save or the last applied remote snapshot). Diffing

@@ -16,6 +16,21 @@
   ],
   "updates": [
     {
+      "version": "1.0.291",
+      "build": 291,
+      "date": "2026-12-16",
+      "commit": "68a9164",
+      "pr": 188,
+      "title": "The Story page loads again",
+      "tags": [
+        "reader",
+        "fix"
+      ],
+      "items": [
+        "The Story page was stuck on \"Loading the story…\" in every browser since this morning's multi-campaign update. A name clash between two of its scripts stopped the page's code from running at all. It loads again, and a new check stops that kind of clash from shipping."
+      ]
+    },
+    {
       "version": "1.0.289",
       "build": 289,
       "date": "2026-12-16",

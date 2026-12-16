@@ -16,6 +16,22 @@
   ],
   "updates": [
     {
+      "version": "1.0.279",
+      "build": 279,
+      "date": "2026-12-16",
+      "commit": "509d26e",
+      "pr": 182,
+      "title": "Campaigns: pick one after your role",
+      "tags": [
+        "dashboard"
+      ],
+      "items": [
+        "After choosing Player or DM you now pick a campaign; each has its own dashboard, name and header.",
+        "The DM can add, rename, reorder, draft or archive campaigns, and switch tools off per campaign, from the admin page.",
+        "The Campaigns tab is now called Story."
+      ]
+    },
+    {
       "version": "1.0.278",
       "build": 278,
       "date": "2026-12-04",

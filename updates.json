@@ -19,7 +19,7 @@
       "version": "1.0.279",
       "build": 279,
       "date": "2026-12-16",
-      "commit": "509d26e",
+      "commit": "e78860d",
       "pr": 182,
       "title": "Campaigns: pick one after your role",
       "tags": [
@@ -35,7 +35,7 @@
       "version": "1.0.278",
       "build": 278,
       "date": "2026-12-04",
-      "commit": "8665787",
+      "commit": "c72042f",
       "pr": 181,
       "title": "The Underground societies are on the Characters tab",
       "tags": [
@@ -53,7 +53,7 @@
       "version": "1.0.277",
       "build": 277,
       "date": "2026-12-04",
-      "commit": "fe3fea4",
+      "commit": "9b6c0cc",
       "pr": 180,
       "title": "These notes now stamp themselves correctly on the way out",
       "tags": [

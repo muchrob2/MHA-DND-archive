@@ -8,7 +8,7 @@
 
 .nav-version { font-size: var(--fs-2xs); font-weight: 700; color: var(--text-dim); }
 /* When the newest entry is the build you are on, say so quietly. */
-.nav-version.is-current { color: var(--accent-text, #F2D08A); }
+.nav-version.is-current { color: var(--accent-text); }
 
 #upd-filters {
   display: flex;
@@ -30,9 +30,9 @@
 }
 .upd-tag:hover { color: var(--text); border-color: var(--border-strong); }
 .upd-tag.sel {
-  color: var(--accent-text, #F2D08A);
+  color: var(--accent-text);
   background: var(--accent-light, rgba(232,160,32,0.12));
-  border-color: var(--accent, #E8A020);
+  border-color: var(--accent);
 }
 .upd-tag b { font-family: var(--font-mono); font-weight: 700; opacity: .65; }
 
@@ -42,7 +42,7 @@
   padding: 16px 20px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent, #E8A020);
+  border-left: 3px solid var(--accent);
   border-radius: var(--radius);
 }
 .upd-head {
@@ -58,7 +58,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  color: var(--accent-text, #F2D08A);
+  color: var(--accent-text);
   background: var(--accent-light, rgba(232,160,32,0.12));
   border-radius: var(--radius-sm);
 }
@@ -68,7 +68,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   letter-spacing: .01em;
   color: var(--text);
 }
@@ -81,7 +81,7 @@
   line-height: 1.6;
   color: var(--text-muted);
 }
-.upd-items li::marker { color: var(--accent, #E8A020); }
+.upd-items li::marker { color: var(--accent); }
 
 .upd-foot {
   display: flex;

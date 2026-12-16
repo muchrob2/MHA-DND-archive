@@ -278,9 +278,9 @@
 }
 #pad-day {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 40px;
-  line-height: .96;
-  text-transform: uppercase;
+  line-height: 1.1;
 }
 #pad-date {
   margin-top: 3px;
@@ -371,8 +371,9 @@
 #lock-top { flex-shrink: 0; text-align: center; }
 #lock-time {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: clamp(52px, 17vw, 76px);
-  line-height: .92;
+  line-height: 1.1;
   letter-spacing: .01em;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 3px 18px rgba(0,0,0,.55);
@@ -494,8 +495,8 @@
 }
 .lk-dot.filled { background: #fff; transform: scale(1.1); }
 .lk-dot.error {
-  border-color: var(--hero-crimson);
-  background: var(--hero-crimson);
+  border-color: var(--c-red);
+  background: var(--c-red);
   animation: lkShake .38s var(--ease-out);
 }
 @keyframes lkShake {
@@ -593,8 +594,9 @@
   display: block;
   margin-top: 2px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
-  line-height: 1;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 .widget-sub {
@@ -681,7 +683,7 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: var(--hero-crimson);
+  background: var(--c-red);
   border: 2px solid #0B0C11;
   font-family: var(--font-ui);
   font-size: 10px;
@@ -766,9 +768,9 @@
   flex: 1;
   min-width: 0;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  text-transform: uppercase;
-  letter-spacing: .01em;
+  letter-spacing: -.005em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -901,8 +903,9 @@
 .bk-balance-value {
   margin-top: 3px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-3xl);
-  line-height: 1;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 .bk-coins {
@@ -1169,8 +1172,9 @@
   width: 26px;
   padding-top: 1px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  line-height: 1;
+  line-height: 1.1;
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--mr-c);
@@ -1268,6 +1272,7 @@
 .rc-summary strong {
   color: var(--pad-accent);
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   margin-right: 4px;
   font-variant-numeric: tabular-nums;
@@ -1284,6 +1289,7 @@
 .rc-number {
   flex-shrink: 0;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
   color: var(--pad-accent);
   font-variant-numeric: tabular-nums;
@@ -1486,8 +1492,9 @@
     linear-gradient(150deg, color-mix(in srgb, var(--pad-accent) 15%, transparent), transparent 62%),
     var(--surface);
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-3xl);
-  line-height: 1;
+  line-height: 1.1;
   color: var(--pad-accent);
   font-variant-numeric: tabular-nums;
 }
@@ -1651,9 +1658,9 @@
   background: var(--pad-accent);
   color: var(--ink);
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  letter-spacing: .03em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast);
 }
 .dc-roll:hover { filter: brightness(1.08); }
@@ -1670,8 +1677,9 @@
 .dc-result.empty { font-size: var(--fs-xs); color: var(--text-dim); padding: 26px 14px; }
 .dc-total {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 46px;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--pad-accent);
   font-variant-numeric: tabular-nums;
   animation: dcRoll var(--dur-slow) var(--ease-impact);
@@ -1790,8 +1798,8 @@
 .msg-back:hover { color: var(--text); }
 .msg-who {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  text-transform: uppercase;
   margin-bottom: 10px;
 }
 .msg-list {
@@ -1858,6 +1866,7 @@
   min-width: 34px;
   text-align: center;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   color: var(--pad-accent);
   font-variant-numeric: tabular-nums;
@@ -1874,8 +1883,8 @@
 }
 .et-head-label {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  text-transform: uppercase;
   color: var(--pad-accent);
 }
 .et-head-purse { font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }

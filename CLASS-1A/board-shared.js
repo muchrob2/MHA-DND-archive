@@ -567,7 +567,7 @@ function paintPropsLayer(ctx, SZ) {
   if (sel && sel.id !== dragId) {
     const fp = boardPropFootprint(sel);
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,194,32,0.95)';
+    ctx.strokeStyle = 'rgba(139,147,255,0.95)';
     ctx.lineWidth = Math.max(1.5, SZ / 10);
     ctx.setLineDash([Math.max(3, SZ / 3), Math.max(2, SZ / 5)]);
     ctx.strokeRect(sel.col * SZ + 1, sel.row * SZ + 1, fp.w * SZ - 2, fp.h * SZ - 2);
@@ -2182,11 +2182,11 @@ function paintTokensLayer(ctx, SZ) {
       // deliberately not used for the token body below, which runs for every
       // combatant on every frame of a drag.
       ctx.save();
-      ctx.shadowColor = 'rgba(255,194,32,0.85)';
+      ctx.shadowColor = 'rgba(139,147,255,0.85)';
       ctx.shadowBlur = Math.max(6, SZ / 2);
       ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,194,32,0.30)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,194,32,0.95)';
+      ctx.fillStyle = 'rgba(139,147,255,0.30)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(139,147,255,0.95)';
       ctx.lineWidth = 2; ctx.stroke();
       ctx.restore();
     }

@@ -41,18 +41,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-/* the gold underline that reads as a comic panel edge */
-.appnav::after,
-#topnav::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: -1px;
-  height: 2px;
-  background: linear-gradient(90deg,
-    var(--accent) 0%, var(--accent) 18%,
-    rgba(255,194,32,.25) 46%, transparent 100%);
-}
-
 .appnav__back,
 #back-btn,
 #back-to-dash {
@@ -81,9 +69,9 @@
   min-width: 0;
   padding: 0 16px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  letter-spacing: .01em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -165,9 +153,6 @@
    They are here now, which is the only place that serves every
    page that has the markup. scripts/verify-css-coverage.js
    fails the build if this happens again.
-
-   campaigns.html deliberately keeps a serif heading — its
-   stylesheet loads after this one and overrides the family.
    ════════════════════════════════════════════════════════════ */
 
 /* The block the two sit in on a page whose content is not already inside a
@@ -180,10 +165,9 @@
   margin-bottom: 4px;
   font-family: var(--font-display);
   font-size: clamp(var(--fs-xl), 3.4vw, var(--fs-2xl));
-  font-weight: 400;
+  font-weight: var(--fw-display);
   line-height: 1.05;
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .page-sub {
   max-width: 62ch;
@@ -220,7 +204,7 @@
    Five pages each invented their own. .rs-h2, .ft-h2, .tb-h2 and
    .sh-h2 were the same 10px uppercase eyebrow at four different
    letter-spacings and margins, while .ht-h2 on the Heat page was
-   something else entirely — an Anton display heading. So the
+   something else entirely — a display heading. So the
    SAME structural level ("The running order", "Do they find
    you?", "The job board") rendered two completely different ways
    depending on which page you had open.
@@ -232,8 +216,7 @@
 
    .sh-h2 on the printable sheet keeps the eyebrow and is not
    aliased here. That page is a dense one-page print document,
-   the same kind of deliberate second surface as the parchment
-   campaign reader, and Anton headings would eat its margins.
+   and display headings would eat its margins.
    ════════════════════════════════════════════════════════════ */
 
 .page-section { margin-top: 30px; }
@@ -242,9 +225,8 @@
   margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 400;
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  font-weight: var(--fw-display);
+  letter-spacing: -.005em;
   color: var(--text);
 }
 
@@ -604,7 +586,7 @@
 /* The icon above an empty state, and the small one inside a button. Both
    were emoji until the dashboard rework replaced its own with line SVGs —
    an emoji is whatever the platform's font decides, at whatever weight,
-   and next to Inter and Anton it reads as a sticker rather than as part of
+   and next to the type it reads as a sticker rather than as part of
    the page. These are the same 1.5px stroke the dashboard tiles use.
 
    .es-icon keeps its name because characters.js and session-log.js emit it.

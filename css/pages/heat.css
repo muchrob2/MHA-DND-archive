@@ -11,6 +11,7 @@
 .heat-badge {
   padding: 3px 10px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .04em;
   border-radius: 999px;
@@ -36,8 +37,9 @@
   padding: 18px 0 14px;
   text-align: center;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 20px;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--text-dim);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -68,9 +70,9 @@
 }
 .ht-now {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  letter-spacing: .03em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .ht-now.mood-quiet { color: var(--accent-text); }
 .ht-now.mood-warm  { color: var(--amber-text); }
@@ -170,6 +172,7 @@
   flex: none;
   width: 26px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
   text-align: center;
 }
@@ -232,6 +235,7 @@
   min-width: 26px;
   margin-right: 8px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   color: var(--text);
 }
@@ -253,8 +257,9 @@
 }
 .ht-stat-num {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 26px;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
@@ -328,9 +333,8 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-md);
-  font-weight: 400;
-  letter-spacing: .03em;
-  text-transform: uppercase;
+  font-weight: var(--fw-display);
+  letter-spacing: -.005em;
   color: var(--text);
 }
 .ht-rank-stripes { letter-spacing: 2px; font-size: 11px; color: var(--text-dim); }

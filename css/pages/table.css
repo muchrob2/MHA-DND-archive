@@ -40,10 +40,10 @@
 .tb-now-name {
   margin-top: 2px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 34px;
   line-height: 1.05;
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--text);
 }
 .tb-next {
@@ -59,9 +59,9 @@
 .tb-idle { padding: 40px 20px; text-align: center; }
 .tb-idle-title {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--text-muted);
 }
 .tb-idle-text {
@@ -103,6 +103,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 19px;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;

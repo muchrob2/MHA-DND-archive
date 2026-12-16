@@ -157,7 +157,7 @@
   function applyCampaign(c) {
     currentCampaign = c;
     document.getElementById('campaign-name').textContent = c.name;
-    document.getElementById('header-icon').innerHTML = CAMPAIGN_ICONS[c.icon] || CAMPAIGN_ICONS.bolt;
+    document.getElementById('header-icon').innerHTML = CAMPAIGN_ICONS[c.icon] || CAMPAIGN_ICONS.book;
     document.getElementById('party-label').textContent = c.party;
     // The roster tile is named for the party too ("Class 1-A" in the first).
     document.querySelectorAll('.tile[data-tool="roster"] .tile-name').forEach(n => { n.textContent = c.party; });

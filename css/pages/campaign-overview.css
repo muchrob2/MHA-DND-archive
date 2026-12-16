@@ -56,11 +56,9 @@
   font-weight: 700;
 }
 /* ── Line icons ──
-   The five section marks and the bookmark ribbon were emoji. On the
-   parchment surface especially they read as stickers dropped on paper —
-   a colour photograph next to type that is otherwise all one ink. These
-   stroke in currentColor, so they take the parchment's ink in light and
-   the warm off-white in dark without a second rule. */
+   The five section marks and the bookmark ribbon were emoji, which read
+   as stickers next to type that is otherwise all one ink. These stroke in
+   currentColor, so they follow the theme without a second rule. */
 .section-icon,
 .anchor-icon,
 .bm-ico {
@@ -629,7 +627,7 @@
   transition: transform var(--dur), background var(--dur);
 }
 #bm-toggle-btn:hover { transform: scale(1.07); }
-#bm-toggle-btn.has-marks { color: var(--ink); background: var(--gold); box-shadow: 0 3px 12px rgba(184,134,11,.42); }
+#bm-toggle-btn.has-marks { color: var(--ink); background: var(--gold); box-shadow: var(--shadow-hard-lift); }
 
 #bm-drawer {
   display: none;
@@ -709,7 +707,7 @@
   background: var(--gold-light);
   border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
 }
-/* read-aloud script text is prose — it gets the book serif */
+/* read-aloud script text is prose — a larger, looser setting */
 .script-body {
   margin-top: 6px;
   font-family: var(--font-book);

@@ -9,16 +9,10 @@
    ship automatically; local dev via `python3 server.py` or
    `python3 -m http.server` keeps working with no network; and
    there is no render-blocking third-party request.
-   Latin subset only. ~184KB total for all five faces.
+   Latin subset only. Two faces: Inter for everything, JetBrains
+   Mono for numbers.
    ─────────────────────────────────────────────────────────── */
 
-@font-face {
-  font-family: 'Anton';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('fonts/anton-400.woff2') format('woff2');
-}
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -32,20 +26,6 @@
   font-weight: 100 800;
   font-display: swap;
   src: url('fonts/jetbrains-mono-var.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'EB Garamond';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('fonts/eb-garamond-var.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'EB Garamond';
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('fonts/eb-garamond-italic-var.woff2') format('woff2');
 }
 
 /* ── Reset ───────────────────────────────────────────────────
@@ -92,10 +72,9 @@ a { color: inherit; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 400;           /* Anton ships a single weight */
-  letter-spacing: .005em;
-  line-height: 1.05;
-  text-transform: uppercase;
+  font-weight: var(--fw-display);
+  letter-spacing: -.01em;
+  line-height: 1.2;
 }
 
 h1 { font-size: clamp(var(--fs-2xl), 4.5vw, var(--fs-4xl)); }

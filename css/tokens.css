@@ -1,10 +1,11 @@
 /* ============================================================
    tokens.css — the single source of truth for design tokens.
 
-   TWO READING SURFACES:
-     :root        the dark "manga hero" theme used by every tool page
-     .theme-doc   the light parchment surface for the adventure-module
-                  reader (campaigns.html, campaign-overview.html)
+   ONE SURFACE. Every page — tools, dashboard and the campaign
+   reader alike — renders from the :root palette below. There used
+   to be a second, parchment theme (.theme-doc) for the two campaign
+   pages; it was folded in so the whole site looks like one app, and
+   nothing in the palette is tied to any one campaign's setting.
 
    ── CRITICAL CONTRACT ──────────────────────────────────────
    JavaScript template literals across the 11 .js files hardcode
@@ -24,10 +25,8 @@
      --radius --radius-lg
      --v-surface --v-border --v-crimson
 
-   Historically the dashboard pages called the accent --gold and
-   the CLASS-1A pages called the identical hex --accent. Rather
-   than rename either (999 class/style references in JS), BOTH
-   now alias one source colour. Nothing in JS had to change.
+   The accent is spelled both --gold and --accent across the JS;
+   both alias one source colour, so neither had to be renamed.
 
    Properties JS WRITES, which CSS must keep consuming:
      --tier-color   campaign-overview.js:560
@@ -38,14 +37,15 @@
 
 :root {
   /* ── raw palette ───────────────────────────────────────── */
-  --ink:          #05060A;   /* comic outline + hard drop shadow */
-  --hero-gold:    #FFC220;   /* was #E8A020 — brighter, more saturated */
-  --hero-crimson: #FF2E4D;
-  --hero-blue:    #2F6BFF;
-  --hero-teal:    #12D296;
-  --hero-amber:   #FFA023;
-  --hero-green:   #3DDC64;
-  --hero-purple:  #A855F7;
+  --ink:       #0B0D12;   /* text on accent fills, deepest shadow */
+  --c-indigo:  #8B93FF;
+  --c-red:     #EF4444;
+  --c-blue:    #3B82F6;
+  --c-teal:    #14B8A6;
+  --c-amber:   #F59E0B;
+  --c-gold:    #EAB308;   /* a campaign accent choice, not the site accent */
+  --c-green:   #22C55E;
+  --c-purple:  #A855F7;
 
   /* ── surfaces ──────────────────────────────────────────── */
   /* NOTE: --bg deliberately keeps a leading 0 in its hex.
@@ -53,108 +53,104 @@
      `--bg`.startsWith('#0'). That sniffing is now replaced by
      --board-scheme below, but the leading zero costs nothing
      and removes a whole class of silent regression. */
-  --bg:            #08090D;
-  --surface:       #12141C;
-  --surface2:      #1B1E29;
-  --surface3:      #252A38;
-  --border:        rgba(255,255,255,.09);
-  --border-strong: rgba(255,255,255,.18);
+  --bg:            #0F1115;
+  --surface:       #161920;
+  --surface2:      #1D2129;
+  --surface3:      #272C36;
+  --border:        rgba(255,255,255,.08);
+  --border-strong: rgba(255,255,255,.16);
 
   /* ── text ──────────────────────────────────────────────── */
-  --text:       #F2F5FA;
-  --text-muted: #93A3B8;
-  /* Was #56687F, which is 2.91:1 on --surface2 and 3.49:1 on --bg — below
-     WCAG AA (4.5:1) on every surface it is actually set on, and this is the
-     tier used for the smallest text on the site: .tile-more at 11px,
-     .section-h3 and .glance-label at 10px, every .chip and .edit-hint.
-     #788799 clears 4.5:1 on all three (4.53 / 5.01 / 5.42) with the hue
-     unchanged — only lightness moves — and stays visibly quieter than
-     --text-muted, which is 6.46:1 on the same surface. */
-  --text-dim:   #788799;
+  --text:       #E7E9EE;
+  --text-muted: #A3AAB7;
+  /* the tier used for the smallest text on the site (.tile-more at 11px,
+     .section-h3 and .glance-label at 10px, every .chip and .edit-hint), so
+     it has to clear WCAG AA 4.5:1 on every surface it is set on —
+     scripts/verify-contrast.js measures it */
+  --text-dim:   #858D9B;
   --text-on-accent: var(--ink);
 
   /* ── accent aliases (see contract above) ───────────────── */
-  --accent:       var(--hero-gold);
-  --accent-light: rgba(255,194,32,.14);
-  --accent-text:  #FFD75E;
-  --gold:         var(--hero-gold);
+  --accent:       var(--c-indigo);
+  --accent-light: rgba(139,147,255,.14);
+  --accent-text:  #B7BCFF;
+  --gold:         var(--accent);
   --gold-light:   var(--accent-light);
   --gold-text:    var(--accent-text);
-  --gold-glow:    rgba(255,194,32,.28);
+  --gold-glow:    rgba(139,147,255,.26);
 
   /* ── semantic colours ──────────────────────────────────── */
-  --red:         var(--hero-crimson);
-  --red-light:   rgba(255,46,77,.14);
-  --red-text:    #FF8A9C;
-  /* the document pages spell this family --hero-red-*; the tool pages
-     spell it --red-*. Both resolve to one colour rather than either
-     being renamed, since JS references both. */
-  --hero-red:       var(--hero-crimson);
+  --red:         var(--c-red);
+  --red-light:   rgba(239,68,68,.14);
+  --red-text:    #FCA5A5;
+  /* some pages spell this family --hero-red-*, others --red-*. Both
+     resolve to one colour rather than either being renamed, since JS
+     references both. */
+  --hero-red:       var(--red);
   --hero-red-light: var(--red-light);
   --hero-red-text:  var(--red-text);
 
-  --green:       var(--hero-green);
-  --green-light: rgba(61,220,100,.14);
-  --green-text:  #8CF0AC;
+  --green:       var(--c-green);
+  --green-light: rgba(34,197,94,.14);
+  --green-text:  #86EFAC;
 
-  --amber:       var(--hero-amber);
-  --amber-light: rgba(255,160,35,.14);
-  --amber-text:  #FFCB80;
+  --amber:       var(--c-amber);
+  --amber-light: rgba(245,158,11,.14);
+  --amber-text:  #FCD34D;
 
-  --teal:        var(--hero-teal);
-  --teal-light:  rgba(18,210,150,.14);
-  --teal-text:   #6FEEC4;
+  --teal:        var(--c-teal);
+  --teal-light:  rgba(20,184,166,.14);
+  --teal-text:   #5EEAD4;
 
-  --primary:       var(--hero-blue);
-  --primary-light: rgba(47,107,255,.16);
-  --primary-text:  #96B6FF;
+  --primary:       var(--c-blue);
+  --primary-light: rgba(59,130,246,.16);
+  --primary-text:  #93C5FD;
 
-  --purple:       var(--hero-purple);
+  --purple:       var(--c-purple);
   --purple-light: rgba(168,85,247,.14);
   --purple-text:  #D8B4FE;
 
   /* villain scope (campaign-overview) */
-  --v-bg:      #060608;
-  --v-surface: #101014;
-  --v-border:  rgba(255,255,255,.11);
-  --v-crimson: #FF3355;
-  --v-purple:  #B45CFF;
+  --v-bg:      #0C0D11;
+  --v-surface: #14161C;
+  --v-border:  rgba(255,255,255,.10);
+  --v-crimson: #F05265;
+  --v-purple:  #B47CFF;
 
   /* "UNAFFILIATED" solo-villain treatment — a deliberate near-black
      redacted-dossier break. Was ~12 hardcoded hexes inline in
      campaign-overview.js:909-949, which would have gone
      black-on-black the moment the palette moved. */
-  --v-solo-bg:            #0A0A0A;
-  --v-solo-surface:       #0D0D0D;
-  --v-solo-chip:          #111111;
-  --v-solo-border:        #1A1A1A;
-  --v-solo-border-strong: #222222;
-  --v-solo-text:          #CCCCCC;
-  --v-solo-muted:         #888888;
-  --v-solo-body:          #777777;
-  --v-solo-dim:           #555555;
-  --v-solo-faint:         #444444;
+  --v-solo-bg:            #0A0A0C;
+  --v-solo-surface:       #0E0F12;
+  --v-solo-chip:          #13141A;
+  --v-solo-border:        #1C1E24;
+  --v-solo-border-strong: #262830;
+  --v-solo-text:          #CDD0D6;
+  --v-solo-muted:         #8C909A;
+  --v-solo-body:          #7C808A;
+  --v-solo-dim:           #5A5E68;
+  --v-solo-faint:         #464A52;
 
   /* ── geometry ──────────────────────────────────────────── */
-  /* unified: dashboard pages were 10/14, CLASS-1A pages 8/12 */
   --radius:    10px;
   --radius-lg: 14px;
   --radius-sm: 6px;
-  /* unified: was 48px / 44px / undefined depending on page.
-     campaign-overview.js derives its scroll-spy offset from
+  /* campaign-overview.js derives its scroll-spy offset from
      this, so it must stay a plain px value. */
   --nav-h: 52px;
-  --notch: 14px;             /* angular panel corner cut */
+  /* the old comic-panel corner cut. Kept as a token so any rule still
+     reading it gets a plain rectangle rather than an undefined value. */
+  --notch: 0px;
 
   /* ── depth ─────────────────────────────────────────────── */
-  /* hard offset comic shadow. Applied with filter:drop-shadow()
-     not box-shadow — clip-path clips box-shadow away entirely. */
-  --shadow-hard:      5px 5px 0 var(--ink);
-  --shadow-hard-lift: 7px 7px 0 var(--ink);
-  --shadow-soft:      0 4px 24px rgba(0,0,0,.5);
+  /* single-shadow values on purpose: some rules apply these through
+     filter: drop-shadow(), which takes exactly one shadow */
+  --shadow-hard:      0 1px 3px rgba(0,0,0,.35);
+  --shadow-hard-lift: 0 6px 16px rgba(0,0,0,.38);
+  --shadow-soft:      0 4px 24px rgba(0,0,0,.4);
 
   /* ── z-index scale ─────────────────────────────────────── */
-  /* replaces the ad-hoc 100 / 110 / 200 / 1000 tiers */
   --z-nav:     100;
   --z-overlay: 200;
   --z-dialog:  210;
@@ -169,16 +165,20 @@
   --ease-impact: cubic-bezier(.34,1.56,.64,1);   /* overshoot */
 
   /* ── typography ────────────────────────────────────────── */
-  --font-display: Anton, "Arial Narrow", Impact, sans-serif;
+  /* One family for everything but numbers. --font-display and
+     --font-book survive as names because a hundred-odd rules read them;
+     they are the UI face now, set heavier for headings. */
   --font-ui:      Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-ui);
+  --font-book:    var(--font-ui);
   --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-book:    "EB Garamond", Georgia, "Times New Roman", serif;
+  --fw-display:   650;
 
   /* 1.25 scale; display sizes go fluid via clamp() in base.css */
   --fs-2xs: 11px;
   --fs-xs:  12px;
   --fs-sm:  13px;
-  --fs-md:  14px;   /* base — unchanged, so no layout shifts */
+  --fs-md:  14px;   /* base */
   --fs-lg:  17px;
   --fs-xl:  21px;
   --fs-2xl: 27px;
@@ -189,132 +189,4 @@
   /* board-shared.js reads this to pick its grid palette.
      Replaces hex-sniffing of --bg. Values: dark | light */
   --board-scheme: dark;
-}
-
-/* ============================================================
-   PARCHMENT — the adventure-module reading surface.
-   Applied via class="theme-doc" on <body>.
-
-   Same token NAMES, re-pointed at warm paper. Long-form prose
-   reads better on light, so this stays a deliberate second
-   surface rather than being unified into the dark theme.
-   ============================================================ */
-.theme-doc {
-  --ink: #2A1F14;
-
-  --bg:            #EFE6D6;
-  --surface:       #FBF6EC;
-  --surface2:      #F3EADA;
-  --surface3:      #E7DAC3;
-  --border:        rgba(92,64,32,.20);
-  --border-strong: rgba(92,64,32,.36);
-
-  --text:       #241B10;
-  --text-muted: #5E5140;
-  /* Was #8A7C68 — 2.95:1 on --surface3, 3.78:1 on --surface. Darkened, not
-     lightened, because this surface is paper: 4.52:1 at worst, and still
-     the lightest of the three tiers (--text-muted is 7.15:1). */
-  --text-dim:   #6A5F50;
-  --text-on-accent: #FBF6EC;
-
-  --accent:       #A8761A;
-  --accent-light: #F6E9CC;
-  --accent-text:  #6B4708;
-  --gold:         var(--accent);
-  --gold-light:   var(--accent-light);
-  --gold-text:    var(--accent-text);
-  --gold-glow:    rgba(168,118,26,.22);
-
-  --red:         #B62030;
-  --red-light:   #F8E3E3;
-  --red-text:    #7E1120;
-  --hero-red:       var(--red);
-  --hero-red-light: var(--red-light);
-  --hero-red-text:  var(--red-text);
-
-  --green:       #3F7D22;
-  --green-light: #E6F2DC;
-  --green-text:  #2A5415;
-
-  --amber:       #A96C10;
-  --amber-light: #FAEDD4;
-  --amber-text:  #6F4405;
-
-  --teal:        #15806A;
-  --teal-light:  #DDF0E9;
-  --teal-text:   #0A4A3D;
-
-  --primary:       #1D3461;
-  --primary-light: #E3EAF6;
-  --primary-text:  #16294D;
-
-  --purple:       #6B3FA0;
-  --purple-light: #EEE6F7;
-  --purple-text:  #4A2670;
-
-  /* the villain section stays dark even on parchment — it is a
-     deliberate tonal break, and JS references these directly */
-  --v-bg:      #17141A;
-  --v-surface: #221D28;
-  --v-border:  rgba(255,255,255,.14);
-  --v-crimson: #E8455F;
-  --v-purple:  #A66BE0;
-
-  /* still a dark redacted dossier on parchment — the tonal break is
-     the point — but warmed so it sits on paper rather than punching
-     a hole in it */
-  --v-solo-bg:            #17151A;
-  --v-solo-surface:       #1E1B22;
-  --v-solo-chip:          #262230;
-  --v-solo-border:        #2B2731;
-  --v-solo-border-strong: #3A3542;
-  --v-solo-text:          #E0DCE4;
-  --v-solo-muted:         #A79FAE;
-  --v-solo-body:          #948C9C;
-  --v-solo-dim:           #7A7183;
-  --v-solo-faint:         #635B6B;
-
-  --shadow-hard:      4px 4px 0 rgba(92,64,32,.28);
-  --shadow-hard-lift: 6px 6px 0 rgba(92,64,32,.32);
-  --shadow-soft:      0 4px 20px rgba(92,64,32,.16);
-
-  --board-scheme: light;
-}
-
-/* The document pages were prefers-color-scheme aware before this refactor.
-   Their CHROME still is — only the tokens below flip. The parchment reading
-   surface itself (.module in css/pages/campaigns.css) deliberately pins its
-   own colours and stays paper in both, because that is the whole point of
-   it: a campaign should always read like a printed adventure module. */
-@media (prefers-color-scheme: dark) {
-  .theme-doc {
-    --bg:            #14120F;
-    --surface:       #1D1A16;
-    --surface2:      #262219;
-    --surface3:      #322D22;
-    --border:        rgba(255,255,255,.10);
-    --border-strong: rgba(255,255,255,.20);
-
-    --text:       #EDE7DC;
-    --text-muted: #ABA394;
-    /* Was #7A7263 — 2.88:1 on --surface3. Now 4.54:1 at worst. */
-    --text-dim:   #9A9488;
-
-    --accent-light: #241A05;
-    --accent-text:  #E8B94A;
-    --gold-light:   var(--accent-light);
-    --gold-text:    var(--accent-text);
-
-    --red-light:   #2C0D10;  --red-text:   #F3868F;
-    --green-light: #12240A;  --green-text: #A8D485;
-    --amber-light: #2A1B05;  --amber-text: #F0C070;
-    --teal-light:  #05271F;  --teal-text:  #86D8BE;
-
-    --primary-light: #0F1B2E;
-    --primary-text:  #8FB2E0;
-    --purple-light:  #1E1329;
-    --purple-text:   #C2A0E4;
-
-    --board-scheme: dark;
-  }
 }

@@ -3,8 +3,8 @@
    search, and the detail/create modal.
 
    Nav, buttons, badges, chips, form fields, the modal shell and
-   the empty state all come from components.css. The notch, hard
-   shadow and speed lines on .char-card / .folder-tile come from
+   the empty state all come from components.css. The card shadow
+   and hover lift on .char-card / .folder-tile come from
    manga.css. Only what's genuinely page-specific lives here.
 
    characters.js contracts honoured below:
@@ -90,9 +90,9 @@
 .breadcrumb-sep { color: var(--text-dim); }
 .breadcrumb-current {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .breadcrumb-spacer { flex: 1; }
 
@@ -123,10 +123,10 @@
 .char-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .char-name {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   line-height: 1.1;
-  letter-spacing: .01em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .char-quirk { margin-top: 2px; font-size: var(--fs-xs); color: var(--text-muted); }
 .char-meta  { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-2xs); color: var(--text-dim); }
@@ -158,9 +158,9 @@
 .folder-tile-name  {
   padding-right: 38px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  letter-spacing: .01em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .folder-tile-count { font-size: var(--fs-2xs); color: var(--text-dim); }
 .folder-tile-actions {
@@ -183,8 +183,8 @@
 #modal { width: 100%; max-width: 560px; padding: 28px; }
 #modal h2 {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
-  text-transform: uppercase;
 }
 .modal-sub { margin-bottom: 18px; font-size: var(--fs-xs); color: var(--text-muted); }
 .modal-close {
@@ -212,9 +212,9 @@
 .form-fieldset-label {
   margin-bottom: 10px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--accent-text);
 }
 

@@ -54,7 +54,7 @@
 #auth-signout-btn:hover,
 #auth-admin-link:hover {
   color: var(--text, #E8EDF3);
-  border-color: var(--accent, var(--gold, #E8A020));
+  border-color: var(--accent);
 }
 
 #auth-overlay {
@@ -89,7 +89,7 @@
   background: var(--surface2, #18222E);
   border: 1px solid var(--border-strong, rgba(255,255,255,0.14));
 }
-#auth-modal input:focus { border-color: var(--accent, var(--gold, #E8A020)); }
+#auth-modal input:focus { border-color: var(--accent); }
 
 #auth-modal .auth-row { display: flex; gap: 8px; }
 
@@ -129,6 +129,6 @@
 #auth-modal-close:focus-visible,
 #auth-modal input:focus-visible,
 #auth-modal button:focus-visible {
-  outline: 2px solid var(--accent, var(--gold, #E8A020));
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

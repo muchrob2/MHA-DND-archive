@@ -93,6 +93,7 @@
 }
 .lb-stat-num {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 23px;
   line-height: 1.05;
   color: var(--accent-text);
@@ -263,6 +264,7 @@
 }
 .lb-quirk-name {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
   letter-spacing: .02em;
   color: var(--text);
@@ -384,10 +386,10 @@
 .lb-char-name {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 27px;
   line-height: 1.05;
-  letter-spacing: .02em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--text);
 }
 .lb-char-sub { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--text-muted); }
@@ -415,6 +417,7 @@
 }
 .lb-cstat-num {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 21px;
   line-height: 1.05;
   color: var(--accent-text);
@@ -444,6 +447,7 @@
 .lb-mod-val {
   display: block;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 18px;
   line-height: 1.1;
   color: var(--text);
@@ -536,6 +540,7 @@
   display: inline-block;
   min-width: 30px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
   color: var(--accent-text);
 }
@@ -596,8 +601,9 @@
 .lb-price-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .lb-price-num {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 24px;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--teal-text);
 }
 .lb-price-label { font-size: 10px; line-height: 1.4; color: var(--text-dim); }

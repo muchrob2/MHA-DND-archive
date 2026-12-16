@@ -38,9 +38,9 @@ body { height: 100vh; overflow: hidden; }
 }
 .enc-round {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .enc-round span { color: var(--accent); }
 
@@ -366,9 +366,9 @@ body { height: 100vh; overflow: hidden; }
 }
 #turn-modal-round {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--accent);
 }
 #turn-modal-close {
@@ -422,9 +422,9 @@ body { height: 100vh; overflow: hidden; }
 }
 .tm-name {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
   line-height: 1.05;
-  text-transform: uppercase;
 }
 .tm-sub {
   margin-top: 3px;
@@ -472,6 +472,7 @@ body { height: 100vh; overflow: hidden; }
 .tm-zone-title {
   margin-bottom: 9px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -485,6 +486,7 @@ body { height: 100vh; overflow: hidden; }
   background: var(--accent);
   border: 1px solid var(--accent);
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   letter-spacing: .05em;
 }
 #tm-roll-btn { padding: 8px 20px; font-size: var(--fs-md); }
@@ -566,8 +568,8 @@ body { height: 100vh; overflow: hidden; }
 .tm-mod-input:focus { border-color: var(--accent); }
 
 #tm-quick-result { margin-left: 6px; font-size: var(--fs-sm); font-weight: 600; color: var(--text-dim); }
-.tm-quick-crit   { font-family: var(--font-display); color: var(--green-text); }
-.tm-quick-fumble { font-family: var(--font-display); color: var(--red-text); }
+.tm-quick-crit   { font-family: var(--font-display); font-weight: var(--fw-display); color: var(--green-text); }
+.tm-quick-fumble { font-family: var(--font-display); font-weight: var(--fw-display); color: var(--red-text); }
 
 .tm-hp-editor { display: flex; align-items: center; gap: 6px; }
 .tm-hp-inp {
@@ -616,9 +618,9 @@ body { height: 100vh; overflow: hidden; }
 }
 #board-title {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--accent);
 }
 #board-close-btn {
@@ -652,6 +654,7 @@ body { height: 100vh; overflow: hidden; }
   min-width: 42px;
   margin-right: 2px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -793,6 +796,7 @@ body { height: 100vh; overflow: hidden; }
 #board-props-title,
 #board-prop-selected-label {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1042,6 +1046,7 @@ body { height: 100vh; overflow: hidden; }
 .rules-title {
   flex-shrink: 0;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -1098,6 +1103,7 @@ body { height: 100vh; overflow: hidden; }
 }
 .arc-name {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .06em;
   text-transform: uppercase;

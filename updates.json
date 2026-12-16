@@ -16,6 +16,23 @@
   ],
   "updates": [
     {
+      "version": "1.0.287",
+      "build": 287,
+      "date": "2026-12-16",
+      "commit": "6c1322b",
+      "pr": 186,
+      "title": "One look for every page",
+      "tags": [
+        "dashboard",
+        "reader"
+      ],
+      "items": [
+        "Every page now shares one neutral style: a dark slate surface with an indigo accent, plain rounded cards and soft shadows. The comic-book styling and the gold-and-crimson palette are gone.",
+        "The Story library and Overview pages no longer use a separate parchment theme. They have the same nav, colours and type as every other page, and the module keeps its chapter and callout layout.",
+        "Headings are bold Inter in normal case instead of the condensed all-caps display font, and the hub has a generic title, a d20 icon and new Player and DM icons. Each campaign keeps its own name, icon and accent."
+      ]
+    },
+    {
       "version": "1.0.285",
       "build": 285,
       "date": "2026-12-16",

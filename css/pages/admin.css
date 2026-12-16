@@ -258,3 +258,4 @@ select:focus { border-color: var(--accent); }
 .admin-campaign strong { color: var(--text); }
 .campaign-member { display: block; margin-bottom: 6px; font-size: var(--fs-xs); }
 .admin-campaign:empty { display: none; }
+.campaign-tool-off { opacity: .55; }

@@ -1259,7 +1259,7 @@ async function loadScripts() {
     if (!d || !d.categories) throw new Error('empty');
     return d;
   } catch {
-    const res = await fetch('CAMPAIGN/scripts.json');
+    const res = await campaignFetch('CAMPAIGN/scripts.json');
     return res.json();
   }
 }
@@ -1546,17 +1546,17 @@ const RENDERERS = {
 };
 
 async function loadClass1A() {
-  const roster = await fetch('CLASS-1A/roster.json').then(r=>r.json());
+  const roster = await campaignFetch('CLASS-1A/roster.json').then(r=>r.json());
   const charMap = {};
   await Promise.allSettled((roster.students||[]).filter(s=>s.file).map(s =>
-    fetch('CLASS-1A/'+s.file).then(r=>r.json()).then(d=>{ charMap[s.file]=d; }).catch(()=>{})
+    campaignFetch('CLASS-1A/'+s.file).then(r=>r.json()).then(d=>{ charMap[s.file]=d; }).catch(()=>{})
   ));
   return {roster, charMap};
 }
 
 async function init() {
   const [fileResults, class1aResult, scriptsResult] = await Promise.all([
-    Promise.allSettled(FILES.map(f => fetch(f.url).then(r=>r.json()).then(d=>({key:f.key,data:d})))),
+    Promise.allSettled(FILES.map(f => campaignFetch(f.url).then(r=>r.json()).then(d=>({key:f.key,data:d})))),
     loadClass1A().catch(e=>({error:e})),
     loadScripts().catch(e=>({error:e})),
     loadCampaignState()

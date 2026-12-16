@@ -215,5 +215,111 @@ function scoped(search, session = {}) {
   check('a PDF is left alone', tiles[3].attrs.href === 'RULEBOOKS/book.pdf');
 }
 
-console.log(failures ? `\n>>> campaign scope FAILED (${failures})` : '\n>>> campaign scope OK');
-process.exit(failures ? 1 : 0);
+/* ── 7. the repo's files are fetched per campaign ──
+   The first campaign's party, cast, story and enemies are repo files. A page
+   that fetches one with plain fetch() hands every campaign Class 1-A. */
+{
+  // The four that legitimately fetch with plain fetch(): the site's own
+  // changelog and version (dashboard, What's New), the board's map
+  // catalogue, which is rules not content, and the Loot page, which is the
+  // first campaign's alone and never shown on any other's dashboard.
+  const PLAIN_OK = ['index.js', 'updates.js', 'CLASS-1A/board-shared.js', 'loot.js'];
+  const plain = pageScripts.filter(f => !PLAIN_OK.includes(f))
+    .filter(f => /(^|[^\w.])fetch\(/.test(stripComments(read(f))));
+  check('every other page fetches repo files through campaignFetch', plain.length === 0, plain.join(', '));
+  check('and Loot, which does not, is the first campaign\'s alone',
+    C.CAMPAIGN_TOOLS.find(t => t.key === 'loot').firstOnly === true);
+}
+
+function fetching(search, bundle) {
+  // campaign.js with a recording fetch and an fbDb stub holding `bundle`.
+  const fetched = [];
+  const sandbox = {
+    location: { search }, URLSearchParams,
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    localStorage: { getItem: () => JSON.stringify([{ id: 'night-shift', data: { name: 'Night Shift', party: 'The Crew' } }]) },
+    fetch: (u) => { fetched.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ from: 'repo', u }) }); },
+    fbDb: bundle === undefined ? undefined : {
+      collection: (a) => ({ doc: (b) => ({ collection: (c) => ({ doc: (d) => ({
+        path: [a, b, c, d].join('/'),
+        get: () => Promise.resolve({ exists: bundle !== null, data: () => bundle }),
+      }) }) }) }),
+    },
+  };
+  const api = new Function('sandbox', `
+    const { location, URLSearchParams, sessionStorage, localStorage, fetch, fbDb } = sandbox;
+    ${read('campaign.js')}
+    return { campaignFetch, campaignPartyLabel };
+  `)(sandbox);
+  return Object.assign(api, { fetched });
+}
+
+(async () => {
+  {
+    const first = fetching('');
+    const r = await first.campaignFetch('CLASS-1A/roster.json');
+    check('the first campaign fetches the repo file exactly as before',
+      first.fetched.join() === 'CLASS-1A/roster.json' && (await r.json()).from === 'repo');
+    check('and its party is Class 1-A', first.campaignPartyLabel() === 'Class 1-A');
+  }
+  {
+    const bundle = { version: 1, characters: {
+      'custom-b.json': { name: 'Rook', _roster_id: 1001, is_pc: true, quirk: 'Smoke', _group: 'Players' },
+      'custom-a.json': { name: 'Vale', _roster_id: 1000 },
+      'custom-x.json': { name: '', _roster_id: 1002 },
+      'custom-y.json': { name: 'No number' },
+    } };
+    const other = fetching('?c=night-shift', bundle);
+    const roster = await (await other.campaignFetch('CLASS-1A/roster.json')).json();
+    check('another campaign\'s roster is its own people, read from its bundle',
+      roster.students.map(s => s.name).join() === 'Vale,Rook' && other.fetched.length === 0,
+      JSON.stringify(roster.students.map(s => s.name)));
+    check('in the shape roster.json has, keyed by bundle entry',
+      roster.students[1].file === 'custom-b.json' && roster.students[1].id === 1001
+        && roster.students[1].is_pc === true && roster.students[0].is_pc === false);
+    check('under its own party name', roster.class === 'The Crew' && other.campaignPartyLabel() === 'The Crew');
+    const rel = await other.campaignFetch('roster.json');
+    check('the same from the CLASS-1A pages, which ask for it relatively', rel.ok);
+
+    for (const f of ['CAMPAIGN/campaigns.json', 'CAMPAIGN/villains.json', 'CAMPAIGN/enemies.json',
+      '../CAMPAIGN/enemies.json', 'CLASS-1A/kibi_kankei.json', 'relationships.json', 'CAMPAIGN/loot.json']) {
+      const res = await other.campaignFetch(f);
+      let threw = false;
+      try { await res.json(); } catch { threw = true; }
+      check(`${f} is not part of another campaign`, !res.ok && res.status === 404 && threw);
+    }
+    check('and none of them was fetched from the repo at all', other.fetched.length === 0, other.fetched.join(', '));
+
+    for (const f of C.CAMPAIGN_SHARED_FILES) {
+      const res = await other.campaignFetch('CAMPAIGN/' + f);
+      check(`${f} is rules every campaign shares, so it goes through`, res.ok);
+    }
+  }
+  {
+    const empty = fetching('?c=night-shift', null);
+    const roster = await (await empty.campaignFetch('CLASS-1A/roster.json')).json();
+    check('a campaign with no bundle yet has an empty roster, not an error', roster.students.length === 0);
+    const nodb = fetching('?c=night-shift');
+    check('and a page with no database says so rather than inventing one',
+      (await nodb.campaignFetch('CLASS-1A/roster.json')).status === 503);
+  }
+
+  /* ── 8. a campaign with nobody in it yet still opens ── */
+  for (const f of ['CLASS-1A/relationships.js', 'CLASS-1A/encounter.js']) {
+    check(`${f} treats a missing bundle as an empty party in any campaign but the first`,
+      /if \(!snap\.exists\) return isLegacyCampaignId\(\) \? null : campaignEmptyBundle\(\);/.test(read(f)));
+  }
+  check('the toolkit files new people under the campaign\'s party',
+    /const CLASS_GROUP\s*= campaignPartyLabel\(\);/.test(read('CLASS-1A/relationships.js')));
+  check('the Story page shows an empty library, not an error, in a campaign with no story',
+    /let d = \{ campaigns: \[\] \};[\s\S]{0,300}if \(isLegacyCampaignId\(\)\) throw e;/.test(read('campaigns.js')));
+  check('a grant in a new campaign makes the purse it needs, and only there',
+    /if \(!invSnap\.exists && ADMIN_LEGACY\) \{ missing\.push\(file\); return; \}/.test(read('admin.js')));
+
+  console.log(failures ? `\n>>> campaign scope FAILED (${failures})` : '\n>>> campaign scope OK');
+  process.exit(failures ? 1 : 0);
+})().catch((e) => {
+  console.error('FAIL — the campaign scope checks threw rather than reporting\n        ' + (e && e.stack || e));
+  console.log('\n>>> campaign scope FAILED (threw)');
+  process.exit(1);
+});

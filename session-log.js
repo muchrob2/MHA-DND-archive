@@ -38,7 +38,7 @@ document.addEventListener('auth-state-changed', (e) => {
 
 async function loadPlayers() {
   try {
-    const roster = await fetch('CLASS-1A/roster.json').then(r => r.json());
+    const roster = await campaignFetch('CLASS-1A/roster.json').then(r => r.json());
     PLAYERS = (roster.students || []).filter(s => s.is_pc).map(s => ({ id: s.id, name: s.name }));
   } catch {
     // The log is readable and writable without the roster; attendance just

@@ -26,7 +26,9 @@ const FS_REL_DOC = campaignDoc(db, FS_DOC);
 async function loadFromFirestore() {
   await fbAuthReady;
   const snap = await FS_REL_DOC.get();
-  if (!snap.exists) return null;
+  // The first campaign falls back to its repo files; any other has none,
+  // so a missing bundle is simply an empty party (see campaign.js).
+  if (!snap.exists) return isLegacyCampaignId() ? null : campaignEmptyBundle();
   const parsed = snap.data();
   return (parsed.version === 1 && parsed.characters) ? parsed : null;
 }
@@ -1005,8 +1007,8 @@ function encRunArcStep() {
 /* ── Init ──────────────────────────────────────────────── */
 (async () => {
   const [rosterRes, enemiesRes] = await Promise.all([
-    fetch('roster.json'),
-    fetch('../CAMPAIGN/enemies.json'),
+    campaignFetch('roster.json'),
+    campaignFetch('../CAMPAIGN/enemies.json'),
   ]);
   const roster = await rosterRes.json();
   try {
@@ -1030,7 +1032,7 @@ function encRunArcStep() {
   } else {
     const charResults = await Promise.all(
       (roster.students || []).filter(s => s.file).map(s =>
-        fetch(s.file).then(r => r.json()).then(c => { c._file = s.file; c._roster_id = s.id; c._section = 'class-1a'; return c; }).catch(() => null)
+        campaignFetch(s.file).then(r => r.json()).then(c => { c._file = s.file; c._roster_id = s.id; c._section = 'class-1a'; return c; }).catch(() => null)
       )
     );
     CHARACTERS = charResults.filter(Boolean);

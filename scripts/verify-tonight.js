@@ -142,7 +142,7 @@ const shortlist = repoCampaigns.find(c => c.id === 'the-shortlist-after-hours');
 
   /* ── 2. live first, and say when it is not ── */
   check('the live campaign document is read before the bundled file',
-    pageJs.indexOf("FS_CAMPAIGNS.get()") < pageJs.indexOf("fetch('CAMPAIGN/campaigns.json')"),
+    pageJs.indexOf("FS_CAMPAIGNS.get()") < pageJs.indexOf("campaignFetch('CAMPAIGN/campaigns.json')"),
     'editing the repo file does not publish anything');
   check('and the page says which one it got',
     env.sources.campaigns === 'bundled'

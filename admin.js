@@ -13,16 +13,16 @@ let allCharacterOptions = [];
 function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* Everything below the Campaigns section acts on ONE campaign: the one
-   this tab is in (campaign.js). The roster file belongs to the first
-   campaign, so a later campaign's character list is only what is in its
-   own characters collection. */
+   this tab is in (campaign.js). Its roster comes through campaignFetch —
+   the repo file for the first campaign, the people added in the class
+   toolkit for any other. */
 const ADMIN_CAMPAIGN_ID = currentCampaignId();
 const ADMIN_LEGACY = isLegacyCampaignId(ADMIN_CAMPAIGN_ID);
 
 async function loadCharacterOptions() {
   const out = [];
-  if (ADMIN_LEGACY) try {
-    const roster = await fetch('CLASS-1A/roster.json').then(r => r.json());
+  try {
+    const roster = await campaignFetch('CLASS-1A/roster.json').then(r => r.json());
     for (const s of (roster.students || [])) {
       if (s.file) out.push({ id: fbCharacterKey('Student (1-A)', s.name), name: s.name, file: s.file });
     }
@@ -234,8 +234,8 @@ function grantCounterValue(inv, spec) {
 }
 
 async function loadRecipients() {
-  if (ADMIN_LEGACY) try {
-    const roster = await fetch('CLASS-1A/roster.json').then(r => r.json());
+  try {
+    const roster = await campaignFetch('CLASS-1A/roster.json').then(r => r.json());
     rosterStudents = (roster.students || []).filter(s => s.file);
   } catch { rosterStudents = []; }
   const box = document.getElementById('grant-recipients');
@@ -244,7 +244,7 @@ async function loadRecipients() {
       <input type="checkbox" value="${escHtml(s.file)}" data-pc="${s.is_pc ? '1' : '0'}">
       ${escHtml(s.name)}${s.is_pc ? ' <span class="grant-pc-tag">PC</span>' : ''}
     </label>`).join('') || (ADMIN_LEGACY ? '<em>Roster unavailable.</em>'
-      : '<em>This campaign has no roster yet.</em>');
+      : '<em>Nobody in this campaign yet — add the party in the class toolkit first.</em>');
 }
 
 function selectRecipients(which) {
@@ -433,8 +433,13 @@ async function applyGrant() {
           const invRef = FS_INVENTORIES.doc(file);
           const invSnap = await tx.get(invRef);
           const ledgerSnap = await tx.get(FS_LEDGER_DOC);
-          if (!invSnap.exists) { missing.push(file); return; }
-          const inv = invSnap.data() || {};
+          /* The first campaign's inventories were all made by the migration
+             below, so one missing there is worth reporting. In any other
+             campaign the party is added in the toolkit, nobody has run
+             anything, and the first grant is the natural moment for a purse
+             to exist — so it is created here (only the DM may create one). */
+          if (!invSnap.exists && ADMIN_LEGACY) { missing.push(file); return; }
+          const inv = (invSnap.exists && invSnap.data()) || {};
 
           const before = grantCounterValue(inv, spec);
           applyGrantToInventory(inv, spec);
@@ -519,7 +524,7 @@ function campaignEditor(c) {
   const opt = (values, current, label) => values.map(v =>
     `<option value="${v}"${v === current ? ' selected' : ''}>${escHtml(label ? label(v) : v)}</option>`).join('');
   const tools = CAMPAIGN_TOOLS.map(t => `
-        <label><input type="checkbox" data-tool="${t.key}"${campaignToolOn(c, t.key) ? ' checked' : ''}> ${escHtml(t.name)}${t.dm ? ' <span class="grant-pc-tag">DM</span>' : ''}</label>`).join('');
+        <label${t.firstOnly && !c.legacy ? ' class="campaign-tool-off" title="Written for the first campaign; no other campaign has its content"' : ''}><input type="checkbox" data-tool="${t.key}"${campaignToolOn(c, t.key) ? ' checked' : ''}${t.firstOnly && !c.legacy ? ' disabled' : ''}> ${escHtml(t.name)}${t.dm ? ' <span class="grant-pc-tag">DM</span>' : ''}${t.firstOnly && !c.legacy ? ' <span class="grant-pc-tag">first campaign only</span>' : ''}</label>`).join('');
   const tag = c.legacy ? ' · first campaign' : '';
   return `
     <details class="campaign-edit" data-id="${c.id}"${unsavedCampaigns.has(c.id) ? ' open' : ''}>

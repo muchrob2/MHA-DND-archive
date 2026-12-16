@@ -1481,7 +1481,7 @@ function loadQuirks() {
   quirksPromise = (async () => {
     try {
       const loaded = await Promise.all(ROSTER.map(s =>
-        fetch('CLASS-1A/' + s.file).then(r => r.json())
+        campaignFetch('CLASS-1A/' + s.file).then(r => r.json())
           .then(c => ({
             file: s.file,
             name: c.name || s.name,
@@ -2924,7 +2924,7 @@ document.addEventListener('auth-state-changed', e => {
   setInterval(renderClock, 20000);
 
   try {
-    const res = await fetch('CLASS-1A/roster.json', { cache: 'no-cache' });
+    const res = await campaignFetch('CLASS-1A/roster.json', { cache: 'no-cache' });
     const data = await res.json();
     ROSTER = Array.isArray(data.students) ? data.students : [];
   } catch {

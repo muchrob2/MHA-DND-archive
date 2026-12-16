@@ -172,7 +172,7 @@ async function whoAmI() {
   // rather than making you find your own row. Same ownership check as the
   // Lab and the Class 1-A toolkit.
   try {
-    const roster = await fetch('CLASS-1A/roster.json').then(r => r.json());
+    const roster = await campaignFetch('CLASS-1A/roster.json').then(r => r.json());
     mineNames = ((roster && roster.students) || [])
       .map(s => s.name)
       .filter(name => name && window.canEdit

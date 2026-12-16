@@ -159,15 +159,15 @@
     document.getElementById('campaign-name').textContent = c.name;
     document.getElementById('header-icon').innerHTML = CAMPAIGN_ICONS[c.icon] || CAMPAIGN_ICONS.bolt;
     document.getElementById('party-label').textContent = c.party;
+    // The roster tile is named for the party too ("Class 1-A" in the first).
+    document.querySelectorAll('.tile[data-tool="roster"] .tile-name').forEach(n => { n.textContent = c.party; });
     try { document.title = c.legacy ? 'MHA D&D' : c.name + ' · D&D'; } catch {}
 
-    /* Until the pages are scoped to a campaign, only the first one has
-       tools that touch its own data. A newer campaign gets the rulebooks
-       and the changelog — the things that hold no campaign's data — and a
-       note saying why the rest is missing. */
-    const STATIC_TOOLS = ['rules', 'handbook'];
-    const usable = (key) => campaignToolOn(c, key) && (c.legacy || STATIC_TOOLS.includes(key));
-    document.querySelectorAll('.tile[data-tool]').forEach(t => { t.hidden = !usable(t.dataset.tool); });
+    // The campaign's switches, and the first campaign's own content off
+    // everywhere else (campaign.js, firstOnly).
+    document.querySelectorAll('.tile[data-tool]').forEach(t => {
+      t.hidden = !campaignToolAvailable(c, t.dataset.tool);
+    });
     /* Every page works out its campaign from ?c= or this tab's memory,
        and a tile opened into a new tab has no memory — it would fall back
        to the first campaign and read, or write, the wrong game. So any
@@ -188,7 +188,8 @@
     document.querySelectorAll('.hub-section').forEach(s => {
       s.hidden = ![...s.querySelectorAll('.hub-group')].some(g => !g.hidden);
     });
-    document.getElementById('campaign-setup-note').classList.toggle('hidden', !!c.legacy);
+    // Where to start, for the DM of any campaign but the first.
+    document.getElementById('campaign-setup-note').classList.toggle('hidden', !!c.legacy || !isDmView());
   }
 
   /* The registry, fresh. Redraws whichever screen is up: the picker gets

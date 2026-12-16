@@ -40,9 +40,10 @@
 .tb-now-name {
   margin-top: 2px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 34px;
-  line-height: 1.05;
+  line-height: 1.2;
   letter-spacing: -.005em;
   color: var(--text);
 }
@@ -59,6 +60,7 @@
 .tb-idle { padding: 40px 20px; text-align: center; }
 .tb-idle-title {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   letter-spacing: -.005em;
@@ -103,6 +105,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 19px;
   color: var(--text-dim);

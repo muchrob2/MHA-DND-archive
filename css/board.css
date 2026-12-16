@@ -49,6 +49,7 @@
 #board-tray-title {
   padding: 10px 12px 6px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .1em;

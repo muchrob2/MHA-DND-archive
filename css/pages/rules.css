@@ -112,6 +112,7 @@
 .rules-sec-name {
   margin: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-lg);
   font-weight: var(--fw-display);
   letter-spacing: .02em;

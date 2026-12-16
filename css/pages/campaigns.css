@@ -712,6 +712,7 @@ body.reading #main { max-width: 1240px; }
 .search-hit-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 3px; }
 .search-hit-where {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-2xs);
   letter-spacing: .06em;

@@ -48,6 +48,7 @@
   min-width: 0;
   margin: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-xl);
   font-weight: var(--fw-display);
   color: var(--text);
@@ -126,6 +127,7 @@
 .loot-hook span {
   display: block;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 9px;
   letter-spacing: .08em;

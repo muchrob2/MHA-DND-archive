@@ -278,9 +278,10 @@
 }
 #pad-day {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 40px;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 #pad-date {
   margin-top: 3px;
@@ -371,9 +372,10 @@
 #lock-top { flex-shrink: 0; text-align: center; }
 #lock-time {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: clamp(52px, 17vw, 76px);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: .01em;
   font-variant-numeric: tabular-nums;
   text-shadow: 0 3px 18px rgba(0,0,0,.55);
@@ -594,9 +596,10 @@
   display: block;
   margin-top: 2px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
-  line-height: 1.1;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 .widget-sub {
@@ -903,9 +906,10 @@
 .bk-balance-value {
   margin-top: 3px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-3xl);
-  line-height: 1.1;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 .bk-coins {
@@ -1172,9 +1176,10 @@
   width: 26px;
   padding-top: 1px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  line-height: 1.1;
+  line-height: 1.2;
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--mr-c);
@@ -1272,6 +1277,7 @@
 .rc-summary strong {
   color: var(--pad-accent);
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   margin-right: 4px;
@@ -1289,6 +1295,7 @@
 .rc-number {
   flex-shrink: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   color: var(--pad-accent);
@@ -1492,9 +1499,10 @@
     linear-gradient(150deg, color-mix(in srgb, var(--pad-accent) 15%, transparent), transparent 62%),
     var(--surface);
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-3xl);
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--pad-accent);
   font-variant-numeric: tabular-nums;
 }
@@ -1658,6 +1666,7 @@
   background: var(--pad-accent);
   color: var(--ink);
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   letter-spacing: -.005em;
@@ -1677,9 +1686,10 @@
 .dc-result.empty { font-size: var(--fs-xs); color: var(--text-dim); padding: 26px 14px; }
 .dc-total {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 46px;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--pad-accent);
   font-variant-numeric: tabular-nums;
   animation: dcRoll var(--dur-slow) var(--ease-impact);
@@ -1798,6 +1808,7 @@
 .msg-back:hover { color: var(--text); }
 .msg-who {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   margin-bottom: 10px;
@@ -1866,6 +1877,7 @@
   min-width: 34px;
   text-align: center;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   color: var(--pad-accent);
@@ -1883,6 +1895,7 @@
 }
 .et-head-label {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   color: var(--pad-accent);

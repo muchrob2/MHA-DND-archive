@@ -48,9 +48,10 @@
 .hero-title {
   margin: 6px 0 4px;
   font-family: var(--font-display);
-  font-size: clamp(38px, 7vw, 64px);
+  overflow-wrap: break-word;
+  font-size: clamp(30px, 7vw, 64px);
   font-weight: var(--fw-display);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -.005em;
   color: var(--text);
 }
@@ -130,9 +131,10 @@
 #wallet-total {
   display: block;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: .01em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -239,6 +241,7 @@
   padding: 64px 12px;
   text-align: center;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   letter-spacing: -.005em;
@@ -297,9 +300,10 @@
 .shop-name {
   margin: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-lg);
   font-weight: var(--fw-display);
-  line-height: 1.12;
+  line-height: 1.2;
   letter-spacing: -.005em;
   color: var(--text);
 }
@@ -374,6 +378,7 @@
 .shop-buy {
   padding: 7px 18px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .09em;
@@ -435,6 +440,7 @@
 .receipt-title {
   margin-bottom: 10px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   letter-spacing: -.005em;
@@ -468,6 +474,7 @@
   gap: 11px;
   padding: 12px 18px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   letter-spacing: -.005em;
   color: var(--ink);
@@ -541,6 +548,7 @@
   margin: 0 0 16px;
   padding-right: 26px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-2xl);
   font-weight: var(--fw-display);
   letter-spacing: -.005em;
@@ -769,6 +777,7 @@
   flex: 1;
   padding: 11px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .1em;

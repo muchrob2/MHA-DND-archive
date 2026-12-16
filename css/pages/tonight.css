@@ -197,6 +197,7 @@
 .rs-quest-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; }
 .rs-quest-name {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   letter-spacing: .02em;
@@ -228,9 +229,10 @@
 .rs-heat-num {
   flex: none;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 40px;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--text);
 }
 .rs-heat-num span { font-size: 15px; color: var(--text-dim); }
@@ -265,6 +267,7 @@
   flex: none;
   width: 22px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   text-align: center;

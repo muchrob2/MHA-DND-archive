@@ -16,6 +16,21 @@
   ],
   "updates": [
     {
+      "version": "1.0.283",
+      "build": 283,
+      "date": "2026-12-16",
+      "commit": "a815edd",
+      "pr": 184,
+      "title": "New campaigns get their own party",
+      "tags": [
+        "dashboard"
+      ],
+      "items": [
+        "A new campaign's party is whoever the DM adds in the class toolkit; every tool lists them instead of Class 1-A.",
+        "New campaigns now show all their tools except Loot, Overview and Heat, which belong to the first campaign. The DM gets a short where-to-start note."
+      ]
+    },
+    {
       "version": "1.0.281",
       "build": 281,
       "date": "2026-12-16",

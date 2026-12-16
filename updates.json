@@ -16,6 +16,21 @@
   ],
   "updates": [
     {
+      "version": "1.0.281",
+      "build": 281,
+      "date": "2026-12-16",
+      "commit": "8e4a684",
+      "pr": 183,
+      "title": "Each campaign keeps its own data",
+      "tags": [
+        "dashboard"
+      ],
+      "items": [
+        "Every tool now reads and writes the campaign you picked. The first campaign's data is untouched; any new campaign gets its own characters, money, logs and board.",
+        "Player access is set per campaign on the admin page, and new sign-ups can no longer arrive with characters already assigned."
+      ]
+    },
+    {
       "version": "1.0.279",
       "build": 279,
       "date": "2026-12-16",

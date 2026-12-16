@@ -172,7 +172,7 @@ console.log('\n>>> the client reads sharded and unsharded storage');
 ok(/if \(d\.sharded\)/.test(src), 'it decides by the sharded flag on the manifest');
 ok(/shardedMode = false;[\s\S]{0,700}campaignFetch\('CAMPAIGN\/campaigns\.json'\)/.test(src),
   'and the static fallback is treated as whole, so offline loads fully hydrated');
-ok(/needsHydrating\(currentCampaignId\)/.test(src), 'render() waits for content before drawing a module');
+ok(/needsHydrating\(openModuleId\)/.test(src), 'render() waits for content before drawing a module');
 ok(/if \(!allHydrated\(\)\)/.test(src), 'library search fetches every campaign before searching');
 ok(/shardRef\(id\)\.delete\(\)/.test(src), 'deleting a campaign deletes its content document');
 

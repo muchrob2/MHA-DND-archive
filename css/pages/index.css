@@ -110,6 +110,151 @@
 .role-btn.dm .role-btn-label { color: var(--accent-text); }
 
 /* ════════════════════════════════════════════════════════════
+   CAMPAIGN PICKER
+   Between the role and the dashboard. Same gate as the role screen —
+   fixed, centred, the rays behind it — so the two read as one step.
+   It scrolls, unlike the role screen: ten campaigns do not fit a phone.
+   ════════════════════════════════════════════════════════════ */
+
+#campaign-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 16px 40px;
+  overflow-y: auto;
+  background: var(--bg);
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% 30%,
+      rgba(255,194,32,.05) 0deg 4deg, transparent 4deg 14deg);
+}
+#campaign-screen.visible { display: flex; }
+#campaign-screen .role-sub { margin-bottom: 28px; }
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.campaign-card[data-accent="gold"]    { --tile: var(--hero-gold); }
+.campaign-card[data-accent="purple"]  { --tile: var(--hero-purple); }
+.campaign-card[data-accent="teal"]    { --tile: var(--hero-teal); }
+.campaign-card[data-accent="crimson"] { --tile: var(--hero-crimson); }
+.campaign-card[data-accent="blue"]    { --tile: var(--hero-blue); }
+.campaign-card[data-accent="green"]   { --tile: var(--hero-green); }
+.campaign-card[data-accent="amber"]   { --tile: var(--hero-amber); }
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 18px 18px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--tile, var(--accent)) 40%, transparent);
+  border-top: 3px solid var(--tile, var(--accent));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)),
+                     calc(100% - var(--notch)) 100%, 0 100%);
+  filter: drop-shadow(var(--shadow-hard));
+  transition: filter var(--dur) var(--ease-out),
+              transform var(--dur) var(--ease-out),
+              background var(--dur);
+}
+.campaign-card:hover,
+.campaign-card:focus-visible {
+  transform: translate(-2px, -2px);
+  filter: drop-shadow(var(--shadow-hard-lift));
+  background: color-mix(in srgb, var(--tile, var(--accent)) 10%, var(--surface));
+}
+.campaign-card:focus-visible { outline: 2px solid var(--tile, var(--accent)); outline-offset: 2px; }
+
+.campaign-card-icon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 6px;
+  color: var(--tile, var(--accent));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.campaign-card-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.05;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.campaign-card-setting { font-size: var(--fs-xs); color: var(--text-muted); }
+.campaign-card-flag {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.campaign-empty {
+  grid-column: 1 / -1;
+  padding: 28px 16px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-strong);
+}
+
+.campaign-archived {
+  width: 100%;
+  max-width: 760px;
+  margin-top: 26px;
+}
+.campaign-archived.hidden,
+.campaign-manage.hidden { display: none; }
+.campaign-archived summary {
+  margin-bottom: 14px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.campaign-archived .campaign-card { opacity: .72; }
+
+.campaign-manage {
+  margin-top: 22px;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+.campaign-manage a { color: var(--accent-text); }
+
+/* A campaign whose tools are not wired to its own data yet. */
+.campaign-setup-note {
+  margin-bottom: 34px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.campaign-setup-note.hidden { display: none; }
+.campaign-setup-title { font-weight: 700; color: var(--text); }
+.campaign-setup-body { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.55; color: var(--text-muted); }
+
+/* A campaign can switch tools off; the tile, then its group, then its
+   section go. The attribute alone loses to .tile's own display. */
+.tile[hidden], .hub-group[hidden], .hub-section[hidden] { display: none; }
+
+/* ════════════════════════════════════════════════════════════
    DM PIN PAD
    ════════════════════════════════════════════════════════════ */
 
@@ -326,8 +471,14 @@ header h1 em {
 }
 .last-updated.stale .last-updated-dot { background: var(--text-dim); box-shadow: none; }
 
-.switch-role-btn {
+.header-switches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
   margin-left: auto;
+}
+.switch-role-btn {
   padding: 6px 11px;
   font-size: var(--fs-2xs);
   font-weight: 700;

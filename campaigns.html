@@ -6,7 +6,7 @@
 <meta name="description" content="Campaign profile library for the MHA D&D archive — every campaign laid out like a published adventure module, with chapters, subheadings, and DM notes.">
 <meta name="theme-color" content="#f7f6f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Campaigns — MHA D&D</title>
+<title>Story — MHA D&D</title>
 <script>
   /* ── DM-only page ────────────────────────────────────────────────
      Bounce anyone who has not picked the DM role on the dashboard, before
@@ -48,7 +48,7 @@
 <nav id="topnav">
   <a id="back-btn" href="index.html">← Dashboard</a>
   <div class="crumb-bar">
-    <a class="crumb-link" href="#" onclick="location.hash='';return false;"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4.5A1.5 1.5 0 0 0 20 15.5z"/></svg>Campaign Library</a>
+    <a class="crumb-link" href="#" onclick="location.hash='';return false;"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4.5A1.5 1.5 0 0 0 20 15.5z"/></svg>Story Library</a>
     <span id="crumb-campaign"></span>
   </div>
   <div class="nav-right">
@@ -58,11 +58,11 @@
 </nav>
 
 <div id="main">
-  <div id="loading">Loading campaigns…</div>
+  <div id="loading">Loading the story…</div>
 
   <div id="view-library" style="display:none">
-    <div class="page-heading">Campaign Library</div>
-    <div class="page-sub">Every campaign profile — current and past — laid out like a published adventure module: chapters, subheadings, read-aloud text, and DM notes.</div>
+    <div class="page-heading">Story Library</div>
+    <div class="page-sub">Every story module — current and past — laid out like a published adventure module: chapters, subheadings, read-aloud text, and DM notes.</div>
     <div id="lib-search-slot"></div>
     <div class="camp-grid" id="camp-grid"></div>
   </div>

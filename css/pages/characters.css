@@ -90,6 +90,7 @@
 .breadcrumb-sep { color: var(--text-dim); }
 .breadcrumb-current {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   letter-spacing: -.005em;
@@ -123,9 +124,10 @@
 .char-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .char-name {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -.005em;
 }
 .char-quirk { margin-top: 2px; font-size: var(--fs-xs); color: var(--text-muted); }
@@ -158,6 +160,7 @@
 .folder-tile-name  {
   padding-right: 38px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   letter-spacing: -.005em;
@@ -183,6 +186,7 @@
 #modal { width: 100%; max-width: 560px; padding: 28px; }
 #modal h2 {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
 }
@@ -212,6 +216,7 @@
 .form-fieldset-label {
   margin-bottom: 10px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   letter-spacing: -.005em;

@@ -60,6 +60,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .06em;
@@ -71,6 +72,7 @@
   flex: 1;
   min-width: 120px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   letter-spacing: -.005em;
@@ -166,6 +168,7 @@
 .attendance-label {
   margin-right: 4px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .08em;
@@ -228,6 +231,7 @@
   display: block;
   margin-bottom: 3px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .08em;

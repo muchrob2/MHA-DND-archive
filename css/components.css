@@ -72,9 +72,17 @@
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   letter-spacing: -.005em;
-  white-space: nowrap;
+  /* Wraps rather than truncating. A one-line title cannot ellipsize here —
+     this is a flex row, and text-overflow does not reach the anonymous
+     item its text sits in — so a long title on a phone was hard-clipped
+     mid-word. Two lines fit inside --nav-h. */
+  line-height: 1.2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .appnav__title,
+  .nav-title { padding: 0 12px; font-size: var(--fs-md); }
 }
 
 /* The mark some nav titles carry, matching the dashboard tile that links
@@ -164,9 +172,10 @@
 .page-heading {
   margin-bottom: 4px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: clamp(var(--fs-xl), 3.4vw, var(--fs-2xl));
   font-weight: var(--fw-display);
-  line-height: 1.05;
+  line-height: 1.2;
   letter-spacing: -.005em;
 }
 .page-sub {
@@ -224,6 +233,7 @@
 .section-h2 {
   margin: 0 0 6px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-lg);
   font-weight: var(--fw-display);
   letter-spacing: -.005em;

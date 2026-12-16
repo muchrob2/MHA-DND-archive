@@ -67,6 +67,7 @@
   min-width: 0;
   margin: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-lg);
   font-weight: var(--fw-display);
   letter-spacing: .01em;

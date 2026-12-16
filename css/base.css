@@ -72,9 +72,11 @@ a { color: inherit; }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   letter-spacing: -.01em;
   line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 h1 { font-size: clamp(var(--fs-2xl), 4.5vw, var(--fs-4xl)); }

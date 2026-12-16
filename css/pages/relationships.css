@@ -47,6 +47,7 @@ body { height: 100vh; overflow: hidden; }
 }
 #sidebar-header h1 {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   letter-spacing: -.005em;
@@ -254,9 +255,10 @@ body { height: 100vh; overflow: hidden; }
 #profile-body { flex: 1; min-width: 0; }
 #profile-name {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
-  line-height: 1.05;
+  line-height: 1.2;
 }
 
 /* inline-edit fields: transparent until hovered/focused */
@@ -629,7 +631,7 @@ body { height: 100vh; overflow: hidden; }
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
-#rel-header h2 { font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-lg);}
+#rel-header h2 { font-family: var(--font-display); overflow-wrap: break-word; font-weight: var(--fw-display); font-size: var(--fs-lg);}
 #rel-legend { display: flex; gap: 12px; }
 .leg { display: flex; align-items: center; gap: 4px; font-size: var(--fs-2xs); color: var(--text-muted); }
 .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
@@ -688,6 +690,7 @@ body { height: 100vh; overflow: hidden; }
 .dice-section-title {
   margin-bottom: 10px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   letter-spacing: -.005em;
@@ -753,6 +756,7 @@ body { height: 100vh; overflow: hidden; }
 .roll-btn {
   padding: 11px 30px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   letter-spacing: .06em;

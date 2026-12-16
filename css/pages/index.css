@@ -40,9 +40,10 @@
 .role-title {
   margin-bottom: 8px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: clamp(var(--fs-2xl), 8vw, var(--fs-4xl));
-  line-height: 1.1;
+  line-height: 1.2;
   text-align: center;
 }
 
@@ -90,6 +91,7 @@
 .role-btn.dm .role-btn-icon { color: var(--accent-text); }
 .role-btn-label {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   letter-spacing: -.005em;
@@ -179,9 +181,10 @@
 }
 .campaign-card-name {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  line-height: 1.05;
+  line-height: 1.2;
   letter-spacing: -.005em;
 }
 .campaign-card-setting { font-size: var(--fs-xs); color: var(--text-muted); }
@@ -265,6 +268,7 @@
 .pin-title {
   margin-bottom: 6px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-2xl);
 }
@@ -367,9 +371,10 @@ header {
 }
 header h1 {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: clamp(var(--fs-xl), 4.2vw, var(--fs-3xl));
-  line-height: 1.02;
+  line-height: 1.2;
   letter-spacing: -.005em;
 }
 header h1 em {
@@ -484,6 +489,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 34px 32px 90px; }
 .hub-group-name {
   margin: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-lg);
   font-weight: var(--fw-display);
   letter-spacing: -.005em;
@@ -587,6 +593,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 34px 32px 90px; }
 
 .tile-name {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   letter-spacing: -.005em;
@@ -663,9 +670,10 @@ main { max-width: 1180px; margin: 0 auto; padding: 34px 32px 90px; }
 }
 .glance-value {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: .02em;
   color: var(--text);
 }
@@ -730,9 +738,10 @@ main { max-width: 1180px; margin: 0 auto; padding: 34px 32px 90px; }
 .last-session-title {
   margin-top: 4px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: -.005em;
   color: var(--text);
 }

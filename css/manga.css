@@ -96,6 +96,7 @@
   gap: 10px;
   margin: 26px 0 12px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   letter-spacing: -.005em;
@@ -125,7 +126,7 @@
    .tumbling to .result-number, so this needs no JS change.
    ════════════════════════════════════════════════════════════ */
 
-.result-number { position: relative; font-family: var(--font-display); font-weight: var(--fw-display); }
+.result-number { position: relative; font-family: var(--font-display); overflow-wrap: break-word; font-weight: var(--fw-display); }
 
 .result-number.crit {
   color: var(--accent);

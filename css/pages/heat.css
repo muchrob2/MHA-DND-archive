@@ -11,6 +11,7 @@
 .heat-badge {
   padding: 3px 10px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .04em;
@@ -37,9 +38,10 @@
   padding: 18px 0 14px;
   text-align: center;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 20px;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--text-dim);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -70,6 +72,7 @@
 }
 .ht-now {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-xl);
   letter-spacing: -.005em;
@@ -172,6 +175,7 @@
   flex: none;
   width: 26px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-md);
   text-align: center;
@@ -235,6 +239,7 @@
   min-width: 26px;
   margin-right: 8px;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: var(--fs-lg);
   color: var(--text);
@@ -257,9 +262,10 @@
 }
 .ht-stat-num {
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-weight: var(--fw-display);
   font-size: 26px;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
@@ -332,6 +338,7 @@
 .ht-rank-name {
   margin: 0;
   font-family: var(--font-display);
+  overflow-wrap: break-word;
   font-size: var(--fs-md);
   font-weight: var(--fw-display);
   letter-spacing: -.005em;

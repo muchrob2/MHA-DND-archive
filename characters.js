@@ -636,7 +636,7 @@ function openCreateModal() {
   document.getElementById('modal').innerHTML = `
     <span class="modal-close" onclick="closeModal()" role="button" tabindex="0" aria-label="Close">✕</span>
     <h2 id="modal-title">New Character</h2>
-    <div class="modal-sub">Adds a new Class 1-A style character to the archive.</div>
+    <div class="modal-sub">Adds a new character to the archive.</div>
     ${characterFormHtml(null, currentFolderId)}
     <div class="form-actions">
       <button class="action-btn primary" onclick="submitCreate()">Create Character</button>
@@ -744,7 +744,7 @@ function openCreateFolderModal() {
     <span class="modal-close" onclick="closeModal()" role="button" tabindex="0" aria-label="Close">✕</span>
     <h2 id="modal-title">New Folder</h2>
     <div class="modal-sub">Organize characters into a named, colored folder.</div>
-    <div class="form-row"><label>Folder Name</label><input class="form-input" id="nf-name" type="text" placeholder="e.g. Class 1-A, Villains, Story Arc NPCs"></div>
+    <div class="form-row"><label>Folder Name</label><input class="form-input" id="nf-name" type="text" placeholder="e.g. The party, Villains, Story Arc NPCs"></div>
     <div class="form-row"><label>Colour</label><div class="color-swatch-row">${colorSwatchesHtml(selectedFolderColor)}</div></div>
     <div class="form-actions">
       <button class="action-btn primary" onclick="submitCreateFolder()">Create Folder</button>

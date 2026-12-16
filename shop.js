@@ -641,7 +641,7 @@ function renderBasketTotals() {
     return;
   }
   if (!inv) {
-    mathEl.innerHTML = `<div class="buy-math-row buy-warn"><span>That character has no sheet in the shared bundle yet — open the Class 1-A toolkit and save once first.</span></div>`;
+    mathEl.innerHTML = `<div class="buy-math-row buy-warn"><span>That character has no sheet in the shared bundle yet — open the ${escHtml(campaignInfo().party)} toolkit and save once first.</span></div>`;
     btn.disabled = true;
     return;
   }

@@ -172,11 +172,11 @@ async function quirkLoadAll(db, opts) {
     if (data && data.characters) {
       for (const [file, c] of Object.entries(data.characters)) {
         liveBundleFiles.add(file);
-        push(c, 'Class 1-A (live)');
+        push(c, campaignPartyLabel() + ' (live)');
       }
-      sources.push('the live Class 1-A bundle');
+      sources.push('the live ' + campaignPartyLabel() + ' bundle');
     }
-  } catch { failed.push('the live Class 1-A bundle'); }
+  } catch { failed.push('the live ' + campaignPartyLabel() + ' bundle'); }
 
   try {
     const snap = await campaignCollection(db, 'characters').get();
@@ -257,10 +257,10 @@ async function quirkLoadAll(db, opts) {
     if (missing.length) {
       const loaded = await Promise.all(missing.map(s =>
         getJson('CLASS-1A/' + s.file).catch(() => null)));
-      for (const c of loaded) if (c) push(c, 'Class 1-A');
-      sources.push('the bundled Class 1-A files');
+      for (const c of loaded) if (c) push(c, campaignPartyLabel());
+      sources.push('the bundled ' + campaignPartyLabel() + ' files');
     }
-  } catch { failed.push('the bundled Class 1-A files'); }
+  } catch { failed.push('the bundled ' + campaignPartyLabel() + ' files'); }
 
   // Longest first, so "Dōmeki Daigo" is replaced as a whole before the pass
   // that would otherwise leave "the user Daigo".

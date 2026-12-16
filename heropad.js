@@ -1480,8 +1480,19 @@ function loadQuirks() {
   if (quirksPromise) return quirksPromise;
   quirksPromise = (async () => {
     try {
+      /* The first campaign's quirks are in its repo files. Any other has no
+         files: its people live only in the character bundle, so that is
+         where their quirks are read from, in the same shape. */
+      let bundled = null;
+      if (!isLegacyCampaignId()) {
+        const snap = await campaignDoc(db, 'relationships-bundle').get();
+        bundled = (snap.exists && snap.data().characters) || {};
+      }
+      const readOne = (s) => bundled
+        ? (bundled[s.file] ? Promise.resolve(bundled[s.file]) : Promise.reject(new Error('missing')))
+        : campaignFetch('CLASS-1A/' + s.file).then(r => r.json());
       const loaded = await Promise.all(ROSTER.map(s =>
-        campaignFetch('CLASS-1A/' + s.file).then(r => r.json())
+        readOne(s)
           .then(c => ({
             file: s.file,
             name: c.name || s.name,
@@ -2808,7 +2819,12 @@ function renderSetup() {
     </button>`).join('') || '<p class="bk-empty">The class roster could not be loaded.</p>';
 
   const allBtn = $('setup-all-btn');
-  allBtn.textContent = setupShowAll ? 'Just the player characters' : 'Show the rest of Class 1-A';
+  allBtn.textContent = setupShowAll ? 'Just the player characters' : 'Show the rest of ' + campaignInfo().party;
+  // The markup says U.A. High School; another campaign says where it is.
+  if (!isLegacyCampaignId()) {
+    const info = campaignInfo();
+    $('pad-setup-kicker').textContent = info.setting || info.name;
+  }
   allBtn.hidden = !rest.length || !pcs.length;
 
   const sub = $('pad-setup-sub');

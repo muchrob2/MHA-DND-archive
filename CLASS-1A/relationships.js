@@ -2088,7 +2088,20 @@ function renderDiceHistory() {
 }
 
 /* ── Init ──────────────────────────────────────────────── */
+// The markup is the first campaign's wording; any other campaign gets its
+// own setting and party in the sidebar and the tab.
+function applyCampaignLabels() {
+  if (isLegacyCampaignId()) return;
+  const c = campaignInfo();
+  const setting = document.getElementById('sidebar-setting');
+  const party = document.getElementById('sidebar-party');
+  if (setting) setting.textContent = c.setting || c.name;
+  if (party) party.textContent = c.party;
+  document.title = c.party + ' — DM Toolkit';
+}
+
 (async () => {
+  applyCampaignLabels();
   const rosterRes = await campaignFetch('roster.json');
   const roster = await rosterRes.json();
 

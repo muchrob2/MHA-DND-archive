@@ -320,14 +320,23 @@ async function campaignFetch(url, opts) {
    whatever the DM called it for any other. Read from the registry copy
    the dashboard keeps, since pages other than the dashboard never load
    the registry themselves. */
-function campaignPartyLabel() {
-  if (isLegacyCampaignId()) return LEGACY_CAMPAIGN.party;
+function campaignInfo() {
+  const id = currentCampaignId();
   try {
     const docs = JSON.parse(localStorage.getItem('mha-campaign-registry') || '[]');
-    const c = buildCampaignRegistry(docs).find(x => x.id === currentCampaignId());
-    if (c) return c.party;
+    const c = buildCampaignRegistry(docs).find(x => x.id === id);
+    if (c) return c;
   } catch {}
-  return 'The Party';
+  return normalizeCampaign(id, id === LEGACY_CAMPAIGN_ID ? null : { party: 'The Party', name: 'This campaign' });
+}
+
+/* For the first campaign this is always "Class 1-A", even if the DM has
+   renamed its party on the dashboard: the toolkit stores it on every
+   character as their category (CLASS_GROUP), so it is data, not a label.
+   Use campaignInfo() for words on a page. */
+function campaignPartyLabel() {
+  if (isLegacyCampaignId()) return LEGACY_CAMPAIGN.party;
+  return campaignInfo().party;
 }
 
 /* An empty character bundle, for a campaign that has none yet. The first
@@ -353,7 +362,7 @@ if (typeof module !== 'undefined' && module.exports) {
     campaignVisibleTo, campaignToolOn, campaignSlug, campaignIconSvg,
     currentCampaignId, isLegacyCampaignId, campaignDoc, campaignCollection,
     campaignRestDocUrl, campaignAssignments, CAMPAIGN_COLLECTIONS,
-    campaignFetch, campaignRosterFromCharacters, campaignToolAvailable, campaignEmptyBundle, campaignPartyLabel,
+    campaignFetch, campaignRosterFromCharacters, campaignToolAvailable, campaignInfo, campaignEmptyBundle, campaignPartyLabel,
     CAMPAIGN_SHARED_FILES,
   };
 }

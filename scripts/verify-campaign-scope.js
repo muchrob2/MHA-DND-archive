@@ -316,6 +316,32 @@ function fetching(search, bundle) {
   check('a grant in a new campaign makes the purse it needs, and only there',
     /if \(!invSnap\.exists && ADMIN_LEGACY\) \{ missing\.push\(file\); return; \}/.test(read('admin.js')));
 
+  /* ── 9. the words on the page are the campaign's ── */
+  {
+    const other = fetching('?c=night-shift');
+    const info = new Function('sandbox', `
+      const { location, URLSearchParams, sessionStorage, localStorage } = sandbox;
+      ${read('campaign.js')}
+      return campaignInfo();
+    `)({ location: { search: '?c=night-shift' }, URLSearchParams,
+      sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+      localStorage: { getItem: () => JSON.stringify([{ id: 'night-shift', data: { name: 'Night Shift', setting: 'Neo Osaka', party: 'The Crew' } }]) } });
+    check('a page can name the campaign it is in, from the dashboard\'s copy of the registry',
+      info.name === 'Night Shift' && info.setting === 'Neo Osaka' && info.party === 'The Crew' && other.campaignPartyLabel() === 'The Crew');
+    const sheet = read('sheet.js');
+    check('the printed sheet keeps the first campaign\'s line and uses any other\'s own',
+      /if \(isLegacyCampaignId\(\)\) return 'U\.A\. High — Class 1-A';/.test(sheet) && /\$\{escHtml\(sheetCampaignLine\(\)\)\}/.test(sheet));
+    const tk = read('CLASS-1A/relationships.js');
+    check('the toolkit leaves the first campaign\'s wording alone and relabels any other',
+      /function applyCampaignLabels\(\) \{\s*if \(isLegacyCampaignId\(\)\) return;/.test(tk) && /applyCampaignLabels\(\);/.test(tk));
+    const pad = read('heropad.js');
+    check('the Heropad reads a new campaign\'s quirks from its bundle, not repo files',
+      /if \(!isLegacyCampaignId\(\)\) \{\s*const snap = await campaignDoc\(db, 'relationships-bundle'\)\.get\(\);/.test(pad));
+    const visible = ['sheet.js', 'heropad.js', 'shop.js', 'characters.js', 'quirk-data.js']
+      .filter(f => /['"`>][^'"`<\n]*Class 1-A[^'"`<\n]*['"`<]/.test(stripComments(read(f).replace(/'U\.A\. High — Class 1-A'/, ''))));
+    check('no other page prints "Class 1-A" as fixed text', visible.length === 0, visible.join(', '));
+  }
+
   console.log(failures ? `\n>>> campaign scope FAILED (${failures})` : '\n>>> campaign scope OK');
   process.exit(failures ? 1 : 0);
 })().catch((e) => {

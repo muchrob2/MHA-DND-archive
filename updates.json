@@ -16,6 +16,20 @@
   ],
   "updates": [
     {
+      "version": "1.0.285",
+      "build": 285,
+      "date": "2026-12-16",
+      "commit": "e9d34fb",
+      "pr": 185,
+      "title": "Each campaign's pages use its own names",
+      "tags": [
+        "dashboard"
+      ],
+      "items": [
+        "In a new campaign, the class toolkit, Heropad, printed sheet and Shop now name that campaign's setting and party instead of U.A. High and Class 1-A, and the Heropad's Quirks app lists its characters."
+      ]
+    },
+    {
       "version": "1.0.283",
       "build": 283,
       "date": "2026-12-16",

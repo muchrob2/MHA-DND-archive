@@ -33,6 +33,14 @@ let current = null;
 let dataSource = 'loading'; // 'firestore' | 'local' — printed on the sheet
 let showNotes = true;
 
+// The line under the name: the first campaign's school and class, or any
+// other campaign's setting and party.
+function sheetCampaignLine() {
+  if (isLegacyCampaignId()) return 'U.A. High — Class 1-A';
+  const c = campaignInfo();
+  return [c.setting || c.name, c.party].filter(Boolean).join(' — ');
+}
+
 function escHtml(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -154,7 +162,7 @@ function renderSheet() {
         <p class="sh-sub">${escHtml(sub)}</p>
       </div>
       <div class="sh-head-meta">
-        <div>U.A. High — Class 1-A</div>
+        <div>${escHtml(sheetCampaignLine())}</div>
         <div>${escHtml(c.quirk_type || '')}${c.quirk_rarity ? ' · ' + escHtml(c.quirk_rarity) : ''}</div>
       </div>
     </header>

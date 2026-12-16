@@ -863,7 +863,7 @@ function resetPad() {
    there is no rank number in the data, so a reorder can't leave two people
    holding the same rank or a gap where someone was removed.
    ═══════════════════════════════════════════════════════════════════ */
-const FS_RANK_DOC = db.collection('mha-dnd').doc('masaranking');
+const FS_RANK_DOC = campaignDoc(db, 'masaranking');
 
 let ranking = null;      // [{ file, note }] in rank order, or null until loaded
 let rankUnsub = null;
@@ -1054,11 +1054,11 @@ async function loadRanking() {
    Read-only by design. A bank app that let you edit your own balance
    would not be a bank app.
    ═══════════════════════════════════════════════════════════════════ */
-const FS_LEDGER_DOC = db.collection('mha-dnd').doc('ledger');
-const FS_BUNDLE_DOC = db.collection('mha-dnd').doc('relationships-bundle');
+const FS_LEDGER_DOC = campaignDoc(db, 'ledger');
+const FS_BUNDLE_DOC = campaignDoc(db, 'relationships-bundle');
 // Purses live here, where firestore.rules can refuse any write that would
 // make one worth more than it already was.
-const FS_INVENTORIES = db.collection('inventories');
+const FS_INVENTORIES = campaignCollection(db, 'inventories');
 let inventories = {};
 
 // Kept in step with shop.js and CLASS-1A/relationships.js — a drifted key
@@ -1330,7 +1330,7 @@ function startBankLiveSync() {
    trick the Bank and Messages use, so a badge appears when the DM writes
    up a session and clears when it has been read.
    ═══════════════════════════════════════════════════════════════════ */
-const FS_SESSIONLOG_DOC = db.collection('mha-dnd').doc('session-log');
+const FS_SESSIONLOG_DOC = campaignDoc(db, 'session-log');
 let recaps = null;
 
 function recapReadKey() { return 'mha-heropad-recapsread-' + activeFile; }
@@ -2044,7 +2044,7 @@ function rollDiceExpr() {
    fsMergeSave, so two players typing at once cannot overwrite each
    other's lines.
    ═══════════════════════════════════════════════════════════════════ */
-const FS_MSG_DOC = db.collection('mha-dnd').doc('messages');
+const FS_MSG_DOC = campaignDoc(db, 'messages');
 const MAX_MESSAGES = 500;
 
 let messages = null;        // [{id, ts, from, to, text}]
@@ -2415,7 +2415,7 @@ async function orderFood(id) {
    Per-stroke merge through fsMergeSave means two people drawing at once
    keep both drawings.
    ═══════════════════════════════════════════════════════════════════ */
-const FS_BOARD_DOC = db.collection('mha-dnd').doc('whiteboard');
+const FS_BOARD_DOC = campaignDoc(db, 'whiteboard');
 const MAX_STROKES = 300;
 const BOARD_UNITS = 1000;          // coordinate space, both axes
 const BOARD_MIN_STEP = 6;          // in board units, between captured points
@@ -2702,7 +2702,7 @@ async function pushPad() {
     // A plain set(): a pad doc is one player's own single-writer state, so
     // there is nothing here for the fsMergeSave three-way merge to protect —
     // no arrays, no second editor. The doc is whole-pad or nothing.
-    await db.collection('mha-dnd').doc(padDocId(file)).set({ pad, updatedAt: Date.now() });
+    await campaignDoc(db, padDocId(file)).set({ pad, updatedAt: Date.now() });
     setSyncNote('Saved to your account.');
   } catch (e) {
     setSyncNote('Saved on this device only — syncing failed (' + (e.code || e.message) + ').');
@@ -2720,7 +2720,7 @@ async function loadPad(file) {
   enforceLock();
   try {
     await fbAuthReady;
-    const snap = await db.collection('mha-dnd').doc(padDocId(file)).get();
+    const snap = await campaignDoc(db, padDocId(file)).get();
     // Never land the stored copy on top of an edit made while it was in
     // flight. Switching to a pad and immediately setting a passkey used to
     // lose the passkey: this fetch resolved a moment later and wrote the
@@ -2743,7 +2743,7 @@ async function loadPad(file) {
 
 function startPadLiveSync(file) {
   if (padUnsub) { padUnsub(); padUnsub = null; }
-  padUnsub = db.collection('mha-dnd').doc(padDocId(file)).onSnapshot(snap => {
+  padUnsub = campaignDoc(db, padDocId(file)).onSnapshot(snap => {
     // Same trap the board and session log hit: when Firestore's streaming
     // channel is blocked (Safari tracking protection, content blockers,
     // proxies) writes keep landing while the listener replays this tab's own

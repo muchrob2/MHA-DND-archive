@@ -12,16 +12,23 @@ let allCharacterOptions = [];
 
 function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+/* Everything below the Campaigns section acts on ONE campaign: the one
+   this tab is in (campaign.js). The roster file belongs to the first
+   campaign, so a later campaign's character list is only what is in its
+   own characters collection. */
+const ADMIN_CAMPAIGN_ID = currentCampaignId();
+const ADMIN_LEGACY = isLegacyCampaignId(ADMIN_CAMPAIGN_ID);
+
 async function loadCharacterOptions() {
   const out = [];
-  try {
+  if (ADMIN_LEGACY) try {
     const roster = await fetch('CLASS-1A/roster.json').then(r => r.json());
     for (const s of (roster.students || [])) {
       if (s.file) out.push({ id: fbCharacterKey('Student (1-A)', s.name), name: s.name, file: s.file });
     }
   } catch {}
   try {
-    const snap = await db.collection('characters').get();
+    const snap = await campaignCollection(db, 'characters').get();
     snap.forEach(doc => {
       const data = doc.data();
       if (data._type === 'Custom') out.push({ id: doc.id, name: data.name || doc.id });
@@ -40,6 +47,7 @@ async function loadCharacterOptions() {
    a user who already has the field is left alone, and anybody with no
    assignments has nothing to translate. */
 async function backfillEditableFiles(snap) {
+  if (!ADMIN_LEGACY) return 0;   // a first-campaign repair; nothing to fill elsewhere
   const fileById = new Map(allCharacterOptions.filter(c => c.file).map(c => [c.id, c.file]));
   const writes = [];
   snap.forEach(doc => {
@@ -68,7 +76,11 @@ async function loadUsers() {
   snap.forEach(doc => {
     const uid = doc.id;
     const data = doc.data();
-    const editable = new Set(data.editableCharacterIds || []);
+    const mine = campaignAssignments(data, ADMIN_CAMPAIGN_ID);
+    const editable = new Set(mine.editableCharacterIds);
+    // The first campaign has everyone; any other only those let into it.
+    const member = ADMIN_LEGACY ? '' : `
+          <label class="campaign-member"><input type="checkbox" id="member-${uid}"${mine.member ? ' checked' : ''}> Plays in this campaign</label>`;
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${escHtml(data.email || uid)}</td>
@@ -80,6 +92,7 @@ async function loadUsers() {
         </select>
       </td>
       <td>
+${member}
         <div class="char-picker" id="chars-${uid}">
           ${allCharacterOptions.map(c => `
             <label><input type="checkbox" value="${escHtml(c.id)}" data-file="${escHtml(c.file || '')}" ${editable.has(c.id) ? 'checked' : ''}> ${escHtml(c.name)}</label>
@@ -104,8 +117,25 @@ async function saveUser(uid) {
      from one set of checkboxes and cannot drift. Custom characters have no
      roster file and so contribute nothing — they have no inventory either. */
   const editableCharacterFiles = [...checks].map(c => c.dataset.file).filter(Boolean);
+  /* The role is site-wide; which characters are theirs is per campaign.
+     The first campaign's stay the top-level fields the rules always read;
+     any other's go under campaigns.{id}, and unticking "Plays in this
+     campaign" removes the key, which is what takes their access away. */
+  let update;
+  if (ADMIN_LEGACY) {
+    update = { role, editableCharacterIds, editableCharacterFiles };
+  } else {
+    const member = document.getElementById('member-' + uid);
+    const plays = (member && member.checked) || editableCharacterIds.length > 0;
+    update = {
+      role,
+      ['campaigns.' + ADMIN_CAMPAIGN_ID]: plays
+        ? { editableCharacterIds, editableCharacterFiles }
+        : firebase.firestore.FieldValue.delete(),
+    };
+  }
   try {
-    await db.collection('users').doc(uid).update({ role, editableCharacterIds, editableCharacterFiles });
+    await db.collection('users').doc(uid).update(update);
     const notice = document.getElementById('saved-' + uid);
     notice.classList.add('show');
     setTimeout(() => notice.classList.remove('show'), 1500);
@@ -129,10 +159,10 @@ async function saveUser(uid) {
    closes that window entirely: the only fields this ever changes are
    the inventory ones it explicitly touches.
    ───────────────────────────────────────────────────────────── */
-const FS_BUNDLE_DOC = db.collection('mha-dnd').doc('relationships-bundle');
+const FS_BUNDLE_DOC = campaignDoc(db, 'relationships-bundle');
 // Inventories moved out of the bundle so the rules could protect them; the
 // DM is the only role allowed to increase a purse.
-const FS_INVENTORIES = db.collection('inventories');
+const FS_INVENTORIES = campaignCollection(db, 'inventories');
 
 // Kept deliberately in step with CLASS-1A/relationships.js — same keys, same
 // labels, same handbook sources. A key that disagrees would write a counter
@@ -164,7 +194,7 @@ const MISSION_FTP = [['1','D-rank — 1 FTP'],['2','C-rank — 2 FTP'],['3','B-r
    drift. CURRENCY_TO_YEN is likewise kept in step with shop.js — it is
    what lets a grant of gold show up as a yen figure on the statement.
    ─────────────────────────────────────────────────────────────────── */
-const FS_LEDGER_DOC = db.collection('mha-dnd').doc('ledger');
+const FS_LEDGER_DOC = campaignDoc(db, 'ledger');
 const MAX_LEDGER_ENTRIES = 400;
 const CURRENCY_TO_YEN = { yen: 1, cp: 10, sp: 100, ep: 500, gp: 1000, pp: 10000 };
 
@@ -204,7 +234,7 @@ function grantCounterValue(inv, spec) {
 }
 
 async function loadRecipients() {
-  try {
+  if (ADMIN_LEGACY) try {
     const roster = await fetch('CLASS-1A/roster.json').then(r => r.json());
     rosterStudents = (roster.students || []).filter(s => s.file);
   } catch { rosterStudents = []; }
@@ -213,7 +243,8 @@ async function loadRecipients() {
     <label>
       <input type="checkbox" value="${escHtml(s.file)}" data-pc="${s.is_pc ? '1' : '0'}">
       ${escHtml(s.name)}${s.is_pc ? ' <span class="grant-pc-tag">PC</span>' : ''}
-    </label>`).join('') || '<em>Roster unavailable.</em>';
+    </label>`).join('') || (ADMIN_LEGACY ? '<em>Roster unavailable.</em>'
+      : '<em>This campaign has no roster yet.</em>');
 }
 
 function selectRecipients(which) {
@@ -475,6 +506,15 @@ async function loadCampaigns() {
   renderCampaigns();
 }
 
+// Says, above everything campaign-specific, which campaign that is.
+function showAdminCampaign() {
+  const el = document.getElementById('admin-campaign');
+  if (!el) return;
+  const c = campaignRows.find(r => r.id === ADMIN_CAMPAIGN_ID);
+  el.innerHTML = `Users, grants and inventories below are for <strong>${escHtml(c ? c.name : ADMIN_CAMPAIGN_ID)}</strong>.`
+    + ' To manage another campaign, pick it on the dashboard first.';
+}
+
 function campaignEditor(c) {
   const opt = (values, current, label) => values.map(v =>
     `<option value="${v}"${v === current ? ' selected' : ''}>${escHtml(label ? label(v) : v)}</option>`).join('');
@@ -564,7 +604,7 @@ document.addEventListener('auth-state-changed', async (state) => {
   }
   gate.style.display = 'none';
   body.style.display = '';
-  loadCampaigns();
+  loadCampaigns().then(showAdminCampaign);
   allCharacterOptions = await loadCharacterOptions();
   await loadUsers();
   await loadRecipients();

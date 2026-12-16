@@ -167,7 +167,7 @@ async function quirkLoadAll(db, opts) {
   let liveBundleFiles = new Set();
   try {
     if (options.authReady) await options.authReady;
-    const snap = await db.collection('mha-dnd').doc('relationships-bundle').get();
+    const snap = await campaignDoc(db, 'relationships-bundle').get();
     const data = snap.exists ? snap.data() : null;
     if (data && data.characters) {
       for (const [file, c] of Object.entries(data.characters)) {
@@ -179,7 +179,7 @@ async function quirkLoadAll(db, opts) {
   } catch { failed.push('the live Class 1-A bundle'); }
 
   try {
-    const snap = await db.collection('characters').get();
+    const snap = await campaignCollection(db, 'characters').get();
     let n = 0;
     snap.forEach(d => {
       const raw = d.data() || {};

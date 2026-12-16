@@ -40,6 +40,7 @@ const pageHtml = read('heat.html');
 const pageCss = read('css/pages/heat.css');
 
 const D = new Function(dataJs + `
+    ${read('campaign.js')}
   return { HEAT_MIN, HEAT_MAX, HEAT_BANDS, HEAT_TRIGGERS, HEAT_CAPS, BYAKKO_LAW,
            BYAKKO_SEVENTH_SUGGESTION, BYAKKO_RANKS, heatBandFor, heatNextBand,
            heatCapFor, heatClamp, byakkoMember, byakkoAllMembers };`)();
@@ -191,6 +192,7 @@ const D = new Function(dataJs + `
   }
   const store = {};
   const env = new Function('sandbox', `
+    ${read('campaign.js')}
     const { document, localStorage, console } = sandbox;
     ${dataJs}
     ${read('dice.js')}

@@ -19,8 +19,8 @@ let activeTags = new Set();
 
 function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-const FS_CHARACTERS = db.collection('characters');
-const FS_FOLDERS_DOC = db.collection('mha-dnd').doc('character-folders');
+const FS_CHARACTERS = campaignCollection(db, 'characters');
+const FS_FOLDERS_DOC = campaignDoc(db, 'character-folders');
 
 const FOLDER_COLORS = [
   ['#E8A020', 'Gold',   '#F5C842', 'rgba(232,160,32,0.15)'],

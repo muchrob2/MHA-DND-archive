@@ -14,13 +14,13 @@
 // on the Inventory tab without anyone reloading.
 
 const db = firebase.firestore();
-const FS_BUNDLE_DOC = db.collection('mha-dnd').doc('relationships-bundle');
+const FS_BUNDLE_DOC = campaignDoc(db, 'relationships-bundle');
 
 /* Inventories live in their own collection so firestore.rules can refuse a
    write that would make a purse worth more than it already was. The bundle
    is still where sheets live, so both are read: one for who someone is, one
    for what they have. */
-const FS_INVENTORIES = db.collection('inventories');
+const FS_INVENTORIES = campaignCollection(db, 'inventories');
 let INVENTORIES = {};
 
 /* ── The ledger ─────────────────────────────────────────────────────
@@ -45,7 +45,7 @@ let INVENTORIES = {};
      amount  signed; money in `unit`, or a quantity for the rest
      yen     signed yen-equivalent for money entries, 0 for the rest
    ─────────────────────────────────────────────────────────────────── */
-const FS_LEDGER_DOC = db.collection('mha-dnd').doc('ledger');
+const FS_LEDGER_DOC = campaignDoc(db, 'ledger');
 
 // A Firestore document caps at 1MB and entries are ~150 bytes, so this is
 // nowhere near the limit — it exists so a campaign that runs for years

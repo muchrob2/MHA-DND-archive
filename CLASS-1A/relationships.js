@@ -94,7 +94,6 @@ function setSaveStatus(state, text) {
 }
 
 /* ── Firestore storage ────────────────────────────────── */
-const FS_COLLECTION = 'mha-dnd';
 const FS_DOC        = 'relationships-bundle';
 
 let canWrite = false;
@@ -177,7 +176,7 @@ function buildBundle() {
 // Inventories are fetched separately and hung onto the character objects, so
 // the Inventory tab and its totals keep working unchanged. The only thing
 // this page ever writes back is the items array (see saveInventoryItems).
-const FS_INVENTORIES = db.collection('inventories');
+const FS_INVENTORIES = campaignCollection(db, 'inventories');
 
 /* ── The ledger ─────────────────────────────────────────────────────
    This file is the fourth writer of mha-dnd/ledger: the shop records what
@@ -191,7 +190,7 @@ const FS_INVENTORIES = db.collection('inventories');
    stay identical in all the writers; verify-ledger.js fails if they
    drift, and CURRENCY_TO_YEN below is likewise kept in step.
    ─────────────────────────────────────────────────────────────────── */
-const FS_LEDGER_DOC = db.collection('mha-dnd').doc('ledger');
+const FS_LEDGER_DOC = campaignDoc(db, 'ledger');
 const MAX_LEDGER_ENTRIES = 400;
 
 function ledgerEntry(file, kind, label, unit, amount, yenValue) {
@@ -402,7 +401,7 @@ function ensureCharIds(c) {
   if (Array.isArray(pools)) for (const p of pools) if (!p.id) p.id = genId('pool');
 }
 
-const FS_REL_DOC = db.collection(FS_COLLECTION).doc(FS_DOC);
+const FS_REL_DOC = campaignDoc(db, FS_DOC);
 let _lastSyncedRel = null;
 // True only while a manual save triggered by the Save button is actually in
 // flight (not while edits are merely pending).

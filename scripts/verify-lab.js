@@ -86,6 +86,7 @@ const ACCESS = { admin: false, owned: [] };
 const WRITES = [];
 
 const env = new Function('sandbox', `
+    ${read('campaign.js')}
   const { document, localStorage, console } = sandbox;
   ${read('dice.js')}
   ${quirkJs}
@@ -308,7 +309,7 @@ const env = new Function('sandbox', `
     [...pageJs.matchAll(/(\w+(?:\([^)]*\))?)\.set\(/g)].map(m => m[1]).join(', '));
   check('never the character bundle and never an inventory',
     !/relationships-bundle/.test(pageJs.replace(/\/\/[^\n]*/g, ''))
-    && !/collection\('inventories'\)/.test(pageJs)
+    && !/[cC]ollection\((db, )?'inventories'\)/.test(pageJs)
     && !/fsMergeSave/.test(pageJs),
     'the character is the DM\'s, and the purse has a database rule of its own');
 }
@@ -316,9 +317,9 @@ const env = new Function('sandbox', `
 /* ── 5. the quirk database ── */
 {
   check('it knows every place a character can be hiding',
-    ['relationships-bundle', "collection('characters')", 'class1b.json', 'teachers.json',
+    ['relationships-bundle', "campaignCollection(db, 'characters')", 'class1b.json', 'teachers.json',
       'npcs.json', 'villains.json', 'roster.json'].every(s => quirkJs.includes(s)),
-    ['relationships-bundle', "collection('characters')", 'class1b.json', 'teachers.json',
+    ['relationships-bundle', "campaignCollection(db, 'characters')", 'class1b.json', 'teachers.json',
       'npcs.json', 'villains.json', 'roster.json'].filter(s => !quirkJs.includes(s)).join(', '));
   check('and the live ones are read before the bundled files',
     quirkJs.indexOf('relationships-bundle') < quirkJs.indexOf('class1b.json'));
@@ -404,6 +405,7 @@ const env = new Function('sandbox', `
 
   // The repo, for real: every bundled source, read off disk.
   const repoEnv = new Function('sandbox', `
+    ${read('campaign.js')}
     const { fetch, db } = sandbox;
     ${quirkJs}
     return quirkLoadAll;
@@ -942,6 +944,7 @@ const env = new Function('sandbox', `
     /* a record half-written by an older version must not take the tab down */
     {
       const loader = new Function('sandbox', `
+    ${read('campaign.js')}
         ${recordJs}
         return (bad) => recordLoad(
           { collection: () => ({ doc: () => ({ get: () => Promise.resolve({ exists: true, data: () => bad }) }) }) },

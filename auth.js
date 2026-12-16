@@ -401,8 +401,12 @@
         const snap = await db.collection('users').doc(user.uid).get();
         if (snap.exists) {
           role = snap.data().role || null;
-          editableCharacterIds = snap.data().editableCharacterIds || [];
-          editableCharacterFiles = snap.data().editableCharacterFiles || [];
+          /* Which characters are theirs depends on the campaign this tab is
+             in (campaign.js): the first campaign's are the top-level fields,
+             any other's sit under campaigns.{id}. An editor who does not
+             play in this campaign edits nothing in it — the rules refuse
+             the same writes, this just stops the page offering them. */
+          ({ editableCharacterIds, editableCharacterFiles } = campaignAssignments(snap.data()));
         }
       } catch {}
       state = { user, role, editableCharacterIds, editableCharacterFiles };

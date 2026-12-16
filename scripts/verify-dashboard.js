@@ -160,8 +160,8 @@ function boot({ fetchImpl } = {}) {
     env2._els.get('last-session').innerHTML === '');
 
   const src = read('index.js');
-  check('the REST read is world-readable data only — the session log doc',
-    /documents\/mha-dnd\/session-log/.test(src));
+  check('the REST read is world-readable data only — this campaign\'s session log doc',
+    /campaignRestDocUrl\('session-log'\)/.test(src));
   check('and it does not send credentials it has not got',
     !/Authorization/i.test(src));
 }

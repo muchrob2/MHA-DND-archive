@@ -169,6 +169,74 @@ function rememberCampaignId(id) {
   } catch {}
 }
 
+/* A page opened with ?c= keeps it for the rest of the tab, so following an
+   in-page link that does not carry it (Run Sheet → Story, the back arrow)
+   stays in the same campaign. */
+(function keepCampaignFromUrl() {
+  const id = campaignIdFromUrl();
+  if (id) rememberCampaignId(id);
+})();
+
+/* ── Where a campaign's data lives ───────────────────────────────────────
+   Every page reads and writes through these four, never through a path of
+   its own (scripts/verify-campaign-scope.js holds them to it).
+
+     first campaign      mha-dnd/{name}      characters/{id}      inventories/{file}
+     any other           games/{id}/state/{name}
+                                             games/{id}/characters/{id}
+                                             games/{id}/inventories/{file}
+
+   With nothing selected — a bookmark from before campaigns, a page opened
+   in a fresh tab — it is the first campaign, which is what every page did
+   before this file existed. */
+function currentCampaignId() {
+  return readSelectedCampaignId() || LEGACY_CAMPAIGN_ID;
+}
+
+function isLegacyCampaignId(id) {
+  return (id || currentCampaignId()) === LEGACY_CAMPAIGN_ID;
+}
+
+function campaignDoc(db, name) {
+  const id = currentCampaignId();
+  return id === LEGACY_CAMPAIGN_ID
+    ? db.collection('mha-dnd').doc(name)
+    : db.collection('games').doc(id).collection('state').doc(name);
+}
+
+const CAMPAIGN_COLLECTIONS = ['characters', 'inventories'];
+function campaignCollection(db, name) {
+  if (!CAMPAIGN_COLLECTIONS.includes(name)) throw new Error('not a campaign collection: ' + name);
+  const id = currentCampaignId();
+  return id === LEGACY_CAMPAIGN_ID
+    ? db.collection(name)
+    : db.collection('games').doc(id).collection(name);
+}
+
+// The same document over REST, for the pages that load no Firebase SDK.
+const FIRESTORE_REST_ROOT = 'https://firestore.googleapis.com/v1/projects/mha-dnd-archive/databases/(default)/documents/';
+function campaignRestDocUrl(name, id) {
+  const c = id || currentCampaignId();
+  return FIRESTORE_REST_ROOT + (c === LEGACY_CAMPAIGN_ID
+    ? 'mha-dnd/' + name
+    : 'games/' + encodeURIComponent(c) + '/state/' + name);
+}
+
+/* Who may edit what, in this campaign. The first campaign's assignments
+   are the top-level fields every user document already has; a later
+   campaign's sit under campaigns.{id}, and having that key at all is what
+   makes somebody one of its players (firestore.rules reads the same). */
+function campaignAssignments(userData, id) {
+  const c = id || currentCampaignId();
+  const d = userData || {};
+  const src = c === LEGACY_CAMPAIGN_ID ? d : ((d.campaigns || {})[c] || null);
+  return {
+    member: c === LEGACY_CAMPAIGN_ID ? true : !!src,
+    editableCharacterIds: (src && Array.isArray(src.editableCharacterIds)) ? src.editableCharacterIds : [],
+    editableCharacterFiles: (src && Array.isArray(src.editableCharacterFiles)) ? src.editableCharacterFiles : [],
+  };
+}
+
 // A new campaign's id: readable, and safe in a Firestore path and a URL.
 function campaignSlug(name) {
   const base = String(name || 'campaign').toLowerCase()
@@ -182,5 +250,7 @@ if (typeof module !== 'undefined' && module.exports) {
     LEGACY_CAMPAIGN_ID, LEGACY_CAMPAIGN, CAMPAIGN_TOOLS, CAMPAIGN_ICONS,
     CAMPAIGN_ACCENTS, CAMPAIGN_STATUSES, normalizeCampaign, buildCampaignRegistry,
     campaignVisibleTo, campaignToolOn, campaignSlug, campaignIconSvg,
+    currentCampaignId, isLegacyCampaignId, campaignDoc, campaignCollection,
+    campaignRestDocUrl, campaignAssignments, CAMPAIGN_COLLECTIONS,
   };
 }

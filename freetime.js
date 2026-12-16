@@ -33,7 +33,7 @@
 // from the admin page, as they always have.
 
 const db = firebase.firestore();
-const FS_CAMPAIGNS = db.collection('mha-dnd').doc('campaigns');
+const FS_CAMPAIGNS = campaignDoc(db, 'campaigns');
 const LS_FT = 'mha-freetime-v1';
 
 let jobs = [];
@@ -121,7 +121,7 @@ function freetimePayOf(job) {
    ─────────────────────────────────────────────────────────────────── */
 
 function sheetDoc(file) {
-  return db.collection('mha-dnd').doc('freetime-' + String(file || '').replace(/\.json$/, ''));
+  return campaignDoc(db, 'freetime-' + String(file || '').replace(/\.json$/, ''));
 }
 
 function emptySheet() {

@@ -41,6 +41,7 @@ const writes = [];
 const ACCESS = { admin: false, owned: [] };
 
 const env = new Function('sandbox', `
+    ${read('campaign.js')}
   const { document, localStorage, console, confirm } = sandbox;
   ${read('dice.js')}
   ${read('char-data.js')}
@@ -281,7 +282,7 @@ const R = () => els['ft-roll'].innerHTML.replace(/\s+/g, ' ');
 
   /* ── 6. it does not pay anybody ── */
   check('the page never writes an inventory',
-    !/collection\('inventories'\)/.test(pageJs) && !/currency/.test(pageJs),
+    !/[cC]ollection\((db, )?'inventories'\)/.test(pageJs) && !/currency/.test(pageJs),
     'firestore.rules refuses a write that increases a purse, and that is a good rule');
   const rules = read('firestore.rules');
   check('and the rule it would be defeating is still there',

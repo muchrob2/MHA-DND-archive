@@ -161,7 +161,9 @@ for (const page of PLAYER_PAGES) {
 
     const docLeaks = DM_DOCS
       .filter(d => !allowed.includes(d))
-      .filter(d => new RegExp(`doc\\('${d}'\\)|/${d}['"\`]`).test(src));
+      // Every spelling a page can reach a document by: the raw path, the
+      // campaign-scoped helper, and its REST twin (see campaign.js).
+      .filter(d => new RegExp(`[dD]oc\\((db, )?'${d}'\\)|campaignRestDocUrl\\('${d}'|/${d}['"\`]`).test(src));
     check(`${js} reads no DM document it has no business in`,
       docLeaks.length === 0, docLeaks.join(', '));
 

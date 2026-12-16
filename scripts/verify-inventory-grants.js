@@ -32,6 +32,8 @@ function readFile(p) {
   return ObjC.unwrap($.NSString.stringWithContentsOfURLEncodingError(url, $.NSUTF8StringEncoding, null));
 }
 if (!fs) ObjC.import('Foundation');
+// campaign.js first: every page now reaches Firestore through its helpers.
+const campaignSrc = readFile(path ? path.join(__dirname, '..', 'campaign.js') : 'campaign.js');
 
 const repoRoot = path ? path.join(__dirname, '..') : '.';
 const join = (...p) => (path ? path.join(repoRoot, ...p) : p.join('/'));
@@ -162,7 +164,7 @@ shared.adminKeys = {
 };
 `;
 
-eval(adminSrc + '\n;' + adminTests);
+eval(campaignSrc + '\n;' + adminSrc + '\n;' + adminTests);
 
 // Reset the shared DOM stub — the toolkit reaches for different element ids.
 els = {};
@@ -303,7 +305,7 @@ shared.toolkitKeys = {
 };
 `;
 
-eval(toolkitSrc + '\n;' + toolkitTests);
+eval(campaignSrc + '\n;' + toolkitSrc + '\n;' + toolkitTests);
 
 // ── The two files must agree on every key ──────────────────────────────────
 // This is the check that catches a grant writing a counter nothing renders.

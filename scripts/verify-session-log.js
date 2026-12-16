@@ -74,6 +74,7 @@ function boot() {
   };
 
   const factory = new Function('sandbox', `
+    ${read('campaign.js')}
     const { document, window, alert, confirm, console, fetch, firebase,
             fbAuthReady, fsMergeSave, setTimeout } = sandbox;
     ${read('session-log.js')}

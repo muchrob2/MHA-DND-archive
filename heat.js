@@ -32,7 +32,7 @@
 // Anybody may roll the d6, because a die is a die.
 
 const db = firebase.firestore();
-const FS_HEAT_DOC = db.collection('mha-dnd').doc('heat');
+const FS_HEAT_DOC = campaignDoc(db, 'heat');
 const LS_HEAT = 'mha-heat-v1';
 
 // The shape of the document. A fresh table starts at Chapter 6, because that

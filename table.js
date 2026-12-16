@@ -27,7 +27,7 @@
 // have one that worked.
 
 const db = firebase.firestore();
-const FS_ENCOUNTER = db.collection('mha-dnd').doc('encounter-state');
+const FS_ENCOUNTER = campaignDoc(db, 'encounter-state');
 
 let enc = { round: 1, currentIndex: 0, combatants: [], attackLog: [] };
 let loaded = false;

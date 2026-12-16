@@ -238,13 +238,13 @@ function applyCharFilters(fId, countId, noResId) {
 /* ─── Bookmarks ──────────────────────────────────────── */
 const BM_KEY = 'mha-campaign-bookmarks';
 const DEL_KEY = 'mha-deleted-chars';
-const FS_CAMPAIGN_STATE = db.collection('mha-dnd').doc('campaign-state');
+const FS_CAMPAIGN_STATE = campaignDoc(db, 'campaign-state');
 let _bmCache = null;
 let _delCache = null;
 let _campaignStateSaveTimer = null;
 
 /* ─── DM Scripts state ───────────────────────────────── */
-const FS_SCRIPTS_DOC = db.collection('mha-dnd').doc('dm-scripts');
+const FS_SCRIPTS_DOC = campaignDoc(db, 'dm-scripts');
 let scriptsData = null;
 let scriptsManageMode = false;
 

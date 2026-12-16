@@ -18,6 +18,7 @@
 <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script defer src="campaign.js"></script>
 <script defer src="auth.js"></script>
 </head>
 <body>
@@ -46,6 +47,7 @@
     <button type="button" class="add-block-btn" onclick="addCampaign()">New campaign</button>
     <div id="campaign-status" role="status" aria-live="polite"></div>
 
+    <p class="admin-campaign" id="admin-campaign"></p>
     <h2 class="admin-section-title">User roles</h2>
     <div id="table-wrap">
       <table id="users-table">
@@ -120,7 +122,6 @@
   <div id="migrate-status" role="status" aria-live="polite" class="row-saved show"></div>
 </section>
 
-<script defer src="campaign.js"></script>
 <script defer src="admin.js"></script>
 </body>
 </html>

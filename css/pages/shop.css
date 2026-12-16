@@ -3,24 +3,20 @@
 
    Reads as a requisitions catalogue rather than a table of rows:
    a masthead, a purse HUD, a category rail, and a wall of
-   comic-panel item cards.
+   item cards.
 
    Inherits from manga.css: .shop-card is listed there alongside
-   .card-hero/.char-card, so it picks up the notched clip-path,
-   the hard ink drop-shadow, the hover lift and the speed-line
-   sweep from one place. Only its interior is defined here.
+   .char-card, so it picks up the card shadow and hover lift from
+   one place. Only its interior is defined here.
 
    ── MECHANICAL NOTES ────────────────────────────────────────
-   1. Cards are clipped with clip-path, so their offset shadow
-      MUST come from filter: drop-shadow() (manga.css) and never
-      box-shadow — clip-path clips box-shadow away entirely and
-      the card renders flat, with no warning.
+   1. (retired — cards used to be clip-path'd, which forced their
+      shadow through filter: drop-shadow(); they are plain boxes now)
 
-   2. `filter` makes an element a containing block for fixed
-      descendants. #basket-overlay and #basket-tab are siblings of
-      #content, not children, so the card filters cannot trap
-      them. Keep it that way — moving either inside #content would
-      pin it to the grid instead of the viewport.
+   2. #basket-overlay and #basket-tab are siblings of #content, not
+      children. Keep it that way — a transform or filter on a card
+      ancestor would make it the containing block and pin them to
+      the grid instead of the viewport.
 
    3. Colour per category comes from --cat, set by the
       [data-cat] block below and consumed by the price slab, the
@@ -53,18 +49,14 @@
   margin: 6px 0 4px;
   font-family: var(--font-display);
   font-size: clamp(38px, 7vw, 64px);
-  font-weight: 400;
-  line-height: .92;
-  letter-spacing: .01em;
-  text-transform: uppercase;
+  font-weight: var(--fw-display);
+  line-height: 1.1;
+  letter-spacing: -.005em;
   color: var(--text);
-  /* the ink offset that makes Anton read as printed cover type */
-  text-shadow: 3px 3px 0 var(--ink);
 }
 .hero-title em {
   font-style: normal;
   color: var(--accent);
-  -webkit-text-stroke: 1px var(--ink);
 }
 .hero-sub {
   max-width: 62ch;
@@ -138,12 +130,12 @@
 #wallet-total {
   display: block;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: clamp(30px, 5vw, 46px);
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: .01em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  text-shadow: 2px 2px 0 var(--ink);
 }
 #wallet-breakdown {
   display: block;
@@ -222,7 +214,7 @@
   color: var(--ink);
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: var(--shadow-hard);
 }
 .cat-chip.active .cat-n { opacity: .65; }
 
@@ -247,26 +239,26 @@
   padding: 64px 12px;
   text-align: center;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--text-dim);
 }
 
 /* Per-category accent. Warm = offense, cool = utility and paperwork. */
-.shop-card[data-cat="firearms"]      { --cat: var(--hero-crimson); }
-.shop-card[data-cat="melee"]         { --cat: var(--hero-amber); }
-.shop-card[data-cat="explosives"]    { --cat: var(--hero-gold); }
-.shop-card[data-cat="parts"]         { --cat: var(--hero-teal); }
-.shop-card[data-cat="suits-pro"]     { --cat: var(--hero-purple); }
-.shop-card[data-cat="suits-student"] { --cat: var(--hero-blue); }
-.shop-card[data-cat="gear"]          { --cat: var(--hero-teal); }
-.shop-card[data-cat="provisions"]    { --cat: var(--hero-green); }
-.shop-card[data-cat="licenses"]      { --cat: var(--hero-blue); }
-.shop-card[data-cat="medical"]       { --cat: var(--hero-green); }
-.shop-card[data-cat="training"]      { --cat: var(--hero-purple); }
-.shop-card[data-cat="media"]         { --cat: var(--hero-gold); }
-.shop-card[data-cat="underworld"]    { --cat: var(--hero-crimson); }
+.shop-card[data-cat="firearms"]      { --cat: var(--c-red); }
+.shop-card[data-cat="melee"]         { --cat: var(--c-amber); }
+.shop-card[data-cat="explosives"]    { --cat: var(--c-indigo); }
+.shop-card[data-cat="parts"]         { --cat: var(--c-teal); }
+.shop-card[data-cat="suits-pro"]     { --cat: var(--c-purple); }
+.shop-card[data-cat="suits-student"] { --cat: var(--c-blue); }
+.shop-card[data-cat="gear"]          { --cat: var(--c-teal); }
+.shop-card[data-cat="provisions"]    { --cat: var(--c-green); }
+.shop-card[data-cat="licenses"]      { --cat: var(--c-blue); }
+.shop-card[data-cat="medical"]       { --cat: var(--c-green); }
+.shop-card[data-cat="training"]      { --cat: var(--c-purple); }
+.shop-card[data-cat="media"]         { --cat: var(--c-indigo); }
+.shop-card[data-cat="underworld"]    { --cat: var(--c-red); }
 
 .shop-card {
   --cat: var(--accent);
@@ -306,13 +298,12 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 400;
+  font-weight: var(--fw-display);
   line-height: 1.12;
-  letter-spacing: .012em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--text);
 }
-/* the price tag: a skewed slab, category-coloured */
+/* the price tag, category-coloured */
 .shop-price {
   flex-shrink: 0;
   padding: 4px 9px;
@@ -323,10 +314,8 @@
   white-space: nowrap;
   color: var(--ink);
   background: var(--cat);
-  transform: skewX(-11deg);
-  box-shadow: 2px 2px 0 var(--ink);
+  border-radius: var(--radius-sm);
 }
-.shop-price > span { display: inline-block; transform: skewX(11deg); }
 /* free student kit reads as issued, not as costing nothing */
 .shop-card.is-free .shop-price {
   color: var(--text-muted);
@@ -385,25 +374,26 @@
 .shop-buy {
   padding: 7px 18px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--ink);
   background: var(--cat);
-  border: 1px solid var(--ink);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: var(--shadow-hard);
   transition: transform var(--dur-fast) var(--ease-out),
               box-shadow var(--dur-fast) var(--ease-out),
               filter var(--dur-fast);
 }
 .shop-buy:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hard);
   filter: brightness(1.12);
 }
-.shop-buy:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--ink); }
+.shop-buy:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: none; }
 .shop-buy:disabled {
   color: var(--text-dim);
   background: var(--surface2);
@@ -445,9 +435,9 @@
 .receipt-title {
   margin-bottom: 10px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
   color: var(--teal-text);
 }
 #receipt-log { margin: 0; padding-left: 18px; }
@@ -478,19 +468,19 @@
   gap: 11px;
   padding: 12px 18px;
   font-family: var(--font-display);
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  font-weight: var(--fw-display);
+  letter-spacing: -.005em;
   color: var(--ink);
   background: var(--accent);
-  border: 2px solid var(--ink);
+  border: 2px solid transparent;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: var(--shadow-hard);
   transition: transform var(--dur-fast) var(--ease-out),
               box-shadow var(--dur-fast) var(--ease-out);
 }
-#basket-tab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-#basket-tab:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+#basket-tab:hover { transform: translateY(-2px); box-shadow: var(--shadow-hard-lift); }
+#basket-tab:active { transform: translate(1px, 1px); box-shadow: var(--shadow-hard); }
 #basket-tab.bump { animation: basket-bump 340ms var(--ease-impact); }
 /* an empty basket stays reachable but stops shouting */
 #basket-tab.empty { color: var(--text-muted); background: var(--surface2); border-color: var(--border-strong); }
@@ -552,11 +542,9 @@
   padding-right: 26px;
   font-family: var(--font-display);
   font-size: var(--fs-2xl);
-  font-weight: 400;
-  letter-spacing: .015em;
-  text-transform: uppercase;
+  font-weight: var(--fw-display);
+  letter-spacing: -.005em;
   color: var(--text);
-  text-shadow: 2px 2px 0 var(--ink);
 }
 #basket-close {
   position: absolute;
@@ -588,19 +576,19 @@
   border-left: 3px solid var(--cat, var(--accent));
   border-radius: var(--radius-sm);
 }
-.basket-line[data-cat="firearms"]      { --cat: var(--hero-crimson); }
-.basket-line[data-cat="melee"]         { --cat: var(--hero-amber); }
-.basket-line[data-cat="explosives"]    { --cat: var(--hero-gold); }
-.basket-line[data-cat="parts"]         { --cat: var(--hero-teal); }
-.basket-line[data-cat="suits-pro"]     { --cat: var(--hero-purple); }
-.basket-line[data-cat="suits-student"] { --cat: var(--hero-blue); }
-.basket-line[data-cat="gear"]          { --cat: var(--hero-teal); }
-.basket-line[data-cat="provisions"]    { --cat: var(--hero-green); }
-.basket-line[data-cat="licenses"]      { --cat: var(--hero-blue); }
-.basket-line[data-cat="medical"]       { --cat: var(--hero-green); }
-.basket-line[data-cat="training"]      { --cat: var(--hero-purple); }
-.basket-line[data-cat="media"]         { --cat: var(--hero-gold); }
-.basket-line[data-cat="underworld"]    { --cat: var(--hero-crimson); }
+.basket-line[data-cat="firearms"]      { --cat: var(--c-red); }
+.basket-line[data-cat="melee"]         { --cat: var(--c-amber); }
+.basket-line[data-cat="explosives"]    { --cat: var(--c-indigo); }
+.basket-line[data-cat="parts"]         { --cat: var(--c-teal); }
+.basket-line[data-cat="suits-pro"]     { --cat: var(--c-purple); }
+.basket-line[data-cat="suits-student"] { --cat: var(--c-blue); }
+.basket-line[data-cat="gear"]          { --cat: var(--c-teal); }
+.basket-line[data-cat="provisions"]    { --cat: var(--c-green); }
+.basket-line[data-cat="licenses"]      { --cat: var(--c-blue); }
+.basket-line[data-cat="medical"]       { --cat: var(--c-green); }
+.basket-line[data-cat="training"]      { --cat: var(--c-purple); }
+.basket-line[data-cat="media"]         { --cat: var(--c-indigo); }
+.basket-line[data-cat="underworld"]    { --cat: var(--c-red); }
 
 .basket-line-main {
   display: flex;
@@ -781,6 +769,7 @@
   flex: 1;
   padding: 11px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -798,14 +787,14 @@
   color: var(--ink);
   background: var(--teal);
   border-color: var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: var(--shadow-hard);
 }
 .buy-actions button.primary:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hard);
   filter: brightness(1.1);
 }
-.buy-actions button.primary:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--ink); }
+.buy-actions button.primary:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: none; }
 .buy-actions button:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
 
 /* ════════════════════════════════════════════════════════════

@@ -5,9 +5,8 @@
 // 3.49:1 on --bg. WCAG AA wants 4.5:1 for text that size, and --text-dim is
 // the tier the site uses for its SMALLEST type — .tile-more at 11px,
 // .section-h3 and .glance-label at 10px, every .chip, every .edit-hint,
-// around 290 uses. The same token was below AA on the parchment surface in
-// both light and dark. Nothing flags that: it looks like a design choice
-// until you measure it.
+// around 290 uses. Nothing flags that: it looks like a design choice until
+// you measure it.
 //
 // The palette is one file and the token names are a documented contract, so
 // a ratio is cheap to check and a regression here is otherwise invisible.
@@ -52,13 +51,13 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/* ── Read the three palettes out of tokens.css ──────────────────────── */
+/* ── Read the palette out of tokens.css ─────────────────────────────── */
 
-// :root is the dark tool surface, .theme-doc the parchment reader, and the
-// prefers-color-scheme block inside it the parchment in dark mode. Each is
-// read as a flat map of the literal hexes it declares; tokens defined as
-// var() aliases are skipped, since an alias cannot have a contrast problem
-// its source does not already have.
+// Every page renders from :root — there used to be a second, parchment
+// theme for the campaign pages, and it was folded in. The block is read as
+// a flat map of the literal hexes it declares; tokens defined as var()
+// aliases are skipped, since an alias cannot have a contrast problem its
+// source does not already have.
 function paletteFrom(block) {
   const out = {};
   for (const m of block.matchAll(/(--[\w-]+)\s*:\s*(#[0-9A-Fa-f]{3,8})\s*;/g)) {
@@ -82,48 +81,28 @@ function blockOf(startRe, label) {
 }
 
 const dark = paletteFrom(blockOf(/^:root\s*\{/m, ':root'));
-const docLight = { ...dark, ...paletteFrom(blockOf(/^\.theme-doc\s*\{/m, '.theme-doc')) };
-const docDark = {
-  ...docLight,
-  ...paletteFrom(blockOf(/@media \(prefers-color-scheme: dark\)/, 'parchment dark')),
-};
 
-check('the three palettes were read out of tokens.css',
-  !!dark['--bg'] && !!docLight['--bg'] && !!docDark['--bg'],
-  `dark=${Object.keys(dark).length} doc=${Object.keys(docLight).length} docDark=${Object.keys(docDark).length} tokens`);
+check('the palette was read out of tokens.css', !!dark['--bg'],
+  `${Object.keys(dark).length} tokens`);
+
+// A second token scope would bring a second theme back without these
+// checks ever seeing it.
+check('tokens.css declares one palette, on :root, and no theme overrides',
+  !/^\.theme-doc\s*\{/m.test(src) && !/prefers-color-scheme/.test(src),
+  'every page is meant to share the :root surface');
 
 /* ── The pairs the site actually renders ────────────────────────────────
-   [foreground, background, where, px, bold, themes?]
+   [foreground, background, where, px, bold]
 
    Only combinations really on screen. A pair invented for tidiness either
-   fails for no reason or passes and proves nothing — two were cut during
-   the first run of this file for exactly that:
-
-     --text-dim on --surface3   .icon-btn:hover switches to --text, so that
-                                pair is never painted.
-     --accent on --bg           on parchment. .header-label lives only in
-                                index.html and .section-label only in
-                                manga.css, and neither file is loaded by
-                                campaigns.html or campaign-overview.html —
-                                the 37 "section-label" hits in
-                                campaign-overview.js are all
-                                person-section-label, a different class. So
-                                it is a dark-theme pair, and the parchment
-                                accent's 3.22:1 is not a text failure.
-                                Where that accent IS used on parchment is
-                                .section-icon and .bm-item-icon, graphics
-                                beside a text label that already says the
-                                same word: WCAG 1.4.11 asks 3:1 for those,
-                                which 3.22 clears.
-
-   `themes` defaults to every theme. Narrow it only with a reason, as above. */
-const ALL = ['dark', 'parchment', 'parchment dark'];
-const DARK_ONLY = ['dark'];   // the dashboard — index.html is never .theme-doc
+   fails for no reason or passes and proves nothing — --text-dim on
+   --surface3 was cut for exactly that: .icon-btn:hover switches to --text,
+   so that pair is never painted. */
 
 const PAIRS = [
   ['--text',         '--bg',       'body copy',                             14, false],
   ['--text',         '--surface',  'panel copy',                            14, false],
-  ['--text',         '--surface2', '.tile-name',                            17, true,  DARK_ONLY],
+  ['--text',         '--surface2', '.tile-name',                            17, true],
   ['--text-muted',   '--bg',       '.page-sub',                             13, false],
   ['--text-muted',   '--surface',  '.section-note, .panel-note',            11, false],
   ['--text-muted',   '--surface2', '.tile-blurb, .chip label',              11, false],
@@ -138,17 +117,16 @@ const PAIRS = [
   ['--teal-text',    '--surface2', '.nav-btn.save-btn',                     11, true],
   ['--primary-text', '--surface2', '.glance .mood-live, .badge.student-1b', 17, true],
   ['--purple-text',  '--surface2', '.badge.teacher',                        11, true],
-  ['--accent',       '--bg',       '.header-label, .section-label',         11, true,  DARK_ONLY],
+  ['--accent',       '--bg',       '.header-label, .section-label',         11, true],
 ];
 
 // AA: 3.0 for large text (>=18.66px bold, or >=24px), 4.5 otherwise.
 const required = (px, bold) => ((bold && px >= 18.66) || px >= 24 ? 3.0 : 4.5);
 
-for (const [name, palette] of [['dark', dark], ['parchment', docLight], ['parchment dark', docDark]]) {
+for (const [name, palette] of [['site', dark]]) {
   const bad = [];
   let checked = 0;
-  for (const [fg, bg, where, px, bold, themes] of PAIRS) {
-    if (!(themes || ALL).includes(name)) continue;
+  for (const [fg, bg, where, px, bold] of PAIRS) {
     if (!palette[fg] || !palette[bg]) continue;   // alias-only in this theme
     checked++;
     const r = contrast(palette[fg], palette[bg]);
@@ -166,7 +144,7 @@ for (const [name, palette] of [['dark', dark], ['parchment', docLight], ['parchm
 
 // Fixing contrast by collapsing --text-dim into --text-muted would pass the
 // checks above and destroy the hierarchy the design depends on.
-for (const [name, palette] of [['dark', dark], ['parchment', docLight], ['parchment dark', docDark]]) {
+for (const [name, palette] of [['site', dark]]) {
   const surface = palette['--surface2'];
   const [t, m, d] = ['--text', '--text-muted', '--text-dim'].map(k => contrast(palette[k], surface));
   check(`${name}: text / muted / dim are three distinct tiers`,

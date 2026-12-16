@@ -21,7 +21,7 @@ body {
 .badge {
   margin-bottom: 14px;
   padding: 4px 12px;
-  border-radius: 0;
+  border-radius: 999px;
   border: none;
   font-size: var(--fs-2xs);
   font-weight: 700;
@@ -29,13 +29,11 @@ body {
   text-transform: uppercase;
   color: var(--ink);
   background: var(--accent);
-  transform: skewX(-10deg);
 }
 
 h1 {
   margin-bottom: 10px;
   font-size: clamp(var(--fs-2xl), 7vw, var(--fs-4xl));
-  text-shadow: 3px 3px 0 var(--ink);
 }
 
 p {
@@ -52,13 +50,13 @@ a.home-btn {
   color: var(--ink);
   background: var(--accent);
   border: 1px solid var(--accent);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-  filter: drop-shadow(var(--shadow-hard));
-  transition: filter var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hard);
+  transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
 }
 a.home-btn:hover {
-  transform: translate(-2px, -2px);
-  filter: drop-shadow(var(--shadow-hard-lift));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hard-lift);
   background: var(--accent-text);
   border-color: var(--accent-text);
 }

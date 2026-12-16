@@ -3,7 +3,7 @@
    with inline edit forms.
 
    Nav, buttons, form fields, toast and the empty state come from
-   components.css. .session-card picks up the notch, hard shadow
+   components.css. .session-card picks up the card shadow
    and panel surface from components.css + manga.css.
 
    session-log.js injects: .session-card, .session-card-head,
@@ -56,24 +56,24 @@
   gap: 10px;
   margin-bottom: 12px;
 }
-/* the issue-number flash on a comic cover */
 .session-number {
   padding: 3px 10px;
+  border-radius: 999px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-sm);
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ink);
   background: var(--accent);
-  transform: skewX(-10deg);
 }
 .session-title {
   flex: 1;
   min-width: 120px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xl);
-  letter-spacing: .01em;
-  text-transform: uppercase;
+  letter-spacing: -.005em;
 }
 .session-date { font-size: var(--fs-xs); color: var(--text-dim); }
 
@@ -166,6 +166,7 @@
 .attendance-label {
   margin-right: 4px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -227,6 +228,7 @@
   display: block;
   margin-bottom: 3px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-xs);
   letter-spacing: .08em;
   text-transform: uppercase;

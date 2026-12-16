@@ -1,92 +1,12 @@
 /* ============================================================
-   theme-doc.css — chrome for the two "document" pages,
+   theme-doc.css — nav furniture for the two long-form pages,
    campaigns.html and campaign-overview.html.
 
-   These are the long-form reading pages, and they stay a
-   deliberately separate reading surface from the dark tool
-   pages: prose is easier to read on light, and a campaign
-   should look like a printed adventure module rather than a
-   dashboard. The token scope lives in css/tokens.css under
-   .theme-doc, which both pages carry on <body>.
-
-   What is shared here is the navy chrome. The parchment module
-   component itself is in css/pages/campaigns.css, since only
-   campaigns.html renders one.
-
-   This file previously held only what was verified byte-for-byte
-   identical between the two pages. Now that both consume the
-   shared component set, it holds the navy nav overrides that
-   components.css cannot express generically.
+   These pages used to be a separate parchment theme with a navy
+   nav and serif headings. They now share the site's one surface
+   (css/tokens.css) and the standard nav in components.css; all
+   that is left here is the two nav bars only they render.
    ============================================================ */
-
-/* ── Aged paper ground ───────────────────────────────────────
-   Two very low-contrast tints plus a fine fibre texture, so the
-   page reads as stock rather than flat #fff. Fixed attachment
-   keeps it from swimming while scrolling long chapters.
-   ─────────────────────────────────────────────────────────── */
-body.theme-doc {
-  font-family: var(--font-ui);
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse at 12% 8%,  rgba(168,118,26,.055), transparent 55%),
-    radial-gradient(ellipse at 88% 92%, rgba(122,32,32,.045), transparent 55%);
-  background-attachment: fixed;
-}
-
-/* ════════════════════════════════════════════════════════════
-   NAVY NAV — overrides the dark-surface nav in components.css
-   ════════════════════════════════════════════════════════════ */
-
-.theme-doc #topnav {
-  background: var(--primary);
-  border-bottom: none;
-  box-shadow: 0 2px 10px rgba(29,52,97,.32);
-}
-/* the hub's gold underline would fight the navy bar */
-.theme-doc #topnav::after {
-  background: linear-gradient(90deg, var(--gold) 0%, rgba(184,134,11,.35) 42%, transparent 100%);
-  height: 2px;
-}
-
-.theme-doc #back-btn {
-  color: rgba(255,255,255,.68);
-  border-right: 1px solid rgba(255,255,255,.14);
-}
-.theme-doc #back-btn:hover { color: #fff; background: rgba(255,255,255,.09); }
-
-.theme-doc .nav-title { color: #fff; }
-
-.theme-doc .nav-btn {
-  color: rgba(255,255,255,.78);
-  background: rgba(255,255,255,.09);
-  border-color: rgba(255,255,255,.22);
-}
-.theme-doc .nav-btn:hover  { color: #fff; background: rgba(255,255,255,.17); }
-.theme-doc .nav-btn.active { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-.theme-doc .nav-btn.save-btn {
-  color: #fff;
-  background: rgba(29,158,117,.34);
-  border-color: rgba(29,158,117,.55);
-}
-
-.theme-doc .nav-saved     { color: #fff; }
-.theme-doc .nav-saved.err { color: #FFC4C4; }
-
-/* The auth widget sits inside the navy bar rather than on the page
-   surface, so it needs the same translucent-white treatment. This
-   replaces the identical !important block that campaigns.html and
-   campaign-overview.html each used to carry inline. */
-.theme-doc #topnav #auth-status,
-.theme-doc #topnav #auth-signin-btn,
-.theme-doc #topnav #auth-signout-btn,
-.theme-doc #topnav #auth-admin-link {
-  color: rgba(255,255,255,.78);
-  background: rgba(255,255,255,.09);
-  border-color: rgba(255,255,255,.22);
-}
-.theme-doc #topnav #auth-signin-btn:hover,
-.theme-doc #topnav #auth-signout-btn:hover,
-.theme-doc #topnav #auth-admin-link:hover { color: #fff; background: rgba(255,255,255,.17); }
 
 /* ── breadcrumb bar (campaigns.html) ── */
 .crumb-bar {
@@ -99,14 +19,17 @@ body.theme-doc {
   white-space: nowrap;
 }
 .crumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: rgba(255,255,255,.85);
+  color: var(--text);
   text-decoration: none;
 }
-.crumb-link:hover { color: #fff; }
-.crumb-sep { margin: 0 2px; color: rgba(255,255,255,.4); }
-#crumb-campaign { font-size: var(--fs-sm); color: rgba(255,255,255,.6); }
+.crumb-link:hover { color: var(--accent-text); }
+.crumb-sep { margin: 0 2px; color: var(--text-dim); }
+#crumb-campaign { font-size: var(--fs-sm); color: var(--text-muted); }
 
 /* ── anchor bar (campaign-overview.html) ── */
 .anchor-bar {
@@ -126,53 +49,19 @@ body.theme-doc {
   white-space: nowrap;
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: rgba(255,255,255,.62);
+  color: var(--text-muted);
   text-decoration: none;
   border-bottom: 2px solid transparent;
   transition: color var(--dur-fast), background var(--dur-fast);
 }
-.anchor-btn .anchor-icon { opacity: .85; }   /* an SVG now — sized in pages/campaign-overview.css */
-.anchor-btn:hover  { color: rgba(255,255,255,.95); background: rgba(255,255,255,.07); }
-.anchor-btn.active { color: #fff; background: rgba(255,255,255,.11); border-bottom-color: var(--gold); }
-
-/* ════════════════════════════════════════════════════════════
-   SHARED PROSE PRIMITIVES
-   ════════════════════════════════════════════════════════════ */
-
-/* Headings on the document pages use the book serif, not the
-   manga display face — these pages do not load manga.css. */
-.theme-doc h1,
-.theme-doc h2,
-.theme-doc h3,
-.theme-doc h4 {
-  font-family: var(--font-book);
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  line-height: 1.2;
-}
-
-/* components.css uppercases the chip family, which reads well on the
-   tool pages but fights the book voice here — a quirk tagged
-   "Emitter" should not shout. Labels and kickers keep their caps;
-   only the content-bearing pills revert. */
-.theme-doc .chip,
-.theme-doc .tag,
-.theme-doc .tag-chip,
-.theme-doc .module-chip,
-.theme-doc .filter-pill,
-.theme-doc .tier-badge {
-  text-transform: none;
-  letter-spacing: 0;
-}
+.anchor-btn .anchor-icon { opacity: .85; }   /* an SVG — sized in pages/campaign-overview.css */
+.anchor-btn:hover  { color: var(--text); background: var(--surface2); }
+.anchor-btn.active { color: var(--text); background: var(--surface2); border-bottom-color: var(--accent); }
 
 /* decorative rule, used between major sections */
 .doc-rule {
   height: 0;
   margin: 26px 0;
   border: none;
-  border-top: 3px double var(--accent);
-  opacity: .55;
+  border-top: 1px solid var(--border-strong);
 }
-
-.theme-doc :focus-visible { outline-color: var(--primary); }

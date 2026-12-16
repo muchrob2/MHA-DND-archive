@@ -161,15 +161,11 @@ check('no page loads a Firebase SDK it never calls',
 /* ── 5. Preloads match what the page is actually set in ────────────── */
 
 // A preload that nothing uses is a wasted round trip and a console warning;
-// a missing one is a flash of fallback type. The two parchment pages
-// deliberately preload EB Garamond rather than Anton, because the module
-// reader is set in the serif and Anton appears only in its nav title — so
-// the rule is "preload what you use", not a fixed list.
+// a missing one is a flash of fallback type. The rule is "preload what you
+// use", not a fixed list. Every page is set in Inter now — headings
+// included — so the old condensed display face and the book serif are gone.
 const TOKEN_FOR = {
-  'anton-400.woff2':             '--font-display',
   'inter-var.woff2':             '--font-ui',
-  'eb-garamond-var.woff2':       '--font-book',
-  'eb-garamond-italic-var.woff2':'--font-book',
   'jetbrains-mono-var.woff2':    '--font-mono',
 };
 
@@ -197,7 +193,7 @@ for (const page of pages) {
       fontProblems.push(`${page} preloads ${file} but no stylesheet it links uses ${token}`);
     }
   }
-  // Inter is the body face on every surface, parchment included.
+  // Inter is the face of every page.
   if (!preloaded.includes('inter-var.woff2')) {
     fontProblems.push(`${page} does not preload inter-var.woff2, which its body text is set in`);
   }

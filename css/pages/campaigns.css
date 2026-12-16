@@ -91,68 +91,35 @@ body.reading #main { max-width: 1240px; }
 .row-2 > div { flex: 1; }
 
 /* ════════════════════════════════════════════════════════════
-   THE MODULE — a printed adventure book.
+   THE MODULE — the campaign reader, laid out like an adventure
+   module (chapters, read-aloud boxes, DM notes) but on the same
+   surface as every other page.
 
-   Deliberately pins its own parchment palette rather than
-   inheriting the page tokens, so it reads as paper whether the
-   surrounding chrome is light or dark. This is the one surface
-   in the project that ignores the theme on purpose.
+   The --mod-* names are kept because the rules below and the
+   callouts read them; they now point at the shared tokens rather
+   than a pinned paper palette.
    ════════════════════════════════════════════════════════════ */
 
 .module {
-  --mod-bg:        #F3EAD8;
-  --mod-bg2:       #EADEC4;
-  --mod-bg3:       #DFD0AC;
-  --mod-border:    rgba(92,42,20,.26);
-  --mod-ink:       #2A2014;
-  --mod-ink-muted: #5A5140;
-  --mod-heading:   #7A2020;
-  --mod-rule:      #A9812F;
-
-  /* pin the shared tokens so forms and buttons rendered inside
-     the module stay legible on parchment even in dark chrome */
-  --surface:  var(--mod-bg2);
-  --surface2: var(--mod-bg3);
-  --border:        var(--mod-border);
-  --border-strong: var(--mod-border);
-  --text:       var(--mod-ink);
-  --text-muted: var(--mod-ink-muted);
-  --text-dim:   var(--mod-ink-muted);
-  --primary-light: #E6ECF5;  --primary-text: #1D3461;
-  --gold-light:    #FEF6DB;  --gold-text:    #7A5A05;
-  --hero-red-light: #FAEAEA; --hero-red-text: #8B1220;
-  --teal-light:    #DDF0E9;  --teal-text:    #0A4A3D;
+  --mod-bg:        var(--surface);
+  --mod-bg2:       var(--surface2);
+  --mod-bg3:       var(--surface3);
+  --mod-border:    var(--border);
+  --mod-ink:       var(--text);
+  --mod-ink-muted: var(--text-muted);
+  --mod-heading:   var(--accent-text);
+  --mod-rule:      var(--border-strong);
 
   position: relative;
   padding: 34px 38px 48px;
   color: var(--mod-ink);
-  background-color: var(--mod-bg);
-  /* foxing and fibre — a few soft stains plus a fine weave */
-  background-image:
-    radial-gradient(ellipse at 8% 6%,   rgba(122,32,32,.05), transparent 42%),
-    radial-gradient(ellipse at 92% 12%, rgba(169,129,47,.07), transparent 46%),
-    radial-gradient(ellipse at 78% 94%, rgba(92,42,20,.05), transparent 44%),
-    repeating-linear-gradient(90deg, rgba(92,42,20,.016) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg,  rgba(92,42,20,.016) 0 1px, transparent 1px 3px);
+  background: var(--mod-bg);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 3px 26px rgba(0,0,0,.18);
-  font-family: var(--font-book);
-  font-size: 16px;
+  box-shadow: var(--shadow-hard);
+  font-size: 15px;
   line-height: 1.7;
 }
-/* torn-edge shadow along the spine */
-.module::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 22px;
-  pointer-events: none;
-  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-  background: linear-gradient(90deg, rgba(92,42,20,.10), transparent);
-}
-
-.module h1, .module h2, .module h3,
-.module .section-heading-text { font-family: var(--font-book); }
 
 /* UI chrome inside the book stays in the UI face */
 .module-back, .module-chips, .module-toc-title, .chapter-kicker,
@@ -174,7 +141,7 @@ body.reading #main { max-width: 1240px; }
 .module-banner {
   padding-bottom: 20px;
   margin-bottom: 22px;
-  border-bottom: 3px double var(--mod-rule);
+  border-bottom: 1px solid var(--mod-rule);
 }
 .module-icon  { font-size: 36px; }
 .module-title {
@@ -192,7 +159,7 @@ body.reading #main { max-width: 1240px; }
   font-size: var(--fs-2xs);
   font-weight: 700;
   color: var(--mod-heading);
-  background: rgba(122,32,32,.08);
+  background: var(--accent-light);
   border: 1px solid var(--mod-border);
 }
 .module-tone { font-size: 16px; line-height: 1.78; }
@@ -415,13 +382,12 @@ body.reading #main { max-width: 1240px; }
   line-height: .78;
   font-weight: 700;
   color: var(--mod-heading);
-  text-shadow: 1px 1px 0 rgba(169,129,47,.4);
 }
 
 .chapter-block {
   margin-top: 42px;
   padding-top: 24px;
-  border-top: 4px double var(--mod-rule);
+  border-top: 1px solid var(--mod-rule);
   scroll-margin-top: calc(var(--nav-h) + 16px);
 }
 .chapter-block:first-of-type { margin-top: 30px; }
@@ -475,7 +441,7 @@ body.reading #main { max-width: 1240px; }
   position: relative;
   padding: 10px 0 10px 13px;
   margin: 10px 0;
-  border-left: 2px solid rgba(122,32,32,.3);
+  border-left: 2px solid var(--border-strong);
 }
 .ra-cue + .ra-cue { margin-top: 14px; }
 .ra-cue-label {
@@ -519,7 +485,7 @@ body.reading #main { max-width: 1240px; }
   padding: 9px 12px;
   border-top: 0 !important;
   border-radius: var(--radius);
-  background: rgba(169,129,47,.14);
+  background: var(--accent-light);
 }
 .ra-ask .ra-beat-label { color: var(--gold-text); }
 .ra-ask .ra-beat-text { font-style: normal; font-weight: 600; }
@@ -528,16 +494,16 @@ body.reading #main { max-width: 1240px; }
   .ra-beat { grid-template-columns: 1fr; gap: 1px; }
   .ra-beat-label { text-align: left; padding-top: 0; }
 }
-.callout-dm        { background: rgba(184,134,11,.10); border-left: 3px solid var(--gold); }
+.callout-dm        { background: var(--accent-light); border-left: 3px solid var(--gold); }
 .callout-dm .callout-label { color: var(--gold-text); }
-.callout-aside     { background: rgba(122,32,32,.08); border-left: 3px solid var(--mod-heading); }
+.callout-aside     { background: var(--red-light); border-left: 3px solid var(--mod-heading); }
 .callout-aside .callout-label { color: var(--mod-heading); }
 .callout-developments { background: var(--mod-bg3); border-left: 3px solid var(--mod-ink-muted); }
 .callout-developments .callout-label { color: var(--mod-ink-muted); }
-.callout-treasure  { background: rgba(29,158,117,.10); border-left: 3px solid var(--teal); }
+.callout-treasure  { background: var(--teal-light); border-left: 3px solid var(--teal); }
 .callout-treasure .callout-label { color: var(--teal-text); }
 .callout-closing   { margin-top: 24px; background: var(--mod-bg2); border: 1px solid var(--mod-border); border-left: 4px solid var(--mod-heading); }
-.callout-milestone { margin-top: 16px; text-align: center; background: rgba(184,134,11,.14); border: 1px solid var(--gold); }
+.callout-milestone { margin-top: 16px; text-align: center; background: var(--accent-light); border: 1px solid var(--gold); }
 .callout-milestone .callout-label { justify-content: center; color: var(--gold-text); }
 .callout-milestone p { margin-bottom: 0; font-weight: 700; }
 
@@ -548,7 +514,7 @@ body.reading #main { max-width: 1240px; }
 .quest-block {
   margin-top: 26px;
   padding: 16px 18px 18px;
-  background: rgba(169,129,47,.07);
+  background: var(--surface2);
   border: 1px solid var(--mod-border);
   border-left: 4px solid var(--mod-rule);
   border-radius: 0 var(--radius) var(--radius) 0;
@@ -608,7 +574,7 @@ body.reading #main { max-width: 1240px; }
   line-height: 1.6;
   color: var(--mod-ink);
   background: var(--mod-bg3);
-  border-left: 2px solid rgba(122,32,32,.3);
+  border-left: 2px solid var(--border-strong);
   border-radius: 0 6px 6px 0;
 }
 .quest-body { margin-top: 6px; }
@@ -670,10 +636,10 @@ body.reading #main { max-width: 1240px; }
   border-radius: 20px;
   font-size: var(--fs-xs);
   color: var(--mod-heading);
-  background: rgba(122,32,32,.08);
+  background: var(--surface2);
   border: 1px dashed var(--mod-border);
 }
-.add-block-btn:hover { background: rgba(122,32,32,.15); border-color: var(--mod-border); }
+.add-block-btn:hover { background: var(--surface3); border-color: var(--mod-border); }
 
 .module .form-card { background: var(--mod-bg2); border-color: var(--mod-border); }
 
@@ -713,7 +679,7 @@ body.reading #main { max-width: 1240px; }
   border-radius: var(--radius);
   outline: none;
 }
-#camp-search:focus { border-color: var(--accent, var(--primary, #E8A020)); }
+#camp-search:focus { border-color: var(--accent); }
 #camp-search-count {
   flex-shrink: 0;
   font-size: var(--fs-2xs);
@@ -742,10 +708,11 @@ body.reading #main { max-width: 1240px; }
   border-left: 3px solid var(--border-strong);
   border-radius: var(--radius);
 }
-.search-hit:hover { border-left-color: var(--accent, #E8A020); background: var(--surface2); }
+.search-hit:hover { border-left-color: var(--accent); background: var(--surface2); }
 .search-hit-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 3px; }
 .search-hit-where {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-2xs);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -755,8 +722,8 @@ body.reading #main { max-width: 1240px; }
 .search-hit-snippet { font-size: var(--fs-xs); line-height: 1.55; color: var(--text-muted); }
 .search-hit-snippet mark {
   padding: 0 2px;
-  color: var(--accent-text, #F2D08A);
-  background: rgba(232,160,32,0.22);
+  color: var(--accent-text);
+  background: var(--accent-light);
   border-radius: 2px;
 }
 .search-none {
@@ -790,7 +757,7 @@ body.reading #main { max-width: 1240px; }
   border-radius: var(--radius);
   outline: none;
 }
-#lib-search:focus { border-color: var(--accent, var(--primary, #E8A020)); }
+#lib-search:focus { border-color: var(--accent); }
 #lib-search-count {
   flex-shrink: 0;
   font-size: var(--fs-2xs);
@@ -801,7 +768,7 @@ body.reading #main { max-width: 1240px; }
 .search-hit-campaign {
   font-size: var(--fs-2xs);
   font-weight: 700;
-  color: var(--accent-text, #F2D08A);
+  color: var(--accent-text);
 }
 
 /* Where a result sent you. A smooth scroll into the middle of an
@@ -812,11 +779,11 @@ body.reading #main { max-width: 1240px; }
   border-radius: var(--radius);
 }
 @keyframes search-target-flash {
-  0%   { box-shadow: 0 0 0 3px var(--accent, #E8A020), 0 0 24px -4px var(--accent, #E8A020); }
-  70%  { box-shadow: 0 0 0 3px var(--accent, #E8A020), 0 0 24px -4px var(--accent, #E8A020); }
+  0%   { box-shadow: 0 0 0 3px var(--accent), 0 0 24px -4px var(--accent); }
+  70%  { box-shadow: 0 0 0 3px var(--accent), 0 0 24px -4px var(--accent); }
   100% { box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   /* Still mark it, just without the pulse. */
-  .search-target { animation: none; outline: 3px solid var(--accent, #E8A020); }
+  .search-target { animation: none; outline: 3px solid var(--accent); }
 }

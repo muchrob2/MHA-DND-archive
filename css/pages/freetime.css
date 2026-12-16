@@ -47,8 +47,9 @@
 .ft-slots-num {
   flex: none;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 40px;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--accent-text);
 }
 .ft-slots-num span { display: block; margin-top: 3px; font-size: 11px; color: var(--text-dim); }
@@ -105,8 +106,9 @@
 .ft-roll strong { font-size: var(--fs-xs); color: var(--text); }
 .ft-roll-num {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: 24px;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--text);
 }
 .ft-roll.is-pass .ft-roll-num { color: var(--green-text); }
@@ -207,6 +209,7 @@
   flex: none;
   width: 22px;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-md);
   text-align: center;
   color: var(--text-dim);

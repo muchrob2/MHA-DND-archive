@@ -635,7 +635,7 @@ const env = new Function('sandbox', `
     check('with nothing assigned the page says so and says what to ask for',
       /No character is assigned to you yet/.test(els['lab-mine'].innerHTML)
       && /admin page/.test(els['lab-mine'].innerHTML)
-      && /workbench, and the quirk database/.test(els['lab-mine'].innerHTML),
+      && /workbench, and the power database/.test(els['lab-mine'].innerHTML),
       'and that the rest of the Lab works anyway');
 
     ACCESS.owned = ['Student (1-A)::Test Character'];
@@ -738,7 +738,7 @@ const env = new Function('sandbox', `
 
     check('there are four tabs now, with the record among them',
       [...els['lab-tabs'].innerHTML.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]).join('|')
-        === 'Your character|Workbench|Your record|Quirk database',
+        === 'Your character|Workbench|Your record|Power database',
       [...els['lab-tabs'].innerHTML.matchAll(/>([^<]+)<\/button>/g)].map(m => m[1]).join('|'));
 
     /* the equipment bench, priced off the real catalogue */

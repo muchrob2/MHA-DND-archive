@@ -237,7 +237,7 @@ const APPS = [
   },
   {
     id: 'quirks',
-    name: 'Quirks',
+    name: 'Powers',
     icon: '📖',
     accent: '#A855F7',
     render: renderQuirksApp,
@@ -1563,8 +1563,8 @@ function quirkListHtml() {
 
 function renderQuirksApp() {
   return `
-    <input type="search" id="qk-search" class="cz-input qk-search" placeholder="Search quirks, types, names…"
-           value="${escHtml(quirkQuery)}" oninput="setQuirkQuery(this.value)" aria-label="Search quirks">
+    <input type="search" id="qk-search" class="cz-input qk-search" placeholder="Search powers, types, names…"
+           value="${escHtml(quirkQuery)}" oninput="setQuirkQuery(this.value)" aria-label="Search powers">
     <div id="qk-list">${quirkListHtml()}</div>`;
 }
 

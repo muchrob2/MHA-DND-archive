@@ -74,7 +74,7 @@ const PARTY_COLUMNS = [
     text: c => c.speed || '—' },
   { key: 'prof', label: 'Prof', title: 'Proficiency bonus, derived from level where not recorded',
     value: c => charProfBonus(c), text: c => charSigned(charProfBonus(c)) },
-  { key: 'dc', label: 'Quirk DC', title: 'The DC of this character\'s own quirk effects',
+  { key: 'dc', label: 'Power DC', title: 'The DC of this character\'s own power effects',
     value: c => charNum(c.quirk_save_DC) },
   { key: 'passive', label: 'Passive', title: '10 + WIS — what they notice without looking. Covers Perception and Insight both, because no proficiency is recorded for either; read it as the floor',
     value: c => charPassive(c, 'WIS') },

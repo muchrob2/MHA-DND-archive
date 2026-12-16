@@ -171,7 +171,7 @@ const characters = (roster.students || []).filter(s => s.file).map(s => {
   env.renderSheet();
   const empty = els.sheet.innerHTML;
   check('an empty record renders a sheet that says what it is missing',
-    empty.includes('Empty') && /No quirk abilities/.test(empty)
+    empty.includes('Empty') && /No power abilities/.test(empty)
     && /Carrying nothing/.test(empty) && !/NaN|undefined/.test(empty));
 }
 

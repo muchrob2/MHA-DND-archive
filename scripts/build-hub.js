@@ -68,7 +68,7 @@ const GROUPS = [
     { name: 'Your character', hint: 'Who they are, what they carry, what they can do.', tiles: [
       { href: 'CLASS-1A/relationships.html', tool: 'roster', icon: 'people', accent: 'gold', name: 'Class 1-A',
         blurb: 'Profiles, stats and the roller', lead: true,
-        more: 'Every student, their quirk mechanics, and who gets on with whom.' },
+        more: 'Every student, their power mechanics, and who gets on with whom.' },
       { href: 'heropad.html', tool: 'heropad', icon: 'phone', accent: 'blue', name: 'Heropad',
         blurb: 'The phone they carry' },
       { href: 'sheet.html', tool: 'sheet', icon: 'printer', accent: 'teal', name: 'Sheet',
@@ -122,7 +122,7 @@ const GROUPS = [
       { href: 'RULEBOOKS/-%20My%20Hero%20Academia_%20Offical%20Handbook%20-%20The%20Homebrewery.pdf', tool: 'handbook',
         icon: 'file', accent: 'gold', name: 'Handbook', blurb: 'MHA5e core · PDF', external: true },
       { href: 'RULEBOOKS/-%20My%20Hero%20Academia_%20Quirk%20Compedium%20-%20The%20Homebrewery.pdf', tool: 'handbook',
-        icon: 'compass', accent: 'gold', name: 'Compendium', blurb: '160 quirks · PDF', external: true },
+        icon: 'compass', accent: 'gold', name: 'Compendium', blurb: '160 powers · PDF', external: true },
     ] },
   ] },
 ];

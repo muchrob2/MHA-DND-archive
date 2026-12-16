@@ -639,7 +639,7 @@ const BOARD_PREFABS = [
   },
   {
     key: 'vending', label: 'Vending machine', cat: 'Scatter', w: 1, h: 1,
-    terrain: 'wall', note: 'Full cover; heavy, but a strong Quirk can throw it',
+    terrain: 'wall', note: 'Full cover; heavy, but a strong Power can throw it',
     draw(ctx, x, y, w, h) {
       const lw = pfInkW(Math.min(w, h));
       pfRect(ctx, x + w * 0.16, y + h * 0.10, w * 0.68, h * 0.80, '#B8402F', w * 0.05, lw * 1.2);

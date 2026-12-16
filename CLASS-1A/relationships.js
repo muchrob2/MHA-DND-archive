@@ -1161,7 +1161,7 @@ function renderProfile() {
     `<input class="name-input" type="text" value="${escHtml(c.name||'')}" onchange="onNameChange(this.value)" title="Character name">`;
 
   document.getElementById('profile-sub').innerHTML = `
-    <input class="sub-input sub-input-quirk" type="text" value="${escHtml(c.quirk||'')}" placeholder="Quirk" onchange="onSubFieldChange('quirk',this.value)" title="Quirk">
+    <input class="sub-input sub-input-quirk" type="text" value="${escHtml(c.quirk||'')}" placeholder="Power" onchange="onSubFieldChange('quirk',this.value)" title="Power">
     <span class="sub-sep">·</span>
     <select class="sub-select" onchange="onGroupChange(this.value)" title="Category">${groupOptionsHtml(groupOf(c))}</select>
     <span class="sub-sep">·</span>
@@ -1693,7 +1693,7 @@ function renderInventoryTab(c) {
       <div class="inv-currency-row">${pointBlocks}</div>
       ${pools.length || canEditInventory ? `
       <div class="inv-part-group">
-        <div class="inv-part-group-label">Specialization &amp; quirk pools</div>
+        <div class="inv-part-group-label">Specialization &amp; power pools</div>
         ${poolCards || '<div class="inv-empty">None tracked.</div>'}
         ${canEditInventory ? `
         <button class="add-attack-btn inv-add-pool" onclick="onPoolAdd()">+ Add pool</button>

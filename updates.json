@@ -19,7 +19,7 @@
       "version": "1.0.281",
       "build": 281,
       "date": "2026-12-16",
-      "commit": "8e4a684",
+      "commit": "40dfd61",
       "pr": 183,
       "title": "Each campaign keeps its own data",
       "tags": [

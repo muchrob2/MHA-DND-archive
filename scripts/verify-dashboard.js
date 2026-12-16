@@ -59,6 +59,7 @@ function boot({ fetchImpl } = {}) {
   };
   const api = new Function('sandbox', `
     const { document, window, sessionStorage, fetch, setTimeout, console } = sandbox;
+    ${read('campaign.js')}
     ${read('index.js')}
     return { fsValue, latestSession, renderLastSession, loadLastSession };
   `)(sandbox);
@@ -334,6 +335,7 @@ function boot({ fetchImpl } = {}) {
     // this passed locally and failed on CI with "sessionStorage is not
     // defined". A sandbox that borrows a global is not a sandbox.
     const { document, fetch, console, localStorage, sessionStorage } = sandbox;
+    ${read('campaign.js')}
     ${read('index.js').replace(/^\(function[\s\S]*?\{/, '').replace(/\}\)\(\);\s*$/, '')}
     return { loadGlance, heatMood };
   `)({

@@ -36,6 +36,16 @@
       <div class="page-sub">Who can sign in, what they are allowed to edit, and handing things out. Only an admin can open this.</div>
     </div>
 
+    <h2 class="admin-section-title" id="campaigns">Campaigns</h2>
+    <p class="admin-section-note">
+      The cards on the picker after Player or DM. Drafts are yours alone until
+      you set them to Active; archived ones fold away under the grid. Turning a
+      tool off hides its tile on that campaign&rsquo;s dashboard.
+    </p>
+    <div id="campaign-list"></div>
+    <button type="button" class="add-block-btn" onclick="addCampaign()">New campaign</button>
+    <div id="campaign-status" role="status" aria-live="polite"></div>
+
     <h2 class="admin-section-title">User roles</h2>
     <div id="table-wrap">
       <table id="users-table">
@@ -110,6 +120,7 @@
   <div id="migrate-status" role="status" aria-live="polite" class="row-saved show"></div>
 </section>
 
+<script defer src="campaign.js"></script>
 <script defer src="admin.js"></script>
 </body>
 </html>

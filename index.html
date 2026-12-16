@@ -22,14 +22,14 @@
 
 <!-- Role selection screen -->
 <div id="role-screen">
-  <div class="role-badge">U.A. High School</div>
-  <div class="role-title">My Hero Academia D&amp;D</div>
+  <div class="role-badge">Campaign Archive</div>
+  <div class="role-title">D&amp;D at the Table</div>
   <div class="role-sub">Who are you?</div>
   <div class="role-buttons">
     <button type="button" class="role-btn player" onclick="chooseRole('player')" aria-label="Continue as Player">
       <svg class="role-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/></svg>
       <span class="role-btn-label">Player</span>
-      <span class="role-btn-desc">Access your character &amp; class tools</span>
+      <span class="role-btn-desc">Your character &amp; the party&rsquo;s tools</span>
     </button>
     <button type="button" class="role-btn dm" onclick="showPin()" aria-label="Continue as DM, requires PIN">
       <svg class="role-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
@@ -66,14 +66,30 @@
   <button class="pin-back-btn" onclick="hidePin()">← Back</button>
 </div>
 
-<!-- Main app (revealed after role selection) -->
+<!-- Campaign picker: after the role, before the dashboard. Filled by
+     index.js from the registry (campaign.js); the first campaign is always
+     there even if the registry cannot be read. -->
+<div id="campaign-screen">
+  <div class="role-badge" id="campaign-screen-role">Player</div>
+  <div class="role-title">Which campaign?</div>
+  <div class="role-sub" id="campaign-screen-sub">Pick the table you are sitting at tonight.</div>
+  <div class="campaign-grid" id="campaign-grid"></div>
+  <details class="campaign-archived hidden" id="campaign-archived">
+    <summary>Archived campaigns</summary>
+    <div class="campaign-grid" id="campaign-archived-grid"></div>
+  </details>
+  <p class="campaign-manage hidden" id="campaign-manage">New campaigns, names and tools are on the <a href="admin.html#campaigns">admin page</a>.</p>
+  <button class="pin-back-btn" onclick="switchRole()">← Switch role</button>
+</div>
+
+<!-- Main app (revealed after role and campaign selection) -->
 <div id="app">
 <header>
   <div class="header-inner">
-    <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+    <svg class="header-icon" id="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
     <div class="header-text">
       <div class="header-label" id="header-label">U.A. High School</div>
-      <h1>My Hero Academia <em>D&amp;D</em></h1>
+      <h1><span id="campaign-name">My Hero Academia</span> <em>D&amp;D</em></h1>
       <div class="header-meta">
         <div class="last-updated hidden" id="last-updated" title="">
           <span class="last-updated-dot"></span>
@@ -82,7 +98,10 @@
         <a class="version-badge hidden" id="version-badge" href="updates.html" title=""></a>
       </div>
     </div>
-    <button class="switch-role-btn" onclick="switchRole()">Switch role</button>
+    <div class="header-switches">
+      <button class="switch-role-btn" onclick="switchCampaign()">Switch campaign</button>
+      <button class="switch-role-btn" onclick="switchRole()">Switch role</button>
+    </div>
   </div>
 </header>
 
@@ -93,9 +112,18 @@
        than one that failed to load. -->
   <div id="glance" class="glance hidden"></div>
 
+  <!-- Shown instead of the tiles for a campaign whose tools are not yet
+       wired to its own data (everything but the first campaign, until the
+       pages are scoped). Better an honest gap than a new campaign's Shop
+       quietly spending the first campaign's money. -->
+  <div id="campaign-setup-note" class="campaign-setup-note hidden">
+    <p class="campaign-setup-title">This campaign is set up, but its tools are not connected yet.</p>
+    <p class="campaign-setup-body">Every tool still reads and writes the first campaign&rsquo;s data, so they are hidden here until the next update gives this campaign its own characters, money and logs.</p>
+  </div>
+
   <section class="hub-section">
     <div class="hub-head">
-      <p class="section-label">Class 1-A</p>
+      <p class="section-label" id="party-label">Class 1-A</p>
       <p class="section-sub">Everything a student can open.</p>
     </div>
     <div class="hub-group">
@@ -104,18 +132,18 @@
       <p class="hub-group-hint">Open while you are playing.</p>
     </div>
       <div class="tile-grid">
-        <a class="tile is-lead" data-accent="crimson" href="table.html">
+        <a class="tile is-lead" data-accent="crimson" data-tool="table" href="table.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 3 5l8.5 8.5M19 3l2 2-8.5 8.5"/><path d="M3 19l4-4M21 19l-4-4M14 14l5 5-2 2-5-5"/><path d="M10 14l-5 5 2 2 5-5"/></svg>
           <span class="tile-name">At the Table</span>
           <span class="tile-blurb">Whose turn it is, live</span>
           <span class="tile-more">The order, everyone’s conditions, and whether you are next.</span>
         </a>
-        <a class="tile" data-accent="purple" href="CLASS-1A/board.html">
+        <a class="tile" data-accent="purple" data-tool="board" href="CLASS-1A/board.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
           <span class="tile-name">Battle Board</span>
           <span class="tile-blurb">Where everyone is standing</span>
         </a>
-        <a class="tile" data-accent="teal" href="lab.html">
+        <a class="tile" data-accent="teal" data-tool="lab" href="lab.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.8 18A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M7 15h10"/></svg>
           <span class="tile-name">The Lab</span>
           <span class="tile-blurb">Build, craft, look up</span>
@@ -128,23 +156,23 @@
       <p class="hub-group-hint">Who they are, what they carry, what they can do.</p>
     </div>
       <div class="tile-grid">
-        <a class="tile is-lead" data-accent="gold" href="CLASS-1A/relationships.html">
+        <a class="tile is-lead" data-accent="gold" data-tool="roster" href="CLASS-1A/relationships.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 20a5.6 5.6 0 0 0-2-4.3"/></svg>
           <span class="tile-name">Class 1-A</span>
           <span class="tile-blurb">Profiles, stats and the roller</span>
           <span class="tile-more">Every student, their quirk mechanics, and who gets on with whom.</span>
         </a>
-        <a class="tile" data-accent="blue" href="heropad.html">
+        <a class="tile" data-accent="blue" data-tool="heropad" href="heropad.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
           <span class="tile-name">Heropad</span>
           <span class="tile-blurb">The phone they carry</span>
         </a>
-        <a class="tile" data-accent="teal" href="sheet.html">
+        <a class="tile" data-accent="teal" data-tool="sheet" href="sheet.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 17h10v4H7z"/></svg>
           <span class="tile-name">Sheet</span>
           <span class="tile-blurb">One page, printable</span>
         </a>
-        <a class="tile" data-accent="green" href="shop.html">
+        <a class="tile" data-accent="green" data-tool="shop" href="shop.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.2 13a1.5 1.5 0 0 1-1.5 1.6H6.3A1.5 1.5 0 0 1 4.8 20z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
           <span class="tile-name">Shop</span>
           <span class="tile-blurb">Spend their yen</span>
@@ -157,12 +185,12 @@
       <p class="hub-group-hint">What you do with the time, and what it earns you.</p>
     </div>
       <div class="tile-grid">
-        <a class="tile" data-accent="green" href="freetime.html">
+        <a class="tile" data-accent="green" data-tool="freetime" href="freetime.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17.5h3"/></svg>
           <span class="tile-name">Free Time</span>
           <span class="tile-blurb">Jobs, training, slots</span>
         </a>
-        <a class="tile" data-accent="crimson" href="heat.html">
+        <a class="tile" data-accent="crimson" data-tool="heat" href="heat.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s5.5 4.3 5.5 9.5a5.5 5.5 0 0 1-11 0C6.5 9 9 7 9 7s-.5 2.5 1 3.5c0-3.5 2-6.5 2-8z"/></svg>
           <span class="tile-name">Heat</span>
           <span class="tile-blurb">How hard Byakko are looking</span>
@@ -187,23 +215,23 @@
         <p class="hub-group-hint">The screens you want open on the night.</p>
       </div>
         <div class="tile-grid">
-          <a class="tile is-lead" data-accent="gold" href="tonight.html">
+          <a class="tile is-lead" data-accent="gold" data-tool="tonight" href="tonight.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>
             <span class="tile-name">Run Sheet</span>
             <span class="tile-blurb">Tonight, on one screen</span>
             <span class="tile-more">Where you left off, the running order, the Heat, and somewhere to write.</span>
           </a>
-          <a class="tile" data-accent="crimson" href="CLASS-1A/encounter.html">
+          <a class="tile" data-accent="crimson" data-tool="encounter" href="CLASS-1A/encounter.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
             <span class="tile-name">Encounter</span>
             <span class="tile-blurb">Initiative and the board</span>
           </a>
-          <a class="tile" data-accent="teal" href="party.html">
+          <a class="tile" data-accent="teal" data-tool="party" href="party.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/></svg>
             <span class="tile-name">Party</span>
             <span class="tile-blurb">Every number, side by side</span>
           </a>
-          <a class="tile" data-accent="purple" href="loot.html">
+          <a class="tile" data-accent="purple" data-tool="loot" href="loot.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18"/></svg>
             <span class="tile-name">Loot</span>
             <span class="tile-blurb">194 things to hand out</span>
@@ -216,23 +244,23 @@
         <p class="hub-group-hint">Everything written down, and everything that happened.</p>
       </div>
         <div class="tile-grid">
-          <a class="tile is-lead" data-accent="gold" href="campaigns.html">
+          <a class="tile is-lead" data-accent="gold" data-tool="story" href="campaigns.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h4.5A1.5 1.5 0 0 0 20 15.5z"/></svg>
-            <span class="tile-name">Campaigns</span>
+            <span class="tile-name">Story</span>
             <span class="tile-blurb">The text, chapter by chapter</span>
             <span class="tile-more">Laid out like a published module — read-aloud, DM notes, side quests.</span>
           </a>
-          <a class="tile" data-accent="blue" href="campaign-overview.html">
+          <a class="tile" data-accent="blue" data-tool="overview" href="campaign-overview.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6z"/><path d="M9 3v15M15 6v15"/></svg>
             <span class="tile-name">Overview</span>
             <span class="tile-blurb">Arcs, world and scripts</span>
           </a>
-          <a class="tile" data-accent="green" href="characters.html">
+          <a class="tile" data-accent="green" data-tool="characters" href="characters.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4L11 8.5h8.5A1.5 1.5 0 0 1 21 10v8.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>
             <span class="tile-name">Characters</span>
             <span class="tile-blurb">The whole cast, filed</span>
           </a>
-          <a class="tile" data-accent="amber" href="session-log.html">
+          <a class="tile" data-accent="amber" data-tool="sessionlog" href="session-log.html">
             <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9 12h6M9 16h4"/><path d="M8 3v18"/></svg>
             <span class="tile-name">Session Log</span>
             <span class="tile-blurb">What actually happened</span>
@@ -258,18 +286,18 @@
     </div>
     <div class="hub-group">
       <div class="tile-grid">
-        <a class="tile is-lead" data-accent="blue" href="rules.html">
+        <a class="tile is-lead" data-accent="blue" data-tool="rules" href="rules.html">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M12 20V4"/><path d="M6 9h12M6 9l-2.5 5h5zM18 9l-2.5 5h5z"/></svg>
           <span class="tile-name">Rules</span>
           <span class="tile-blurb">108 rules, searchable</span>
           <span class="tile-more">Conditions, cover, death saves — the lookups, not the whole book.</span>
         </a>
-        <a class="tile" data-accent="gold" href="RULEBOOKS/-%20My%20Hero%20Academia_%20Offical%20Handbook%20-%20The%20Homebrewery.pdf" target="_blank" rel="noopener noreferrer">
+        <a class="tile" data-accent="gold" data-tool="handbook" href="RULEBOOKS/-%20My%20Hero%20Academia_%20Offical%20Handbook%20-%20The%20Homebrewery.pdf" target="_blank" rel="noopener noreferrer">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>
           <span class="tile-name">Handbook</span>
           <span class="tile-blurb">MHA5e core · PDF</span>
         </a>
-        <a class="tile" data-accent="gold" href="RULEBOOKS/-%20My%20Hero%20Academia_%20Quirk%20Compedium%20-%20The%20Homebrewery.pdf" target="_blank" rel="noopener noreferrer">
+        <a class="tile" data-accent="gold" data-tool="handbook" href="RULEBOOKS/-%20My%20Hero%20Academia_%20Quirk%20Compedium%20-%20The%20Homebrewery.pdf" target="_blank" rel="noopener noreferrer">
           <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.2 8.8 13.4 13.4 8.8 15.2l1.8-4.6z"/></svg>
           <span class="tile-name">Compendium</span>
           <span class="tile-blurb">160 quirks · PDF</span>
@@ -280,6 +308,7 @@
 </main>
 </div>
 
+<script defer src="campaign.js"></script>
 <script defer src="index.js"></script>
 </body>
 </html>

@@ -443,6 +443,115 @@ async function applyGrant() {
   }
 }
 
+/* ── Campaigns ───────────────────────────────────────────────────────
+   The registry the dashboard's picker draws (see campaign.js). One
+   document per campaign in `games`. The first campaign is listed whether
+   or not it has a document: saving it here is what creates one, and only
+   then do its name and tools stop being the defaults.
+
+   Nothing deletes a campaign from here. Archive folds it away; a delete
+   would orphan everything filed under it, and that is not a button.
+   ─────────────────────────────────────────────────────────────────── */
+let campaignRows = [];          // normalized campaigns, saved or not
+const unsavedCampaigns = new Set();
+
+function setCampaignStatus(text, cls) {
+  const el = document.getElementById('campaign-status');
+  if (!el) return;
+  el.textContent = text;
+  el.className = cls || '';
+}
+
+async function loadCampaigns() {
+  let docs = [];
+  try {
+    const snap = await db.collection('games').get();
+    snap.forEach(d => docs.push({ id: d.id, data: d.data() }));
+  } catch (e) {
+    setCampaignStatus('Could not read the campaign list (' + (e.code || e.message)
+      + '). If this says permission-denied, the rules for `games` have not been deployed yet.', 'err');
+  }
+  campaignRows = buildCampaignRegistry(docs);
+  renderCampaigns();
+}
+
+function campaignEditor(c) {
+  const opt = (values, current, label) => values.map(v =>
+    `<option value="${v}"${v === current ? ' selected' : ''}>${escHtml(label ? label(v) : v)}</option>`).join('');
+  const tools = CAMPAIGN_TOOLS.map(t => `
+        <label><input type="checkbox" data-tool="${t.key}"${campaignToolOn(c, t.key) ? ' checked' : ''}> ${escHtml(t.name)}${t.dm ? ' <span class="grant-pc-tag">DM</span>' : ''}</label>`).join('');
+  const tag = c.legacy ? ' · first campaign' : '';
+  return `
+    <details class="campaign-edit" data-id="${c.id}"${unsavedCampaigns.has(c.id) ? ' open' : ''}>
+      <summary>${campaignIconSvg(c.icon, 'btn-ico')} <strong>${escHtml(c.name)}</strong>
+        <span class="campaign-edit-meta">${escHtml(c.status)}${tag}${unsavedCampaigns.has(c.id) ? ' · not saved' : ''}</span></summary>
+      <div class="campaign-edit-grid">
+        <div class="grant-field"><label>Name</label><input data-f="name" maxlength="60" value="${escHtml(c.name)}"></div>
+        <div class="grant-field"><label>Setting <span class="campaign-edit-hint">the header line, e.g. “U.A. High School”</span></label><input data-f="setting" maxlength="60" value="${escHtml(c.setting)}"></div>
+        <div class="grant-field"><label>Party <span class="campaign-edit-hint">what the players are, e.g. “Class 1-A”</span></label><input data-f="party" maxlength="40" value="${escHtml(c.party)}"></div>
+        <div class="grant-field"><label>Status</label><select data-f="status">${opt(CAMPAIGN_STATUSES, c.status, v =>
+          ({ active: 'Active — players can open it', draft: 'Draft — only you', archived: 'Archived' })[v])}</select></div>
+        <div class="grant-field"><label>Icon</label><select data-f="icon">${opt(Object.keys(CAMPAIGN_ICONS), c.icon)}</select></div>
+        <div class="grant-field"><label>Colour</label><select data-f="accent">${opt(CAMPAIGN_ACCENTS, c.accent)}</select></div>
+        <div class="grant-field"><label>Order <span class="campaign-edit-hint">lower comes first</span></label><input data-f="order" type="number" step="1" value="${escHtml(c.order)}"></div>
+      </div>
+      <div class="grant-label">Tools on this campaign's dashboard</div>
+      <div class="char-picker campaign-tools">${tools}
+      </div>
+      <button type="button" class="save-row-btn" onclick="saveCampaign('${c.id}')">Save campaign</button>
+      <a class="campaign-edit-open" href="index.html?c=${encodeURIComponent(c.id)}">Open its dashboard →</a>
+    </details>`;
+}
+
+function renderCampaigns() {
+  const list = document.getElementById('campaign-list');
+  if (!list) return;
+  list.innerHTML = campaignRows.map(campaignEditor).join('');
+}
+
+function addCampaign() {
+  const id = campaignSlug('campaign');
+  const order = Math.max(0, ...campaignRows.map(c => c.order)) + 10;
+  campaignRows.push(normalizeCampaign(id, { name: 'New campaign', status: 'draft', order }));
+  unsavedCampaigns.add(id);
+  renderCampaigns();
+  setCampaignStatus('Added a draft — fill it in and save it.', 'warn');
+}
+
+async function saveCampaign(id) {
+  const box = document.querySelector(`.campaign-edit[data-id="${id}"]`);
+  if (!box) return;
+  const field = (f) => box.querySelector(`[data-f="${f}"]`).value;
+  const tools = {};
+  box.querySelectorAll('input[data-tool]').forEach(cb => { tools[cb.dataset.tool] = cb.checked; });
+  const raw = {
+    name: field('name'), setting: field('setting'), party: field('party'),
+    status: field('status'), icon: field('icon'), accent: field('accent'),
+    order: Number(field('order')), tools,
+  };
+  // Round-tripped through the same normalizer the picker uses, so what is
+  // stored is exactly what will be shown.
+  const c = normalizeCampaign(id, raw);
+  const doc = {
+    name: c.name, setting: c.setting, party: c.party, status: c.status,
+    icon: c.icon, accent: c.accent, order: c.order, tools: raw.tools,
+    updatedAt: new Date().toISOString(),
+  };
+  if (c.status !== 'active' && !campaignRows.some(r => r.id !== id && r.status === 'active')) {
+    if (!confirm('Every other campaign is archived or a draft. Saving this leaves players with no campaign to pick. Save anyway?')) return;
+  }
+  try {
+    await db.collection('games').doc(id).set(doc);
+    unsavedCampaigns.delete(id);
+    campaignRows = campaignRows.map(r => (r.id === id ? c : r))
+      .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+    renderCampaigns();
+    setCampaignStatus(`Saved “${c.name}”.`, 'ok');
+  } catch (e) {
+    setCampaignStatus(`Could not save “${c.name}”: ${e.code || e.message}`, 'err');
+  }
+}
+
 document.addEventListener('auth-state-changed', async (state) => {
   const { role } = state.detail;
   const gate = document.getElementById('gate-message');
@@ -455,6 +564,7 @@ document.addEventListener('auth-state-changed', async (state) => {
   }
   gate.style.display = 'none';
   body.style.display = '';
+  loadCampaigns();
   allCharacterOptions = await loadCharacterOptions();
   await loadUsers();
   await loadRecipients();

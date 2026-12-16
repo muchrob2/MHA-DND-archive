@@ -15,6 +15,7 @@
  * a sentence, one lead tile per group, and no emoji.
  */
 const fs = require('fs');
+const { CAMPAIGN_TOOLS } = require('../campaign.js');
 
 // One consistent set: 24px box, 1.5 stroke, currentColor, round caps. The
 // emoji they replace were at wildly different weights and brought their own
@@ -52,55 +53,57 @@ const icon = (name) =>
  * carries the group — it spans two columns and says a little more.
  */
 const GROUPS = [
-  { section: 'Class 1-A', sectionSub: 'Everything a student can open.', dm: false, groups: [
+  // `party`: this section's label is the campaign's party name, which
+  // index.js swaps in — "Class 1-A" is the first campaign's.
+  { section: 'Class 1-A', party: true, sectionSub: 'Everything a student can open.', dm: false, groups: [
     { name: 'At the table', hint: 'Open while you are playing.', tiles: [
-      { href: 'table.html', icon: 'swords', accent: 'crimson', name: 'At the Table',
+      { href: 'table.html', tool: 'table', icon: 'swords', accent: 'crimson', name: 'At the Table',
         blurb: 'Whose turn it is, live', lead: true,
         more: 'The order, everyone’s conditions, and whether you are next.' },
-      { href: 'CLASS-1A/board.html', icon: 'grid', accent: 'purple', name: 'Battle Board',
+      { href: 'CLASS-1A/board.html', tool: 'board', icon: 'grid', accent: 'purple', name: 'Battle Board',
         blurb: 'Where everyone is standing' },
-      { href: 'lab.html', icon: 'flask', accent: 'teal', name: 'The Lab',
+      { href: 'lab.html', tool: 'lab', icon: 'flask', accent: 'teal', name: 'The Lab',
         blurb: 'Build, craft, look up' },
     ] },
     { name: 'Your character', hint: 'Who they are, what they carry, what they can do.', tiles: [
-      { href: 'CLASS-1A/relationships.html', icon: 'people', accent: 'gold', name: 'Class 1-A',
+      { href: 'CLASS-1A/relationships.html', tool: 'roster', icon: 'people', accent: 'gold', name: 'Class 1-A',
         blurb: 'Profiles, stats and the roller', lead: true,
         more: 'Every student, their quirk mechanics, and who gets on with whom.' },
-      { href: 'heropad.html', icon: 'phone', accent: 'blue', name: 'Heropad',
+      { href: 'heropad.html', tool: 'heropad', icon: 'phone', accent: 'blue', name: 'Heropad',
         blurb: 'The phone they carry' },
-      { href: 'sheet.html', icon: 'printer', accent: 'teal', name: 'Sheet',
+      { href: 'sheet.html', tool: 'sheet', icon: 'printer', accent: 'teal', name: 'Sheet',
         blurb: 'One page, printable' },
-      { href: 'shop.html', icon: 'bag', accent: 'green', name: 'Shop',
+      { href: 'shop.html', tool: 'shop', icon: 'bag', accent: 'green', name: 'Shop',
         blurb: 'Spend their yen' },
     ] },
     { name: 'Between sessions', hint: 'What you do with the time, and what it earns you.', tiles: [
-      { href: 'freetime.html', icon: 'calendar', accent: 'green', name: 'Free Time',
+      { href: 'freetime.html', tool: 'freetime', icon: 'calendar', accent: 'green', name: 'Free Time',
         blurb: 'Jobs, training, slots' },
-      { href: 'heat.html', icon: 'flame', accent: 'crimson', name: 'Heat',
+      { href: 'heat.html', tool: 'heat', icon: 'flame', accent: 'crimson', name: 'Heat',
         blurb: 'How hard Byakko are looking' },
     ] },
   ] },
   { section: 'Campaign', sectionSub: 'Yours. Players see none of this.', dm: true, groups: [
     { name: 'Running a session', hint: 'The screens you want open on the night.', tiles: [
-      { href: 'tonight.html', icon: 'clock', accent: 'gold', name: 'Run Sheet',
+      { href: 'tonight.html', tool: 'tonight', icon: 'clock', accent: 'gold', name: 'Run Sheet',
         blurb: 'Tonight, on one screen', lead: true,
         more: 'Where you left off, the running order, the Heat, and somewhere to write.' },
-      { href: 'CLASS-1A/encounter.html', icon: 'dice', accent: 'crimson', name: 'Encounter',
+      { href: 'CLASS-1A/encounter.html', tool: 'encounter', icon: 'dice', accent: 'crimson', name: 'Encounter',
         blurb: 'Initiative and the board' },
-      { href: 'party.html', icon: 'rows', accent: 'teal', name: 'Party',
+      { href: 'party.html', tool: 'party', icon: 'rows', accent: 'teal', name: 'Party',
         blurb: 'Every number, side by side' },
-      { href: 'loot.html', icon: 'gem', accent: 'purple', name: 'Loot',
+      { href: 'loot.html', tool: 'loot', icon: 'gem', accent: 'purple', name: 'Loot',
         blurb: '194 things to hand out' },
     ] },
     { name: 'The campaign', hint: 'Everything written down, and everything that happened.', tiles: [
-      { href: 'campaigns.html', icon: 'book', accent: 'gold', name: 'Campaigns',
+      { href: 'campaigns.html', tool: 'story', icon: 'book', accent: 'gold', name: 'Story',
         blurb: 'The text, chapter by chapter', lead: true,
         more: 'Laid out like a published module — read-aloud, DM notes, side quests.' },
-      { href: 'campaign-overview.html', icon: 'map', accent: 'blue', name: 'Overview',
+      { href: 'campaign-overview.html', tool: 'overview', icon: 'map', accent: 'blue', name: 'Overview',
         blurb: 'Arcs, world and scripts' },
-      { href: 'characters.html', icon: 'folder', accent: 'green', name: 'Characters',
+      { href: 'characters.html', tool: 'characters', icon: 'folder', accent: 'green', name: 'Characters',
         blurb: 'The whole cast, filed' },
-      { href: 'session-log.html', icon: 'notebook', accent: 'amber', name: 'Session Log',
+      { href: 'session-log.html', tool: 'sessionlog', icon: 'notebook', accent: 'amber', name: 'Session Log',
         blurb: 'What actually happened' },
       /* The update notes are a changelog of the campaign as much as of the
          toolkit — "Chapter 9, The Correction" and "Tsukebarai is the fifth
@@ -113,12 +116,12 @@ const GROUPS = [
   ] },
   { section: 'Reference', sectionSub: 'The rules, summarised and in full.', dm: false, groups: [
     { name: null, hint: null, tiles: [
-      { href: 'rules.html', icon: 'scale', accent: 'blue', name: 'Rules',
+      { href: 'rules.html', tool: 'rules', icon: 'scale', accent: 'blue', name: 'Rules',
         blurb: '108 rules, searchable', lead: true,
         more: 'Conditions, cover, death saves — the lookups, not the whole book.' },
-      { href: 'RULEBOOKS/-%20My%20Hero%20Academia_%20Offical%20Handbook%20-%20The%20Homebrewery.pdf',
+      { href: 'RULEBOOKS/-%20My%20Hero%20Academia_%20Offical%20Handbook%20-%20The%20Homebrewery.pdf', tool: 'handbook',
         icon: 'file', accent: 'gold', name: 'Handbook', blurb: 'MHA5e core · PDF', external: true },
-      { href: 'RULEBOOKS/-%20My%20Hero%20Academia_%20Quirk%20Compedium%20-%20The%20Homebrewery.pdf',
+      { href: 'RULEBOOKS/-%20My%20Hero%20Academia_%20Quirk%20Compedium%20-%20The%20Homebrewery.pdf', tool: 'handbook',
         icon: 'compass', accent: 'gold', name: 'Compendium', blurb: '160 quirks · PDF', external: true },
     ] },
   ] },
@@ -128,7 +131,7 @@ function tile(t, indent) {
   const pad = ' '.repeat(indent);
   const ext = t.external ? ' target="_blank" rel="noopener noreferrer"' : '';
   return [
-    `${pad}<a class="tile${t.lead ? ' is-lead' : ''}" data-accent="${t.accent}" href="${t.href}"${ext}>`,
+    `${pad}<a class="tile${t.lead ? ' is-lead' : ''}" data-accent="${t.accent}"${t.tool ? ` data-tool="${t.tool}"` : ''} href="${t.href}"${ext}>`,
     `${pad}  ${icon(t.icon)}`,
     `${pad}  <span class="tile-name">${t.name}</span>`,
     `${pad}  <span class="tile-blurb">${t.blurb}</span>`,
@@ -158,12 +161,20 @@ function group(g, indent) {
 function section(s) {
   const inner = [
     `    <div class="hub-head">`,
-    `      <p class="section-label">${s.section}${s.dm ? ' <span class="dm-flag">DM only</span>' : ''}</p>`,
+    `      <p class="section-label"${s.party ? ' id="party-label"' : ''}>${s.section}${s.dm ? ' <span class="dm-flag">DM only</span>' : ''}</p>`,
     `      <p class="section-sub">${s.sectionSub}</p>`,
     `    </div>`,
     s.groups.map(g => group(g, 4)).join('\n'),
   ].join('\n');
   return `  <section class="hub-section">\n${inner}\n  </section>`;
+}
+
+/* A tile a campaign can switch off carries the key it is switched off by.
+   Checked here, at build time, because a typo would not fail anywhere else:
+   the tile would just never hide. */
+const toolKeys = new Set(CAMPAIGN_TOOLS.map(t => t.key));
+for (const t of GROUPS.flatMap(s => s.groups).flatMap(g => g.tiles)) {
+  if (t.tool && !toolKeys.has(t.tool)) throw new Error(`${t.href}: unknown tool "${t.tool}" (see CAMPAIGN_TOOLS in campaign.js)`);
 }
 
 const players = section(GROUPS[0]);
@@ -176,6 +187,15 @@ const main = `<main>
        say, so a quiet dashboard is a dashboard with nothing happening rather
        than one that failed to load. -->
   <div id="glance" class="glance hidden"></div>
+
+  <!-- Shown instead of the tiles for a campaign whose tools are not yet
+       wired to its own data (everything but the first campaign, until the
+       pages are scoped). Better an honest gap than a new campaign's Shop
+       quietly spending the first campaign's money. -->
+  <div id="campaign-setup-note" class="campaign-setup-note hidden">
+    <p class="campaign-setup-title">This campaign is set up, but its tools are not connected yet.</p>
+    <p class="campaign-setup-body">Every tool still reads and writes the first campaign&rsquo;s data, so they are hidden here until the next update gives this campaign its own characters, money and logs.</p>
+  </div>
 
 ${players}
 

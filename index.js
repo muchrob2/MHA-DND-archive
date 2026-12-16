@@ -47,6 +47,18 @@
      and makes the first call; applyRole() only ever retries. */
   let booted = false;
   let dmLoadsStarted = false;
+  /* The live reads that belong to a campaign rather than to the DM. Same
+     reason for the guard as below: the role and campaign can be restored
+     before the consts these close over exist. Only the first campaign's
+     documents are where these look, so nobody else's dashboard gets the
+     first campaign's fight or Heat in its glance strip. */
+  let campaignLoadsStarted = false;
+  function startCampaignLoads() {
+    if (!booted || campaignLoadsStarted || !currentCampaign || !currentCampaign.legacy) return;
+    campaignLoadsStarted = true;
+    loadGlance();
+  }
+
   function startDmOnlyLoads() {
     if (!booted || dmLoadsStarted || !isDmView()) return;
     dmLoadsStarted = true;
@@ -54,28 +66,182 @@
     loadLastSession();
   }
 
+  /* ── Campaigns ───────────────────────────────────────────────
+     Role, then campaign, then dashboard. The registry and the rules for
+     who sees what are in campaign.js; this is the screen.
+
+     The registry arrives over REST (this page still loads no Firebase), so
+     the last copy this browser saw is kept in localStorage and drawn first.
+     Without one, the registry is just the first campaign — which is the
+     whole site as it was, so a failed read costs nothing that worked. */
+  const REGISTRY_CACHE_KEY = 'mha-campaign-registry';
+  const GAMES_REST = 'https://firestore.googleapis.com/v1/projects/mha-dnd-archive/databases/(default)/documents/games?pageSize=300';
+
+  let campaignRegistry = buildCampaignRegistry(readCachedRegistryDocs());
+  let currentCampaign = null;
+
+  function readCachedRegistryDocs() {
+    try { return JSON.parse(localStorage.getItem(REGISTRY_CACHE_KEY) || '[]') || []; } catch { return []; }
+  }
+
+  // A function declaration, not the `esc` const further down: the picker
+  // can be drawn during the early restore, before that const exists.
+  function escText(t) {
+    return String(t == null ? '' : t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function currentRole() {
+    try { return sessionStorage.getItem('mha-role'); } catch { return null; }
+  }
+
+  // The campaign this tab has picked, if it still exists and this role may
+  // open it. Anything else sends the person back to the picker.
+  function selectedCampaign(role) {
+    const id = readSelectedCampaignId();
+    const c = id && campaignRegistry.find(x => x.id === id);
+    return c && campaignVisibleTo(c, role) ? c : null;
+  }
+
+  function campaignCard(c) {
+    const flag = c.status === 'draft' ? '<span class="campaign-card-flag">Draft · players can&rsquo;t see it</span>'
+      : c.status === 'archived' ? '<span class="campaign-card-flag">Archived</span>' : '';
+    // c.id is held to [a-z0-9-] by buildCampaignRegistry, so it is safe
+    // inside the attribute; the names are a person's typing and are not.
+    return `<button type="button" class="campaign-card" data-accent="${c.accent}" onclick="pickCampaign('${c.id}')">
+        ${campaignIconSvg(c.icon, 'campaign-card-icon')}
+        <span class="campaign-card-name">${escText(c.name)}</span>
+        <span class="campaign-card-setting">${escText(c.setting || c.party)}</span>
+        ${flag}
+      </button>`;
+  }
+
+  function renderCampaignPicker() {
+    const role = currentRole();
+    const isDm = role === 'dm';
+    const open = campaignRegistry.filter(c => c.status !== 'archived' && campaignVisibleTo(c, role));
+    const archived = isDm ? campaignRegistry.filter(c => c.status === 'archived') : [];
+    document.getElementById('campaign-screen-role').textContent = isDm ? 'DM' : 'Player';
+    document.getElementById('campaign-grid').innerHTML = open.length
+      ? open.map(campaignCard).join('')
+      : '<p class="campaign-empty">No campaign is running right now. Ask your DM.</p>';
+    document.getElementById('campaign-archived-grid').innerHTML = archived.map(campaignCard).join('');
+    document.getElementById('campaign-archived').classList.toggle('hidden', !archived.length);
+    document.getElementById('campaign-manage').classList.toggle('hidden', !isDm);
+  }
+
+  function showCampaignPicker() {
+    renderCampaignPicker();
+    document.getElementById('role-screen').classList.add('hidden');
+    document.getElementById('pin-screen').classList.remove('visible');
+    document.getElementById('app').classList.remove('visible');
+    document.getElementById('campaign-screen').classList.add('visible');
+  }
+
+  /* Picking a campaign reloads the page on it rather than repainting in
+     place. Everything below that reads live data runs once per page — the
+     glance, the recap — and a reload is the one way to be sure none of it
+     is still showing the campaign before. The ?c= is what makes the
+     dashboard a link you can bookmark or send. */
+  function pickCampaign(id) {
+    rememberCampaignId(id);
+    location.href = 'index.html?c=' + encodeURIComponent(id);
+  }
+
+  function switchCampaign() {
+    rememberCampaignId(null);
+    location.href = 'index.html';
+  }
+
+  // The campaign's own name, icon, party and tools, on the dashboard.
+  function applyCampaign(c) {
+    currentCampaign = c;
+    document.getElementById('campaign-name').textContent = c.name;
+    document.getElementById('header-icon').innerHTML = CAMPAIGN_ICONS[c.icon] || CAMPAIGN_ICONS.bolt;
+    document.getElementById('party-label').textContent = c.party;
+    try { document.title = c.legacy ? 'MHA D&D' : c.name + ' · D&D'; } catch {}
+
+    /* Until the pages are scoped to a campaign, only the first one has
+       tools that touch its own data. A newer campaign gets the rulebooks
+       and the changelog — the things that hold no campaign's data — and a
+       note saying why the rest is missing. */
+    const STATIC_TOOLS = ['rules', 'handbook'];
+    const usable = (key) => campaignToolOn(c, key) && (c.legacy || STATIC_TOOLS.includes(key));
+    document.querySelectorAll('.tile[data-tool]').forEach(t => { t.hidden = !usable(t.dataset.tool); });
+    // A group with every tile switched off is a heading over nothing; so is
+    // a section with every group gone.
+    document.querySelectorAll('.hub-group').forEach(g => {
+      g.hidden = ![...g.querySelectorAll('.tile')].some(t => !t.hidden);
+    });
+    document.querySelectorAll('.hub-section').forEach(s => {
+      s.hidden = ![...s.querySelectorAll('.hub-group')].some(g => !g.hidden);
+    });
+    document.getElementById('campaign-setup-note').classList.toggle('hidden', !!c.legacy);
+  }
+
+  /* The registry, fresh. Redraws whichever screen is up: the picker gets
+     the new list, and a dashboard gets its campaign's new name or tools —
+     or, if that campaign has been archived out from under a player, goes
+     back to the picker. */
+  async function refreshRegistry() {
+    let docs;
+    try {
+      const res = await fetch(GAMES_REST, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('bad status');
+      const body = await res.json();
+      docs = (body.documents || []).map(d => ({
+        id: String(d.name || '').split('/').pop(),
+        data: fsValue({ mapValue: { fields: d.fields || {} } }),
+      }));
+    } catch { return; }
+    try { localStorage.setItem(REGISTRY_CACHE_KEY, JSON.stringify(docs)); } catch {}
+    campaignRegistry = buildCampaignRegistry(docs);
+
+    const role = currentRole();
+    if (!role) return;
+    if (document.getElementById('campaign-screen').classList.contains('visible')) {
+      // Arrived on a link to a campaign this browser had not heard of yet.
+      if (selectedCampaign(role)) applyRole(role); else renderCampaignPicker();
+    } else if (document.getElementById('app').classList.contains('visible')) {
+      const c = selectedCampaign(role);
+      if (!c) showCampaignPicker();
+      else if (c.legacy === currentCampaign?.legacy) applyRole(role);
+      else location.reload();
+    }
+  }
+
   function chooseRole(role) {
     sessionStorage.setItem('mha-role', role);
-    applyRole(role);
+    rememberCampaignId(null);
+    showCampaignPicker();
   }
 
   function applyRole(role) {
+    const c = selectedCampaign(role);
+    if (!c) { showCampaignPicker(); return; }
     document.getElementById('role-screen').classList.add('hidden');
     document.getElementById('pin-screen').classList.remove('visible');
+    document.getElementById('campaign-screen').classList.remove('visible');
     document.getElementById('app').classList.add('visible');
+    const where = c.setting || c.name;
     if (role === 'player') {
       document.getElementById('dm-only').style.display = 'none';
-      document.getElementById('header-label').textContent = 'U.A. High School — Class 1-A';
+      document.getElementById('header-label').textContent = c.setting ? `${c.setting} — ${c.party}` : c.party;
     } else {
       document.getElementById('dm-only').style.display = '';
-      document.getElementById('header-label').textContent = 'U.A. High School — DM Command';
+      document.getElementById('header-label').textContent = `${where} — DM Command`;
     }
+    applyCampaign(c);
     syncBadgeVisibility();
     startDmOnlyLoads();
+    startCampaignLoads();
   }
 
   function switchRole() {
     sessionStorage.removeItem('mha-role');
+    rememberCampaignId(null);
+    try { history.replaceState(null, '', 'index.html'); } catch {}
+    document.getElementById('campaign-screen').classList.remove('visible');
     pinEntry = '';
     updateDots();
     document.getElementById('pin-error').textContent = '';
@@ -145,6 +311,8 @@
     if (e.key === 'Backspace') pinDelete();
   });
 
+  // A role from earlier in this tab: straight to its campaign if one is
+  // picked and still open to it, otherwise to the picker.
   const saved = sessionStorage.getItem('mha-role');
   if (saved) applyRole(saved);
 
@@ -420,7 +588,6 @@
     wrap.innerHTML = rows.join('');
     wrap.classList.remove('hidden');
   }
-  loadGlance();
 
   async function loadLastSession() {
     if (!document.getElementById('last-session')) return;
@@ -433,6 +600,8 @@
 
        So the fetch itself is now the DM's, not just the element. */
     if (!isDmView()) return;
+    // The first campaign's log; a newer campaign has none of its own yet.
+    if (!currentCampaign || !currentCampaign.legacy) return;
     try {
       const res = await fetch(FS_REST, { cache: 'no-cache' });
       if (!res.ok) throw new Error('bad status');
@@ -449,4 +618,6 @@
   // and for a role picked later applyRole() calls it again.
   booted = true;
   startDmOnlyLoads();
+  startCampaignLoads();
+  refreshRegistry();
 

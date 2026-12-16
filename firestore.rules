@@ -116,6 +116,22 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    /* ── Campaigns ─────────────────────────────────────────────────────
+       The registry behind the dashboard's campaign picker: one document
+       per campaign (see campaign.js). World-readable, because the picker
+       is drawn before anybody signs in and over REST with no credentials
+       at all — the same terms the mha-dnd documents are on. Only the DM
+       makes, renames or archives one.
+
+       The first campaign's data is NOT under here; it stays in mha-dnd,
+       characters and inventories, where it always was. Campaigns created
+       after it will keep theirs in subcollections of their own document,
+       and those get their rules when the pages learn to write there. */
+    match /games/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     match /mha-dnd/{doc} {
       allow read: if true;
       // encounter-state is the shared battle board — an 'editor' role only

@@ -206,3 +206,41 @@ select:focus { border-color: var(--accent); }
   #content { padding: 16px; }
   #grant-panel { grid-template-columns: 1fr; }
 }
+
+/* ── campaigns ──
+   One folded card per campaign; admin.js renders them. The fields reuse
+   .grant-field so the two forms on this page read as one. */
+#campaign-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.campaign-edit {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.campaign-edit[open] { border-color: var(--border-strong); }
+.campaign-edit summary { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.campaign-edit-meta {
+  margin-left: auto;
+  font-size: var(--fs-2xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.campaign-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0 14px;
+  margin: 14px 0 6px;
+}
+.campaign-edit-hint { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
+.campaign-tools { margin-bottom: 12px; }
+.campaign-edit-open {
+  margin-left: 12px;
+  font-size: var(--fs-2xs);
+  color: var(--accent-text);
+}
+#campaign-list + .add-block-btn { margin-bottom: 8px; }
+#campaign-status { min-height: 1em; margin-bottom: 32px; font-size: var(--fs-2xs); line-height: 1.4; }
+#campaign-status.ok   { color: var(--teal-text); }
+#campaign-status.err  { color: var(--red-text); }
+#campaign-status.warn { color: var(--gold-text); }

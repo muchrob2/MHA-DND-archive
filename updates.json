@@ -19,7 +19,7 @@
       "version": "1.0.285",
       "build": 285,
       "date": "2026-12-16",
-      "commit": "e9d34fb",
+      "commit": "d6225da",
       "pr": 185,
       "title": "Each campaign's pages use its own names",
       "tags": [

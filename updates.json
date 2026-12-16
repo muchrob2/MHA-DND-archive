@@ -16,6 +16,22 @@
   ],
   "updates": [
     {
+      "version": "1.0.293",
+      "build": 293,
+      "date": "2026-12-16",
+      "commit": "083b8b1",
+      "pr": 189,
+      "title": "Powers, and Stand types for new campaigns",
+      "tags": [
+        "characters",
+        "toolkit"
+      ],
+      "items": [
+        "Pages now say \"Power\" where they used to say \"quirk\": the character form, the Lab's Power database, the Sheet, Party, Heropad's Powers app and more. The first campaign's own story text still says quirk, and \"Quirk of Character\" is now \"Personal Quirk\".",
+        "The character creator's Power Type list depends on the campaign. The first campaign keeps Emitter, Transformation and Mutant; other campaigns get the Stand types: Power, Ranged, Remote, Ability, Enhancement, Revenge, Independent, Hive and Act."
+      ]
+    },
+    {
       "version": "1.0.291",
       "build": 291,
       "date": "2026-12-16",

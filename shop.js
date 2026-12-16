@@ -782,8 +782,8 @@ document.addEventListener('auth-state-changed', (e) => {
 
 (async () => {
   const [catalog, roster] = await Promise.all([
-    fetch('CAMPAIGN/shop-catalog.json').then(r => r.json()).catch(() => null),
-    fetch('CLASS-1A/roster.json').then(r => r.json()).catch(() => null),
+    campaignFetch('CAMPAIGN/shop-catalog.json').then(r => r.json()).catch(() => null),
+    campaignFetch('CLASS-1A/roster.json').then(r => r.json()).catch(() => null),
   ]);
   if (catalog) CATALOG = catalog;
   ROSTER = (roster?.students || []).filter(s => s.file);

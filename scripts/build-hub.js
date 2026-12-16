@@ -188,13 +188,12 @@ const main = `<main>
        than one that failed to load. -->
   <div id="glance" class="glance hidden"></div>
 
-  <!-- Shown instead of most tiles for any campaign but the first. Its
-       data is its own now (campaign.js), but nearly every tool still builds
-       its party from the first campaign's roster file, so a new campaign's
-       Shop would list Class 1-A. Better an honest gap than that. -->
+  <!-- For the DM of any campaign but the first: where a new one starts.
+       Its party is whoever is added in the class toolkit (campaign.js
+       builds every page's roster from that), so that comes first. -->
   <div id="campaign-setup-note" class="campaign-setup-note hidden">
-    <p class="campaign-setup-title">This campaign is set up, but its tools are not ready yet.</p>
-    <p class="campaign-setup-body">It has its own storage for characters, money and logs, but the tools still build their party from the first campaign&rsquo;s roster. They are hidden here until the next update gives this campaign a roster of its own.</p>
+    <p class="campaign-setup-title">Start with the party.</p>
+    <p class="campaign-setup-body">Open the party roster under <em>Your character</em> and use <em>Add person</em> for each character &mdash; put the players&rsquo; characters in <em>Players</em>. Every other tool builds its list from there. Then, on the admin page, give your players access and press <em>Move inventories</em> so everyone has a purse for the Shop. Loot, Overview and Heat are written for the first campaign and do not appear here.</p>
   </div>
 
 ${players}

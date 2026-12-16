@@ -39,7 +39,12 @@ const LEGACY_CAMPAIGN = Object.freeze({
    `tools` map is keyed by: `tools.heat === false` hides the Heat tile. A
    missing key means on, so a tool added later appears in every existing
    campaign without anybody editing it. What's New is not here — it is the
-   site's changelog, not a campaign's. */
+   site's changelog, not a campaign's.
+
+   `firstOnly`: the tool is the first campaign's written content rather
+   than a tool — its loot table, its world and villains, the Byakko Heat
+   track — all of it in repo files no other campaign has. Those tiles do
+   not appear on any other campaign's dashboard whatever its switches say. */
 const CAMPAIGN_TOOLS = [
   { key: 'table',      name: 'At the Table',  dm: false },
   { key: 'board',      name: 'Battle Board',  dm: false },
@@ -49,13 +54,13 @@ const CAMPAIGN_TOOLS = [
   { key: 'sheet',      name: 'Sheet',         dm: false },
   { key: 'shop',       name: 'Shop',          dm: false },
   { key: 'freetime',   name: 'Free Time',     dm: false },
-  { key: 'heat',       name: 'Heat',          dm: false },
+  { key: 'heat',       name: 'Heat',          dm: false, firstOnly: true },
   { key: 'tonight',    name: 'Run Sheet',     dm: true },
   { key: 'encounter',  name: 'Encounter',     dm: true },
   { key: 'party',      name: 'Party',         dm: true },
-  { key: 'loot',       name: 'Loot',          dm: true },
+  { key: 'loot',       name: 'Loot',          dm: true,  firstOnly: true },
   { key: 'story',      name: 'Story',         dm: true },
-  { key: 'overview',   name: 'Overview',      dm: true },
+  { key: 'overview',   name: 'Overview',      dm: true,  firstOnly: true },
   { key: 'characters', name: 'Characters',    dm: true },
   { key: 'sessionlog', name: 'Session Log',   dm: true },
   { key: 'rules',      name: 'Rules',         dm: false },
@@ -141,6 +146,14 @@ function campaignVisibleTo(c, role) {
 
 function campaignToolOn(c, key) {
   return !(c && c.tools && c.tools[key] === false);
+}
+
+// Whether a tile shows on this campaign's dashboard at all.
+function campaignToolAvailable(c, key) {
+  const t = CAMPAIGN_TOOLS.find(x => x.key === key);
+  if (!t) return false;
+  if (t.firstOnly && !(c && c.legacy)) return false;
+  return campaignToolOn(c, key);
 }
 
 /* The selected campaign: the URL first, so a link or bookmark lands where
@@ -237,6 +250,94 @@ function campaignAssignments(userData, id) {
   };
 }
 
+/* ── The repo's files, per campaign ──────────────────────────────────────
+   Pages used to fetch the first campaign's content straight out of the
+   repo: CLASS-1A/roster.json for the party, a JSON file per student, and
+   CAMPAIGN/* for the story, the cast, the loot and the enemies. Those are
+   that campaign's, not the site's, and a new campaign reading them would
+   be handed Class 1-A.
+
+   campaignFetch() is fetch() for those files:
+
+     first campaign   exactly fetch(), so nothing about it changes.
+     any other        roster.json is answered from the campaign's own
+                      character bundle (below); the rules files every
+                      campaign shares go through; everything else is a 404,
+                      which every caller already treats as "no such file".
+
+   A page that fetches a repo file through anything else is caught by
+   scripts/verify-campaign-scope.js. */
+const CAMPAIGN_SHARED_FILES = ['shop-catalog.json', 'compendium.json', 'board-maps.json'];
+
+function campaignResponse(body, status) {
+  const ok = status === 200;
+  return {
+    ok, status,
+    json: () => (ok ? Promise.resolve(JSON.parse(JSON.stringify(body)))
+      : Promise.reject(new Error('not part of this campaign'))),
+  };
+}
+
+function campaignFileName(url) {
+  return String(url || '').split(/[?#]/)[0].split('/').pop();
+}
+
+/* A campaign after the first has no roster file. Its party is whoever has
+   been added in the class toolkit, which writes them into the campaign's
+   relationships-bundle with a number, a name and a group — so the roster
+   every page asks for is read back out of that. Same shape as roster.json. */
+function campaignRosterFromCharacters(characters, party) {
+  const students = Object.entries(characters || {})
+    .filter(([, c]) => c && c.name && Number.isFinite(Number(c._roster_id)))
+    .map(([file, c]) => ({
+      id: Number(c._roster_id), name: String(c.name), quirk: c.quirk || '',
+      is_pc: !!c.is_pc, file, group: c._group || '',
+    }))
+    .sort((a, b) => a.id - b.id);
+  return { class: party || campaignPartyLabel(), students };
+}
+
+async function campaignRoster() {
+  const db = typeof fbDb !== 'undefined' ? fbDb : null;
+  if (!db) throw new Error('no database on this page');
+  const snap = await campaignDoc(db, 'relationships-bundle').get();
+  const characters = (snap.exists && snap.data() && snap.data().characters) || {};
+  return campaignRosterFromCharacters(characters);
+}
+
+async function campaignFetch(url, opts) {
+  if (isLegacyCampaignId()) return fetch(url, opts);
+  const name = campaignFileName(url);
+  if (CAMPAIGN_SHARED_FILES.includes(name)) return fetch(url, opts);
+  if (name === 'roster.json') {
+    try { return campaignResponse(await campaignRoster(), 200); }
+    catch { return campaignResponse(null, 503); }
+  }
+  return campaignResponse(null, 404);
+}
+
+/* The party's name in this campaign — "Class 1-A" for the first, and
+   whatever the DM called it for any other. Read from the registry copy
+   the dashboard keeps, since pages other than the dashboard never load
+   the registry themselves. */
+function campaignPartyLabel() {
+  if (isLegacyCampaignId()) return LEGACY_CAMPAIGN.party;
+  try {
+    const docs = JSON.parse(localStorage.getItem('mha-campaign-registry') || '[]');
+    const c = buildCampaignRegistry(docs).find(x => x.id === currentCampaignId());
+    if (c) return c.party;
+  } catch {}
+  return 'The Party';
+}
+
+/* An empty character bundle, for a campaign that has none yet. The first
+   campaign falls back to the repo's files when its bundle is missing; any
+   other has no files to fall back to, so it starts from nothing and the
+   first save creates the document. */
+function campaignEmptyBundle() {
+  return { version: 1, characters: {}, relationships: {} };
+}
+
 // A new campaign's id: readable, and safe in a Firestore path and a URL.
 function campaignSlug(name) {
   const base = String(name || 'campaign').toLowerCase()
@@ -252,5 +353,7 @@ if (typeof module !== 'undefined' && module.exports) {
     campaignVisibleTo, campaignToolOn, campaignSlug, campaignIconSvg,
     currentCampaignId, isLegacyCampaignId, campaignDoc, campaignCollection,
     campaignRestDocUrl, campaignAssignments, CAMPAIGN_COLLECTIONS,
+    campaignFetch, campaignRosterFromCharacters, campaignToolAvailable, campaignEmptyBundle, campaignPartyLabel,
+    CAMPAIGN_SHARED_FILES,
   };
 }

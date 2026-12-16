@@ -1324,7 +1324,7 @@ async function loadMyCharacters() {
   // The catalogue is a static file, and it is only needed for pricing
   // something crafted — so a failure here costs the price comparison and
   // nothing else.
-  try { shopCatalog = await fetch('CAMPAIGN/shop-catalog.json').then(r => r.json()); } catch {}
+  try { shopCatalog = await campaignFetch('CAMPAIGN/shop-catalog.json').then(r => r.json()); } catch {}
   labCharsLoaded = true;
   render();
 }

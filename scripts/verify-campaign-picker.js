@@ -194,8 +194,14 @@ const visible = (env, id) => env.el(id).classList.contains('visible');
       && env.el('campaign-name').textContent === 'Night Shift'
       && env.el('party-label').textContent === 'The Crew',
     env.el('header-label').textContent);
-  check('and the note saying its tools are not connected yet',
-    !env.el('campaign-setup-note').classList.contains('hidden'));
+  check('a player is not shown the DM\'s where-to-start note',
+    env.el('campaign-setup-note').classList.contains('hidden'));
+  const dmEnv = boot({ role: 'dm', url: '?c=night-shift', registry });
+  check('the DM of a new campaign is shown where to start',
+    !dmEnv.el('campaign-setup-note').classList.contains('hidden'));
+  const dmFirst = boot({ role: 'dm', campaign: 'class-1a' });
+  check('and the DM of the first campaign is not',
+    dmFirst.el('campaign-setup-note').classList.contains('hidden'));
   check('and it reads nothing of the first campaign — no glance, no recap',
     !env.fetched.some(u => /mha-dnd\//.test(u)), env.fetched.join(' '));
 
@@ -209,10 +215,22 @@ const visible = (env, id) => env.el(id).classList.contains('visible');
     !back.session.has('mha-campaign') && !back.session.has('mha-role'));
 }
 
+/* ── which tiles a campaign gets ── */
 {
-  const src = read('index.js');
-  check('the non-first-campaign tool filter only lets through tools that hold no campaign data',
-    /const STATIC_TOOLS = \['rules', 'handbook'\];/.test(src));
+  const [first, other] = C.buildCampaignRegistry([
+    { id: 'night-shift', data: { name: 'Night Shift', status: 'active', tools: { shop: false } } },
+  ]).sort((a, b) => (a.legacy ? -1 : 1));
+  const firstOnly = C.CAMPAIGN_TOOLS.filter(t => t.firstOnly).map(t => t.key);
+  check('the first campaign\'s own content is marked as such',
+    ['heat', 'loot', 'overview'].every(k => firstOnly.includes(k)) && firstOnly.length === 3, firstOnly.join(', '));
+  check('the first campaign gets every tool',
+    C.CAMPAIGN_TOOLS.every(t => C.campaignToolAvailable(first, t.key)));
+  check('another campaign never gets the first one\'s content',
+    firstOnly.every(k => !C.campaignToolAvailable(other, k)));
+  check('it gets every other tool unless its DM switched it off',
+    C.CAMPAIGN_TOOLS.filter(t => !t.firstOnly).every(t => C.campaignToolAvailable(other, t.key) === (t.key !== 'shop')));
+  check('and the dashboard decides with that, not a list of its own',
+    /campaignToolAvailable\(c, t\.dataset\.tool\)/.test(read('index.js')));
 }
 
 /* ── 6. every tile a campaign can switch off ── */

@@ -92,7 +92,7 @@ async function charLoadAll(db, opts) {
   const bundleDoc = campaignDoc(db, 'relationships-bundle');
   const inventories = campaignCollection(db, 'inventories');
 
-  const roster = await fetch(base + 'CLASS-1A/roster.json')
+  const roster = await campaignFetch(base + 'CLASS-1A/roster.json')
     .then(r => r.json()).catch(() => null);
   const students = ((roster && roster.students) || []).filter(s => s.file);
 
@@ -119,7 +119,7 @@ async function charLoadAll(db, opts) {
   } else {
     source = 'local';
     const loaded = await Promise.all(students.map(s =>
-      fetch(base + 'CLASS-1A/' + s.file).then(r => r.json())
+      campaignFetch(base + 'CLASS-1A/' + s.file).then(r => r.json())
         .then(c => { c._file = s.file; c._rosterId = s.id; return c; })
         .catch(() => null)));
     chars = loaded.filter(Boolean);

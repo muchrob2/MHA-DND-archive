@@ -378,8 +378,17 @@ async function loadCampaigns() {
   } catch {
     // Offline, signed out, or no document: the static file is whole.
     shardedMode = false;
-    const res = await fetch('CAMPAIGN/campaigns.json');
-    const d = await res.json();
+    // A campaign other than the first has no static file behind it
+    // (campaignFetch says 404); no document there means no story yet,
+    // which is an empty library rather than an error.
+    let d = { campaigns: [] };
+    try {
+      const res = await campaignFetch('CAMPAIGN/campaigns.json');
+      if (res.ok) d = await res.json();
+      else if (isLegacyCampaignId()) throw new Error('bad status');
+    } catch (e) {
+      if (isLegacyCampaignId()) throw e;
+    }
     for (const c of d.campaigns || []) hydrated.add(c.id);
     return d;
   }
@@ -408,7 +417,7 @@ async function hydrate(id) {
       // migration and not given content, or a failed read. The static file
       // is the same fallback loadCampaigns() uses.
       try {
-        const res = await fetch('CAMPAIGN/campaigns.json');
+        const res = await campaignFetch('CAMPAIGN/campaigns.json');
         const d = await res.json();
         content = (d.campaigns || []).find(c => c.id === id) || {};
       } catch { content = {}; }

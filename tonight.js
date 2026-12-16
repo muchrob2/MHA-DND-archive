@@ -164,7 +164,7 @@ async function loadAll() {
     sources.campaigns = 'live';
   } catch {
     try {
-      campaigns = (await fetch('CAMPAIGN/campaigns.json').then(r => r.json())).campaigns || [];
+      campaigns = (await campaignFetch('CAMPAIGN/campaigns.json').then(r => r.json())).campaigns || [];
       sources.campaigns = 'bundled';
     } catch { sources.campaigns = 'none'; }
   }
@@ -187,7 +187,7 @@ async function loadAll() {
   // The encounter presets are a static file — no Firestore copy of them
   // exists, which is why this one is a plain fetch.
   try {
-    const d = await fetch('CAMPAIGN/enemies.json').then(r => r.json());
+    const d = await campaignFetch('CAMPAIGN/enemies.json').then(r => r.json());
     groups = d.groups || [];
     sources.encounters = 'bundled';
   } catch { sources.encounters = 'none'; }

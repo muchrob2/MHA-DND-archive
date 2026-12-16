@@ -312,7 +312,7 @@ async function loadJobs() {
   } catch {}
   if (!campaignDoc) {
     try {
-      campaignDoc = await fetch('CAMPAIGN/campaigns.json').then(r => r.json());
+      campaignDoc = await campaignFetch('CAMPAIGN/campaigns.json').then(r => r.json());
       jobSource = 'bundled';
     } catch { jobSource = 'none'; }
   }

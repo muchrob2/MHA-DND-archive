@@ -64,11 +64,11 @@ async function loadCharacterDocs() {
 async function loadStaticCharacters() {
   // Fire every top-level fetch at once; only the per-student CLASS-1A files
   // genuinely depend on roster.json resolving first.
-  const rosterPromise = fetch('CLASS-1A/roster.json').then(r => r.json()).catch(() => null);
-  const class1bPromise = fetch('CAMPAIGN/class1b.json').then(r => r.json()).catch(() => null);
-  const teachersPromise = fetch('CAMPAIGN/teachers.json').then(r => r.json()).catch(() => null);
-  const villainsPromise = fetch('CAMPAIGN/villains.json').then(r => r.json()).catch(() => null);
-  const npcsPromise = fetch('CAMPAIGN/npcs.json').then(r => r.json()).catch(() => null);
+  const rosterPromise = campaignFetch('CLASS-1A/roster.json').then(r => r.json()).catch(() => null);
+  const class1bPromise = campaignFetch('CAMPAIGN/class1b.json').then(r => r.json()).catch(() => null);
+  const teachersPromise = campaignFetch('CAMPAIGN/teachers.json').then(r => r.json()).catch(() => null);
+  const villainsPromise = campaignFetch('CAMPAIGN/villains.json').then(r => r.json()).catch(() => null);
+  const npcsPromise = campaignFetch('CAMPAIGN/npcs.json').then(r => r.json()).catch(() => null);
 
   const out = [];
 
@@ -76,7 +76,7 @@ async function loadStaticCharacters() {
   if (roster) {
     const students = (roster.students || []).filter(s => s.file);
     const class1aFiles = await Promise.all(students.map(s =>
-      fetch('CLASS-1A/' + s.file).then(r => r.json()).catch(() => null)
+      campaignFetch('CLASS-1A/' + s.file).then(r => r.json()).catch(() => null)
     ));
     for (const char of class1aFiles) {
       if (char) { char._type = 'Student (1-A)'; out.push(char); }

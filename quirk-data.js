@@ -158,7 +158,7 @@ async function quirkLoadAll(db, opts) {
   };
   const push = collect;    // the repo jobs below read better with this name
 
-  const getJson = (path) => fetch(base + path).then(r => {
+  const getJson = (path) => campaignFetch(base + path).then(r => {
     if (!r.ok) throw new Error('bad status');
     return r.json();
   });

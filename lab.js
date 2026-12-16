@@ -878,7 +878,7 @@ function renderQuirks() {
   const count = document.getElementById('lab-quirk-count');
   if (count) {
     count.textContent = labQuirksLoaded
-      ? (shown.length === labQuirks.length ? `${labQuirks.length} quirks` : `${shown.length} of ${labQuirks.length}`)
+      ? (shown.length === labQuirks.length ? `${labQuirks.length} powers` : `${shown.length} of ${labQuirks.length}`)
       : 'loading…';
   }
   const srcNote = document.getElementById('lab-sources');
@@ -896,8 +896,8 @@ function quirksHtml() {
   return `<div class="lb-quirks">
       <div class="lb-quirk-controls">
         <input id="lab-quirk-search" type="search" value="${escHtml(labQuirkQuery)}"
-          placeholder="Search every quirk, ability and weakness…"
-          oninput="setQuirkQuery(this.value)" aria-label="Search the quirk database">
+          placeholder="Search every power, ability and weakness…"
+          oninput="setQuirkQuery(this.value)" aria-label="Search the power database">
       </div>
       <div id="lab-facets"></div>
       <p id="lab-sources" class="lb-sources"></p>
@@ -963,7 +963,7 @@ function statStripHtml(c) {
   const stats = [
     ['HP', c.HP], ['AC', c.AC], ['Speed', c.speed],
     ['Prof', charSigned(charProfBonus(c))],
-    ['Quirk DC', c.quirk_save_DC],
+    ['Power DC', c.quirk_save_DC],
     ['Passive', charPassive(c, 'WIS')],
   ].filter(([, v]) => v != null && String(v).trim() !== '');
   return `<div class="lb-stats">
@@ -1037,7 +1037,7 @@ function mineHtml() {
       you — it takes one checkbox on the admin page. If you are not signed in, sign in
       with the button at the top of the page.</p>
       <p class="lb-empty">Everything else in the Lab works without signing in: the
-      workbench, and the quirk database.</p>
+      workbench, and the power database.</p>
     </div>`;
   }
   const c = labCurrentChar();
@@ -1066,7 +1066,7 @@ function mineHtml() {
     ${statStripHtml(c)}
 
     ${(c.quirk_mechanics || {}).weakness ? `<p class="lb-char-weak">
-      <span>Your quirk's weakness</span>${escHtml(c.quirk_mechanics.weakness)}</p>` : ''}
+      <span>Your power's weakness</span>${escHtml(c.quirk_mechanics.weakness)}</p>` : ''}
 
     ${CHAR_COSTS.map(cost => {
       const rows = grouped[cost];
@@ -1078,7 +1078,7 @@ function mineHtml() {
     }).join('')}
 
     <p class="lb-foot">
-      Your quirk's abilities and your carried gear come from your character as the DM has
+      Your power's abilities and your carried gear come from your character as the DM has
       it; the rest are the standard options every character has, out of the
       <a href="rules.html">rules reference</a>. ${escHtml(labCharSource === 'local'
         ? 'Read from the bundled copy — the live one could not be reached, so this may be out of date.'
@@ -1267,7 +1267,7 @@ function render() {
   const tabs = document.getElementById('lab-tabs');
   if (tabs) {
     tabs.innerHTML = [['mine', 'Your character'], ['bench', 'Workbench'],
-      ['record', 'Your record'], ['quirks', 'Quirk database']]
+      ['record', 'Your record'], ['quirks', 'Power database']]
       .map(([id, label]) =>
         `<button class="lb-tab${labView === id ? ' sel' : ''}" onclick="setView('${id}')">${label}</button>`).join('');
   }

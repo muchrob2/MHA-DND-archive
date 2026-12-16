@@ -360,7 +360,7 @@ function quirkMechanicsHtml(mech) {
       + `<div>${escHtml(a.description||'')}</div></div>`;
   }).join('');
   return `<div class="detail-section">
-    <div class="detail-label">Quirk Mechanics${mech.source ? ` — ${escHtml(mech.source)}` : ''}</div>
+    <div class="detail-label">Power Mechanics${mech.source ? ` — ${escHtml(mech.source)}` : ''}</div>
     <div class="detail-body">
       ${mech.weakness ? `<div><strong>Weakness</strong> ${escHtml(mech.weakness)}</div>` : ''}
       ${abilities}
@@ -392,13 +392,13 @@ function showDetail(idx) {
     <span class="modal-close" onclick="closeModal()" role="button" tabindex="0" aria-label="Close">✕</span>
     <h2 id="modal-title">${escHtml(c.name)}</h2>
     <div class="modal-sub">${escHtml(c._type||'')}${c.role ? ' — ' + escHtml(c.role) : ''}</div>
-    <div class="detail-section"><div class="detail-label">Quirk</div><div class="detail-body">${escHtml(c.quirk||'—')}${(c.quirk_type||c.quirk_rarity) ? ` <span style="color:var(--text-dim);">(${[c.quirk_type,c.quirk_rarity].filter(Boolean).map(escHtml).join(' · ')})</span>` : ''}</div></div>
+    <div class="detail-section"><div class="detail-label">Power</div><div class="detail-body">${escHtml(c.quirk||'—')}${(c.quirk_type||c.quirk_rarity) ? ` <span style="color:var(--text-dim);">(${[c.quirk_type,c.quirk_rarity].filter(Boolean).map(escHtml).join(' · ')})</span>` : ''}</div></div>
     ${quirkMechanicsHtml(c.quirk_mechanics)}
     ${appearance ? `<div class="detail-section"><div class="detail-label">Appearance</div><div class="detail-body">${escHtml(appearance)}</div></div>` : ''}
     ${personality ? `<div class="detail-section"><div class="detail-label">Personality</div><div class="detail-body">${escHtml(personality)}</div></div>` : ''}
     ${personalityObj.in_class ? `<div class="detail-section"><div class="detail-label">In Class</div><div class="detail-body">${escHtml(personalityObj.in_class)}</div></div>` : ''}
     ${personalityObj.in_combat ? `<div class="detail-section"><div class="detail-label">In Combat</div><div class="detail-body">${escHtml(personalityObj.in_combat)}</div></div>` : ''}
-    ${personalityObj.quirk_of_character ? `<div class="detail-section"><div class="detail-label">Quirk of Character</div><div class="detail-body">${escHtml(personalityObj.quirk_of_character)}</div></div>` : ''}
+    ${personalityObj.quirk_of_character ? `<div class="detail-section"><div class="detail-label">Personal Quirk</div><div class="detail-body">${escHtml(personalityObj.quirk_of_character)}</div></div>` : ''}
     ${dmNotesHtml(c.dm_notes)}
     ${bonus ? `<div class="detail-section"><div class="detail-label">Bonus Features / Notes</div><div class="detail-body">${escHtml(bonus)}</div></div>` : ''}
     ${(c.tags||[]).length ? `<div class="detail-section"><div class="detail-label">Tags</div><div class="detail-body">${c.tags.map(t => `<span class="tag-chip">${escHtml(t)}</span>`).join(' ')}</div></div>` : ''}
@@ -433,6 +433,19 @@ function closeModal() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.getElementById('modal-overlay').classList.contains('open')) closeModal();
 });
+
+/* The Power Type choices depend on the campaign. The first campaign is My
+   Hero Academia, so its powers are quirks; every other campaign gets the Stand
+   types from the JoJo ruleset. A character saved with a type that isn't in
+   this campaign's list keeps it as an extra option, so opening and saving the
+   form never silently clears it. Stored as quirk_type either way — the field
+   name is shared by every page that reads characters. */
+const QUIRK_TYPES = ['Emitter', 'Transformation', 'Mutant'];
+const STAND_TYPES = ['Power', 'Ranged', 'Remote', 'Ability', 'Enhancement', 'Revenge', 'Independent', 'Hive', 'Act'];
+function powerTypeOptions(current) {
+  const list = isLegacyCampaignId() ? QUIRK_TYPES : STAND_TYPES;
+  return ['', ...list, ...(current && !list.includes(current) ? [current] : [])];
+}
 
 let abilityRowCount = 0;
 
@@ -475,20 +488,20 @@ function characterFormHtml(c, defaultFolderId) {
     </div>
 
     <div class="form-fieldset">
-      <div class="form-fieldset-label">Quirk</div>
-      <div class="form-row"><label>Quirk Name</label><input class="form-input" id="nc-quirk" type="text" placeholder="Quirk name" value="${escHtml(c.quirk||'')}"></div>
-      <div class="form-row"><label>Quirk Type</label>
+      <div class="form-fieldset-label">Power</div>
+      <div class="form-row"><label>Power Name</label><input class="form-input" id="nc-quirk" type="text" placeholder="Power name" value="${escHtml(c.quirk||'')}"></div>
+      <div class="form-row"><label>Power Type</label>
         <select class="form-select" id="nc-quirk-type">
-          ${['', 'Emitter', 'Transformation', 'Mutant'].map(t => `<option value="${t}" ${t===(c.quirk_type||'')?'selected':''}>${t||'—'}</option>`).join('')}
+          ${powerTypeOptions(c.quirk_type || '').map(t => `<option value="${escHtml(t)}" ${t===(c.quirk_type||'')?'selected':''}>${escHtml(t)||'—'}</option>`).join('')}
         </select>
       </div>
-      <div class="form-row"><label>Quirk Rarity</label>
+      <div class="form-row"><label>Power Rarity</label>
         <select class="form-select" id="nc-quirk-rarity">
           ${['', 'Common', 'Uncommon', 'Rare', 'Very Rare'].map(r => `<option value="${r}" ${r===(c.quirk_rarity||'')?'selected':''}>${r||'—'}</option>`).join('')}
         </select>
       </div>
-      <div class="form-row"><label>Quirk Weakness</label><textarea class="form-textarea" id="nc-weakness" placeholder="The drawback or cost of using this quirk">${escHtml(mech.weakness||'')}</textarea></div>
-      <div class="form-row"><label>Quirk Abilities</label></div>
+      <div class="form-row"><label>Power Weakness</label><textarea class="form-textarea" id="nc-weakness" placeholder="The drawback or cost of using this power">${escHtml(mech.weakness||'')}</textarea></div>
+      <div class="form-row"><label>Power Abilities</label></div>
       <div id="nc-abilities-list">
         ${abilities.map(a => abilityRowHtml(a)).join('')}
       </div>
@@ -500,7 +513,7 @@ function characterFormHtml(c, defaultFolderId) {
       <div class="form-fieldset-label">Appearance</div>
       <div class="form-row"><label>Hair</label><input class="form-input" id="nc-app-hair" type="text" placeholder="Hair description" value="${escHtml(appearanceObj.hair||'')}"></div>
       <div class="form-row"><label>Build</label><input class="form-input" id="nc-app-build" type="text" placeholder="Body build / silhouette" value="${escHtml(appearanceObj.build||'')}"></div>
-      <div class="form-row"><label>Other</label><textarea class="form-textarea" id="nc-app-other" placeholder="Quirk-related features, distinguishing marks, etc.">${escHtml(appearanceObj.other||appearanceFlat)}</textarea></div>
+      <div class="form-row"><label>Other</label><textarea class="form-textarea" id="nc-app-other" placeholder="Power-related features, distinguishing marks, etc.">${escHtml(appearanceObj.other||appearanceFlat)}</textarea></div>
     </div>
 
     <div class="form-fieldset">
@@ -508,7 +521,7 @@ function characterFormHtml(c, defaultFolderId) {
       <div class="form-row"><label>Summary</label><textarea class="form-textarea" id="nc-pers-summary" placeholder="Overall personality">${escHtml(personalityObj.summary||personalityFlat)}</textarea></div>
       <div class="form-row"><label>In Class</label><textarea class="form-textarea" id="nc-pers-inclass" placeholder="How they behave day-to-day at school">${escHtml(personalityObj.in_class||'')}</textarea></div>
       <div class="form-row"><label>In Combat</label><textarea class="form-textarea" id="nc-pers-incombat" placeholder="How they behave/think mid-fight">${escHtml(personalityObj.in_combat||'')}</textarea></div>
-      <div class="form-row"><label>Quirk of Character</label><textarea class="form-textarea" id="nc-pers-quirkchar" placeholder="A personal quirk/habit unrelated to their Quirk power">${escHtml(personalityObj.quirk_of_character||'')}</textarea></div>
+      <div class="form-row"><label>Personal Quirk</label><textarea class="form-textarea" id="nc-pers-quirkchar" placeholder="A personal habit or quirk, unrelated to their Power">${escHtml(personalityObj.quirk_of_character||'')}</textarea></div>
     </div>
 
     <div class="form-fieldset">

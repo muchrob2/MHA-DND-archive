@@ -187,7 +187,7 @@ function buildFilterBar(bodyEl, groups, placeholder) {
 
   let html = `<div class="filter-bar" id="${fId}">
     <div class="filter-row">
-      <input class="filter-search" placeholder="${placeholder||'Search by name or quirk…'}" oninput="applyCharFilters('${fId}','${countId}','${noResId}')">
+      <input class="filter-search" placeholder="${placeholder||'Search by name or power…'}" oninput="applyCharFilters('${fId}','${countId}','${noResId}')">
       <span class="filter-count" id="${countId}"></span>
     </div>`;
 
@@ -850,7 +850,7 @@ function buildTeacherCard(t) {
         <span class="tag tag-gold">${escHtml(t.quirk||'')}</span>
         <span class="tag tag-primary">${escHtml(t.quirk_type||'')}</span>
       </div>
-      ${t.quirk_summary?`<div class="person-section"><div class="person-section-label">Quirk</div><div class="person-section-body">${escHtml(t.quirk_summary)}</div></div>`:''}
+      ${t.quirk_summary?`<div class="person-section"><div class="person-section-label">Power</div><div class="person-section-body">${escHtml(t.quirk_summary)}</div></div>`:''}
       <div class="person-section"><div class="person-section-label">Appearance</div><div class="person-section-body">${escHtml(t.appearance||'')}</div></div>
       <div class="person-section"><div class="person-section-label">Personality</div><div class="person-section-body">${escHtml(t.personality||'')}</div></div>
       <span class="collapse-btn" onclick="toggleCollapse('${dId}',this)">▶ DM notes &amp; teaching style</span>
@@ -887,7 +887,7 @@ function renderVillainCard(v, accentColor, factionId) {
         <span class="tag tag-red">${escHtml(v.quirk||'')}</span>
         <span class="tag tag-amber">${escHtml(v.quirk_rarity||'')}</span>
       </div>
-      ${v.quirk_summary?`<div class="person-section"><div class="person-section-label">Quirk</div><div class="person-section-body">${escHtml(v.quirk_summary)}</div></div>`:''}
+      ${v.quirk_summary?`<div class="person-section"><div class="person-section-label">Power</div><div class="person-section-body">${escHtml(v.quirk_summary)}</div></div>`:''}
       <div class="person-section"><div class="person-section-label">Appearance</div><div class="person-section-body">${escHtml(v.appearance||'')}</div></div>
       <div class="person-section"><div class="person-section-label">Personality</div><div class="person-section-body">${escHtml(v.personality||'')}</div></div>
       <span class="collapse-btn" onclick="toggleCollapse('${dId}',this)">▶ Combat, stat block &amp; DM notes</span>
@@ -972,7 +972,7 @@ function renderVillains(data, el) {
             <span class="tag" style="background:var(--v-solo-chip);color:var(--v-solo-dim);border:1px solid var(--v-solo-border-strong);">${escHtml(v.quirk||'')}</span>
             <span class="tag" style="background:var(--v-solo-chip);color:var(--v-solo-faint);border:1px solid var(--v-solo-border);">${escHtml(v.quirk_rarity||'')}</span>
           </div>
-          <div class="person-section" style="border-top-color:var(--v-solo-border);"><div class="person-section-label" style="color:var(--v-solo-faint);">Quirk</div><div class="person-section-body" style="color:var(--v-solo-body);">${escHtml(v.quirk_summary||'')}</div></div>
+          <div class="person-section" style="border-top-color:var(--v-solo-border);"><div class="person-section-label" style="color:var(--v-solo-faint);">Power</div><div class="person-section-body" style="color:var(--v-solo-body);">${escHtml(v.quirk_summary||'')}</div></div>
           <div class="person-section" style="border-top-color:var(--v-solo-border);"><div class="person-section-label" style="color:var(--v-solo-faint);">Appearance</div><div class="person-section-body" style="color:var(--v-solo-body);">${escHtml(v.appearance||'')}</div></div>
           <div class="person-section" style="border-top-color:var(--v-solo-border);"><div class="person-section-label" style="color:var(--v-solo-faint);">Personality</div><div class="person-section-body" style="color:var(--v-solo-body);">${escHtml(v.personality||'')}</div></div>
           <div class="person-section" style="border-top-color:var(--v-solo-border);"><div class="person-section-label" style="color:var(--v-solo-faint);">Combat style</div><div class="person-section-body" style="color:var(--v-solo-body);">${escHtml(v.combat_style||'')}</div></div>
@@ -1006,7 +1006,7 @@ function renderVillains(data, el) {
   }));
   buildFilterBar(el, [
     { key:'faction', label:'Faction', options: [{label:'Solo',value:'solo'}, ...factionOpts] },
-    { key:'qt',     label:'Quirk Type', options:[{label:'Emitter',value:'emitter'},{label:'Transformation',value:'transformation'}] },
+    { key:'qt',     label:'Power Type', options:[{label:'Emitter',value:'emitter'},{label:'Transformation',value:'transformation'}] },
     { key:'rarity', label:'Rarity',    options:[{label:'Uncommon',value:'uncommon'},{label:'Rare',value:'rare'},{label:'Very Rare',value:'very-rare'},{label:'Legendary',value:'legendary'},{label:'Unique',value:'unique'}] },
   ], 'Search villains…');
 }
@@ -1044,14 +1044,14 @@ function buildClass1ACard(s, charMap) {
         ${ch.quirk_rarity?`<span class="tag tag-gold">${escHtml(ch.quirk_rarity)}</span>`:''}
       </div>
       ${s.personality_tag?`<div style="font-size:12px;color:var(--text-dim);margin:4px 0 0;font-style:italic;">"${escHtml(s.personality_tag)}"</div>`:''}
-      ${qm.source||ch.quirk_summary?`<div class="person-section"><div class="person-section-label">Quirk</div><div class="person-section-body">${escHtml(ch.quirk_summary||qm.source||'')}</div></div>`:''}
+      ${qm.source||ch.quirk_summary?`<div class="person-section"><div class="person-section-label">Power</div><div class="person-section-body">${escHtml(ch.quirk_summary||qm.source||'')}</div></div>`:''}
       ${appText?`<div class="person-section"><div class="person-section-label">Appearance</div><div class="person-section-body">${escHtml(appText)}</div></div>`:''}
       ${perText?`<div class="person-section"><div class="person-section-label">Personality</div><div class="person-section-body">${escHtml(perText)}</div></div>`:''}
       <span class="collapse-btn" onclick="toggleCollapse('${dId}',this)">▶ Stats, moves &amp; DM notes</span>
       <div class="collapsible" id="${dId}">
         ${per.in_class||per.in_combat?`<div class="person-section"><div class="person-section-label">Behaviour</div><div class="person-section-body">${[per.in_class&&`<strong>In class:</strong> ${escHtml(per.in_class)}`,per.in_combat&&`<strong>In combat:</strong> ${escHtml(per.in_combat)}`].filter(Boolean).join('<br>')}</div></div>`:''}
-        ${qm.weakness?`<div class="person-section"><div class="person-section-label">Quirk weakness</div><div class="person-section-body">${escHtml(qm.weakness)}</div></div>`:''}
-        ${abi.length?`<div class="person-section"><div class="person-section-label">Quirk abilities</div><ul style="margin:4px 0 0;padding-left:16px;">${abi.map(a=>`<li style="font-size:12px;color:var(--text-muted);margin-bottom:4px;"><strong>${escHtml(a.name)}</strong> <em>(${escHtml(a.type||'')})</em><br>${escHtml(a.description||'')}</li>`).join('')}</ul></div>`:''}
+        ${qm.weakness?`<div class="person-section"><div class="person-section-label">Power weakness</div><div class="person-section-body">${escHtml(qm.weakness)}</div></div>`:''}
+        ${abi.length?`<div class="person-section"><div class="person-section-label">Power abilities</div><ul style="margin:4px 0 0;padding-left:16px;">${abi.map(a=>`<li style="font-size:12px;color:var(--text-muted);margin-bottom:4px;"><strong>${escHtml(a.name)}</strong> <em>(${escHtml(a.type||'')})</em><br>${escHtml(a.description||'')}</li>`).join('')}</ul></div>`:''}
         ${Object.keys(ab).length>1?`<div class="person-section"><div class="person-section-label">Stats — Lv ${ch.level||'?'} · HP ${ch.HP||'?'} · AC ${ch.AC||'?'}</div>
           <div class="stat-grid">${CLASS1A_STAT_KEYS.map(k=>ab[k]!=null?`<div class="stat-chip"><span class="stat-chip-label">${k}</span><span class="stat-chip-val">${ab[k]}</span></div>`:'').join('')}</div>
         </div>`:''}
@@ -1079,7 +1079,7 @@ function buildClass1BCard(s) {
         <span class="tag tag-teal">${escHtml(s.quirk||'')}</span>
         ${s.rival_in_1a?`<span class="tag tag-primary">Rivals: ${escHtml(s.rival_in_1a)}</span>`:''}
       </div>
-      <div class="person-section"><div class="person-section-label">Quirk</div><div class="person-section-body">${escHtml(s.quirk_summary||'')}</div></div>
+      <div class="person-section"><div class="person-section-label">Power</div><div class="person-section-body">${escHtml(s.quirk_summary||'')}</div></div>
       <div class="person-section"><div class="person-section-label">Personality</div><div class="person-section-body">${escHtml(s.personality||'')}</div></div>
       <div class="person-section"><div class="person-section-label">Rivalry with ${escHtml(s.rival_in_1a||'')}</div><div class="person-section-body">${escHtml(s.rivalry_dynamic||'')}</div></div>
       <div class="person-section"><div class="person-section-label">Tier 1 appearance</div><div class="person-section-body">${escHtml(s.tier1_appearance||'')}</div></div>
@@ -1221,11 +1221,11 @@ function renderNPCs(data, el) {
           <div class="person-alias">${escHtml(c.role || '')}</div>
           <div class="person-tags">
             <span class="tag ${tagClass}">${escHtml(c.category)}</span>
-            ${c.quirk ? `<span class="tag tag-gold">${escHtml(c.quirk)}</span>` : '<span class="tag" style="background:var(--surface2);color:var(--text-dim);">No quirk</span>'}
+            ${c.quirk ? `<span class="tag tag-gold">${escHtml(c.quirk)}</span>` : '<span class="tag" style="background:var(--surface2);color:var(--text-dim);">No power</span>'}
             ${c.quirk_type ? `<span class="tag" style="background:var(--surface2);color:var(--text-muted);">${escHtml(c.quirk_type)}</span>` : ''}
             ${c.quirk_rarity ? `<span class="tag" style="background:var(--surface2);color:var(--text-dim);font-size:10px;">${escHtml(c.quirk_rarity)}</span>` : ''}
           </div>
-          ${c.quirk_summary ? `<div class="person-section"><div class="person-section-label">Quirk</div><div class="person-section-body">${escHtml(c.quirk_summary)}</div></div>` : ''}
+          ${c.quirk_summary ? `<div class="person-section"><div class="person-section-label">Power</div><div class="person-section-body">${escHtml(c.quirk_summary)}</div></div>` : ''}
           <div class="person-section"><div class="person-section-label">Appearance</div><div class="person-section-body">${escHtml(c.appearance || '')}</div></div>
           <div class="person-section"><div class="person-section-label">Personality</div><div class="person-section-body">${escHtml(c.personality || '')}</div></div>
           <div class="person-section"><div class="person-section-label">Campaign hook</div><div class="person-section-body" style="color:var(--primary-text);background:var(--primary-light);border-radius:var(--radius);padding:6px 8px;">${escHtml(c.campaign_hook || '')}</div></div>
@@ -1245,7 +1245,7 @@ function renderNPCs(data, el) {
   applyHiddenOnLoad(el);
   buildFilterBar(el, [
     { key:'cat',    label:'Type',       options:[{label:'Pro Hero',value:'pro-hero'},{label:'Civilian',value:'civilian'},{label:'Student',value:'student'},{label:'Commission',value:'commission-official'}] },
-    { key:'qt',     label:'Quirk Type', options:[{label:'Emitter',value:'emitter'},{label:'Transformation',value:'transformation'},{label:'No Quirk',value:''}] },
+    { key:'qt',     label:'Power Type', options:[{label:'Emitter',value:'emitter'},{label:'Transformation',value:'transformation'},{label:'No Power',value:''}] },
     { key:'rarity', label:'Rarity',     options:[{label:'Common',value:'common'},{label:'Uncommon',value:'uncommon'},{label:'Rare',value:'rare'},{label:'Very Rare',value:'very-rare'}] },
   ], 'Search characters…');
 }

@@ -86,7 +86,7 @@ function statsHtml(c) {
   const stats = [
     ['HP', c.HP], ['AC', c.AC], ['Speed', c.speed],
     ['Prof.', charSigned(charProfBonus(c))],
-    ['Quirk DC', c.quirk_save_DC], ['Quirk save', c.quirk_ability],
+    ['Power DC', c.quirk_save_DC], ['Power save', c.quirk_ability],
     ['Level', c.level],
   ];
   return stats.filter(([, v]) => v != null && String(v).trim() !== '')
@@ -99,7 +99,7 @@ function statsHtml(c) {
 function abilitiesHtml(c) {
   const list = (c.quirk_mechanics || {}).abilities;
   if (!Array.isArray(list) || !list.length) {
-    return '<p class="sh-empty">No quirk abilities recorded.</p>';
+    return '<p class="sh-empty">No power abilities recorded.</p>';
   }
   return list.map(a => `<div class="sh-ability">
     <div class="sh-ability-head">
@@ -177,7 +177,7 @@ function renderSheet() {
     </section>
 
     <section class="sh-block">
-      <h2 class="sh-h2">Quirk — ${escHtml(c.quirk || 'none recorded')}</h2>
+      <h2 class="sh-h2">Power — ${escHtml(c.quirk || 'none recorded')}</h2>
       ${(c.quirk_mechanics || {}).weakness
         ? `<p class="sh-weakness"><strong>Weakness.</strong> ${escHtml(c.quirk_mechanics.weakness)}</p>` : ''}
       ${abilitiesHtml(c)}

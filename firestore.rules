@@ -12,6 +12,13 @@ service cloud.firestore {
       return request.auth != null && userDoc().role == 'editor'
         && id in userDoc().editableCharacterIds;
     }
+    // The Maps tab (maps.js): the list players see, the DM's hidden list, and
+    // one document per map image. Only the DM may write any of them — a player
+    // in the campaign can write most state documents, but not these.
+    function isMapDoc(doc) {
+      return doc == 'maps' || doc == 'maps-hidden' || doc.matches('map-.+');
+    }
+
     function isEditor() {
       return request.auth != null && userDoc().role == 'editor';
     }
@@ -152,7 +159,7 @@ service cloud.firestore {
         allow read: if true;
         allow write: if isAdmin()
           || (playsIn(g) && doc != 'encounter-state' && doc != 'masaranking'
-              && doc != 'heat');
+              && doc != 'heat' && !isMapDoc(doc));
       }
 
       match /characters/{id} {
@@ -197,7 +204,7 @@ service cloud.firestore {
       // per-player heropad-* pads) keeps the existing admin-or-editor policy.
       allow write: if isAdmin()
         || (isEditor() && doc != 'encounter-state' && doc != 'masaranking'
-            && doc != 'heat');
+            && doc != 'heat' && !isMapDoc(doc));
     }
   }
 }

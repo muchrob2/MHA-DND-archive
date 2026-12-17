@@ -16,6 +16,21 @@
   ],
   "updates": [
     {
+      "version": "1.0.295",
+      "build": 295,
+      "date": "2026-12-17",
+      "commit": "ad26b07",
+      "pr": 190,
+      "title": "A Maps tab",
+      "tags": [
+        "dashboard"
+      ],
+      "items": [
+        "New Maps tile for everyone: a grid of the campaign's maps, each opening full size with a zoom button.",
+        "The DM can add maps (PNG, JPG, WebP or SVG), edit their titles and captions, hide them from players, or delete them, all from the Maps page. Hidden maps never reach players' screens."
+      ]
+    },
+    {
       "version": "1.0.293",
       "build": 293,
       "date": "2026-12-16",

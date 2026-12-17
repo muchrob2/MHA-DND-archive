@@ -1,0 +1,192 @@
+/* ============================================================
+   pages/maps.css — the Maps tab: a grid of map cards, a full-size
+   viewer, and the DM's add/edit form.
+
+   maps.js toggles the `hidden` attribute on the viewer, the form,
+   the DM bar and the file row. Several of those are flex boxes,
+   and display:flex beats the UA's [hidden] rule, so the last rule
+   below puts it back.
+   ============================================================ */
+
+#maps-page { max-width: 1100px; margin: 0 auto; padding: 22px 20px 80px; }
+
+/* ── DM bar ── */
+.maps-dm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.maps-dm-note { margin: 0; font-size: var(--fs-xs); color: var(--text-muted); }
+
+.maps-status { min-height: 1.2em; margin-bottom: 10px; font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ── buttons ── */
+.maps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.maps-btn:hover { background: var(--surface3); }
+.maps-btn:disabled { opacity: .6; cursor: progress; }
+.maps-btn--primary { color: var(--text-on-accent); background: var(--accent); border-color: var(--accent); }
+.maps-btn--primary:hover { background: var(--accent-text); border-color: var(--accent-text); }
+.maps-btn--small { padding: 4px 10px; font-size: var(--fs-xs); }
+.maps-btn--danger { color: var(--red-text); }
+.maps-btn--danger:hover { background: var(--red-light); border-color: var(--red); }
+
+/* ── grid ── */
+.maps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.map-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur);
+}
+.map-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hard-lift); border-color: var(--border-strong); }
+.map-card.is-hidden { border-style: dashed; }
+
+.map-card-open { display: block; width: 100%; padding: 0; text-align: left; }
+.map-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface2);
+}
+.map-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.map-card-body { padding: 12px 14px 4px; }
+.map-card-title {
+  margin: 0 0 4px;
+  font-size: var(--fs-lg);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.map-card-caption { margin: 0 0 8px; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-muted); }
+.map-hidden-badge {
+  margin-left: 6px;
+  padding: 1px 8px;
+  vertical-align: middle;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--amber-text);
+  background: var(--amber-light);
+  border-radius: 999px;
+}
+.map-card-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 14px; }
+
+.maps-empty {
+  grid-column: 1 / -1;
+  padding: 48px 20px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+.maps-empty-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 10px;
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── full-size viewer (also the form's backdrop) ── */
+.map-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  flex-direction: column;
+  background: rgba(5, 6, 10, .92);
+}
+.map-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.map-viewer-title { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-lg); line-height: 1.25; overflow-wrap: break-word; }
+.map-viewer-scroll {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 16px;
+}
+.map-viewer-img { max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }
+.map-viewer-scroll.is-zoomed { display: block; }
+.map-viewer-scroll.is-zoomed .map-viewer-img { max-width: none; max-height: none; width: 220%; }
+.map-viewer-caption {
+  margin: 0;
+  padding: 10px 16px 14px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.map-viewer-caption:empty { display: none; }
+
+/* ── DM form ── */
+.map-form-card {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  overflow: auto;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+.map-form-card .map-viewer-title { margin-bottom: 14px; }
+.maps-label { display: block; margin: 12px 0 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+.maps-input {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: var(--fs-sm);
+  background: var(--surface2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.maps-input:focus { outline: none; border-color: var(--accent); }
+.maps-textarea { min-height: 70px; resize: vertical; }
+.maps-check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: var(--fs-sm); }
+.maps-error { min-height: 1.2em; margin: 10px 0 0; font-size: var(--fs-xs); color: var(--red-text); }
+.map-form-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+/* display:flex above would otherwise beat the UA's [hidden] rule */
+.map-viewer[hidden], .maps-dm-bar[hidden], #map-form-file-row[hidden] { display: none; }

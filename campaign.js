@@ -48,6 +48,7 @@ const LEGACY_CAMPAIGN = Object.freeze({
 const CAMPAIGN_TOOLS = [
   { key: 'table',      name: 'At the Table',  dm: false },
   { key: 'board',      name: 'Battle Board',  dm: false },
+  { key: 'maps',       name: 'Maps',          dm: false },
   { key: 'lab',        name: 'The Lab',       dm: false },
   { key: 'roster',     name: 'Class roster',  dm: false },
   { key: 'heropad',    name: 'Heropad',       dm: false },

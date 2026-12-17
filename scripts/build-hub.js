@@ -42,6 +42,7 @@ const I = {
   file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/>',
   spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18 17l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.2 8.8 13.4 13.4 8.8 15.2l1.8-4.6z"/>',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
 };
 
 const icon = (name) =>
@@ -62,6 +63,8 @@ const GROUPS = [
         more: 'The order, everyone’s conditions, and whether you are next.' },
       { href: 'CLASS-1A/board.html', tool: 'board', icon: 'grid', accent: 'purple', name: 'Battle Board',
         blurb: 'Where everyone is standing' },
+      { href: 'maps.html', tool: 'maps', icon: 'pin', accent: 'green', name: 'Maps',
+        blurb: 'Where you are, and where next' },
       { href: 'lab.html', tool: 'lab', icon: 'flask', accent: 'teal', name: 'The Lab',
         blurb: 'Build, craft, look up' },
     ] },

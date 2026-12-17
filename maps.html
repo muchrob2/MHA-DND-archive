@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Maps of the places your campaign visits, for everyone at the table.">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Maps</title>
+<link rel="preload" href="css/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/auth-widget.css">
+<link rel="stylesheet" href="css/pages/maps.css">
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script defer src="campaign.js"></script>
+<script defer src="auth.js"></script>
+</head>
+<body>
+
+<!-- A player page: everyone at the table can open it. The DM adds, edits and
+     hides maps here too; those controls appear only for a DM session signed in
+     as an admin, and firestore.rules makes the map documents admin-only to
+     write. Hidden maps live in their own document that a player session never
+     fetches (see maps.js). -->
+<nav id="topnav">
+  <a id="back-btn" href="index.html">← Dashboard</a>
+  <span class="nav-title">Maps</span>
+  <div class="nav-right"></div>
+</nav>
+
+<div id="maps-page">
+  <div class="page-heading">Maps</div>
+  <div class="page-sub">Where you are, and where you might be going. Tap a map to open it full size.</div>
+
+  <div id="maps-dm-bar" class="maps-dm-bar" hidden>
+    <button type="button" id="maps-add-btn" class="maps-btn maps-btn--primary" onclick="openMapForm()">+ Add map</button>
+    <span class="maps-dm-note">Only you can add, edit or hide maps. Hidden maps never reach players' screens.</span>
+  </div>
+
+  <div id="maps-status" class="maps-status" role="status" aria-live="polite">Loading maps…</div>
+  <div id="maps-grid" class="maps-grid"></div>
+</div>
+
+<!-- Full-size viewer -->
+<div id="map-viewer" class="map-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="map-viewer-title">
+  <div class="map-viewer-bar">
+    <h2 id="map-viewer-title" class="map-viewer-title"></h2>
+    <button type="button" class="maps-btn" id="map-zoom-btn" onclick="toggleMapZoom()">Zoom in</button>
+    <button type="button" class="maps-btn" onclick="closeMapViewer()" aria-label="Close map">Close</button>
+  </div>
+  <div id="map-viewer-scroll" class="map-viewer-scroll">
+    <img id="map-viewer-img" class="map-viewer-img" alt="">
+  </div>
+  <p id="map-viewer-caption" class="map-viewer-caption"></p>
+</div>
+
+<!-- DM form: add or edit a map -->
+<div id="map-form" class="map-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="map-form-title">
+  <div class="map-form-card">
+    <h2 id="map-form-title" class="map-viewer-title">Add map</h2>
+    <label class="maps-label" for="map-form-name">Title</label>
+    <input id="map-form-name" class="maps-input" type="text" maxlength="80" placeholder="e.g. Kahia Island">
+    <label class="maps-label" for="map-form-caption">Caption</label>
+    <textarea id="map-form-caption" class="maps-input maps-textarea" maxlength="400" placeholder="A line or two players will see under the map."></textarea>
+    <div id="map-form-file-row">
+      <label class="maps-label" for="map-form-file">Image (PNG, JPG, WebP or SVG)</label>
+      <input id="map-form-file" class="maps-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+      <p class="maps-dm-note">Large images are shrunk to fit; SVG maps stay sharp at any zoom.</p>
+    </div>
+    <label class="maps-check"><input id="map-form-hidden" type="checkbox"> Hidden from players</label>
+    <p id="map-form-error" class="maps-error" role="alert"></p>
+    <div class="map-form-actions">
+      <button type="button" class="maps-btn maps-btn--primary" id="map-form-save" onclick="saveMapForm()">Save</button>
+      <button type="button" class="maps-btn" onclick="closeMapForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="maps.js"></script>
+</body>
+</html>

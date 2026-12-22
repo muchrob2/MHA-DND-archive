@@ -16,6 +16,21 @@
   ],
   "updates": [
     {
+      "version": "1.0.297",
+      "build": 297,
+      "date": "2026-12-22",
+      "commit": "4b47fea",
+      "pr": 191,
+      "title": "Chapter counts stay put",
+      "tags": [
+        "reader",
+        "fix"
+      ],
+      "items": [
+        "The Story library was showing \"0 chapters\" on modules you hadn't opened, because saving any module quietly reset the others' counts. Counts now survive saves, and the ones already wiped will be restored."
+      ]
+    },
+    {
       "version": "1.0.295",
       "build": 295,
       "date": "2026-12-17",

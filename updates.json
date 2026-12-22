@@ -16,6 +16,20 @@
   ],
   "updates": [
     {
+      "version": "1.0.301",
+      "build": 301,
+      "date": "2026-12-22",
+      "commit": "abda6ed",
+      "pr": 193,
+      "title": "No more giant first letters",
+      "tags": [
+        "reader"
+      ],
+      "items": [
+        "Entries in a story's Adventure Background no longer start with an oversized first letter."
+      ]
+    },
+    {
       "version": "1.0.299",
       "build": 299,
       "date": "2026-12-22",

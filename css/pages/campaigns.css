@@ -3,8 +3,7 @@
    adventure-module reader.
 
    campaigns.js contracts: .module gains .editing to reveal
-   .edit-only controls (:447, :390), and .dropcap is added to
-   the first prose block of a chapter (:513).
+   .edit-only controls (:447, :390).
    ============================================================ */
 
 #main { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
@@ -373,16 +372,6 @@ body.reading #main { max-width: 1240px; }
   color: var(--mod-heading);
 }
 .lead-sep { margin: 0 .15em 0 .1em; color: var(--mod-rule); }
-
-/* illuminated drop cap */
-.dropcap p:first-of-type::first-letter {
-  float: left;
-  padding: 6px 8px 0 0;
-  font-size: 58px;
-  line-height: .78;
-  font-weight: 700;
-  color: var(--mod-heading);
-}
 
 .chapter-block {
   margin-top: 42px;

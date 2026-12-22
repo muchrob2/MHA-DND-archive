@@ -981,9 +981,9 @@ function renderCampaignView() {
   html += `<div class="module${editingClass}">`;
   html += renderBanner(c);
   html += renderToc(c);
-  html += renderProseSection(c, 'background', 'Adventure Background', true);
+  html += renderProseSection(c, 'background', 'Adventure Background');
   html += renderChapters(c);
-  html += renderProseSection(c, 'appendix', 'Appendix — Running Notes', false);
+  html += renderProseSection(c, 'appendix', 'Appendix — Running Notes');
   html += renderLinksSection(c);
   html += `</div>`;
   html += renderRail(c);
@@ -1294,11 +1294,11 @@ function renderToc(c) {
   return html;
 }
 
-function renderProseSection(c, key, title, dropcap) {
+function renderProseSection(c, key, title) {
   const items = c[key] || [];
   if (!items.length && !editMode) return '';
   let html = `<h2 class="module-h2" id="toc-${key}">${escHtml(title)}</h2>`;
-  html += `<div class="prose${dropcap?' dropcap':''}">`;
+  html += `<div class="prose">`;
   items.forEach((item, i) => {
     if (openEditId === `${key}:${item.id}`) {
       html += proseEditFormHtml(c.id, key, item);

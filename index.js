@@ -64,6 +64,10 @@
     dmLoadsStarted = true;
     markUnreadUpdates();
     loadLastSession();
+    // The "Updated 2h ago" line comes from GitHub's latest-commit API, and
+    // that response carries the commit message — a patch note by another
+    // name — so it is fetched on the DM's device only, like the changelog.
+    refreshLastUpdated();
   }
 
   /* ── Campaigns ───────────────────────────────────────────────
@@ -239,6 +243,8 @@
     const where = c.setting || c.name;
     if (role === 'player') {
       document.getElementById('dm-only').style.display = 'none';
+      // drawn for a DM earlier in this tab, so hide it again for a player
+      document.getElementById('last-updated').classList.add('hidden');
       document.getElementById('header-label').textContent = c.setting ? `${c.setting} — ${c.party}` : c.party;
     } else {
       document.getElementById('dm-only').style.display = '';
@@ -381,7 +387,6 @@
       // else: leave the indicator hidden rather than show something wrong
     }
   }
-  refreshLastUpdated();
 
   // ── Build version badge ──
   // version.json is rewritten by the Pages workflow on every deploy (see

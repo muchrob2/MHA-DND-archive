@@ -264,6 +264,17 @@ const updates = doc.updates || [];
     'the badge is a link straight into the notes');
   check('and the unread count is not even fetched on a player device',
     /if \(!isDmView\(\)\) return;/.test(idx));
+
+  // The "Updated 2h ago" line reads GitHub's latest commit, and that response
+  // includes the commit message — the notes in another form. It used to run
+  // for everyone on load.
+  const dmLoads = (idx.match(/function startDmOnlyLoads\(\) \{[\s\S]*?\n  \}/) || [''])[0];
+  check('the latest-commit fetch (which carries the commit message) only runs for the DM',
+    /refreshLastUpdated\(\);/.test(dmLoads)
+      && (idx.match(/refreshLastUpdated\(\);/g) || []).length === 1,
+    'it must be called from startDmOnlyLoads and nowhere else');
+  check('and switching to a player hides a line already drawn for the DM',
+    /role === 'player'\) \{[\s\S]{0,200}last-updated'\)\.classList\.add\('hidden'\)/.test(idx));
 }
 
 /* ── 5. the unread dot, and marking them read ── */

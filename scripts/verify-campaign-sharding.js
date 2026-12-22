@@ -104,7 +104,22 @@ for (const [name, src] of Object.entries(files)) {
   if (name === 'campaigns.js') continue;
   ok(/chapterCount\s*=\s*\(c\.chapters \|\| \[\]\)\.length/.test(src), name + ' derives chapterCount from the chapters it is dropping');
 }
-ok(/out\.chapterCount = \(c\.chapters \|\| \[\]\)\.length/.test(files['campaigns.js']), 'campaigns.js derives chapterCount too');
+// campaigns.js is different: it also saves STUBS (campaigns this client has
+// not opened), which have no chapters to count. Counting them anyway wrote 0
+// over every unopened campaign on every save, so run its real manifestEntry
+// against both shapes rather than matching its text.
+{
+  const m = files['campaigns.js'].match(/function manifestEntry\(c\) \{[\s\S]*?\n\}/);
+  ok(!!m, 'campaigns.js has a manifestEntry to test');
+  if (m) {
+    const live = new Function('CONTENT_KEYS', m[0] + '\nreturn manifestEntry;')(CONTENT_KEYS);
+    ok(live({ id: 'a', chapters: [{}, {}, {}] }).chapterCount === 3, 'campaigns.js counts a loaded campaign\'s chapters');
+    ok(live({ id: 'b', _stub: true, chapterCount: 9 }).chapterCount === 9, 'campaigns.js keeps an unopened campaign\'s chapter count instead of writing 0');
+    ok(!('_stub' in live({ id: 'c', _stub: true, chapterCount: 2 })), 'campaigns.js never writes the stub flag to the manifest');
+  }
+  ok(/if \(Array\.isArray\(next\.chapters\)\) delete next\.chapterCount/.test(files['campaigns.js']),
+    'a remote manifest update only drops chapterCount from campaigns that have their chapters loaded');
+}
 
 /* ── 2 & 3. The real data fits, and round-trips ──────────────────────────── */
 console.log('\n>>> every campaign fits in its own document');

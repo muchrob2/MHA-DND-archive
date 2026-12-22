@@ -326,7 +326,11 @@ function manifestEntry(c) {
     if (CONTENT_KEYS.includes(k) || k === '_stub') continue;
     out[k] = v;
   }
-  out.chapterCount = (c.chapters || []).length;
+  // A loaded campaign counts its chapters. A stub — a campaign this client
+  // has not opened — has none to count, and keeps the count it arrived with;
+  // counting a stub's missing chapters wrote 0 for every unopened campaign
+  // on every save.
+  out.chapterCount = Array.isArray(c.chapters) ? c.chapters.length : (c.chapterCount || 0);
   return out;
 }
 function shardDoc(c) {
@@ -513,7 +517,9 @@ function applyRemoteCampaigns(data) {
     const have = byId.get(entry.id);
     if (!have) return { ...entry, _stub: true };
     const next = { ...have, ...entry };
-    delete next.chapterCount;
+    // Loaded campaigns derive the count from their chapters; a stub has only
+    // the manifest's count, so it keeps it.
+    if (Array.isArray(next.chapters)) delete next.chapterCount;
     if (hydrated.has(entry.id)) delete next._stub;
     return next;
   });

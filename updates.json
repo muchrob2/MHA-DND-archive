@@ -16,6 +16,21 @@
   ],
   "updates": [
     {
+      "version": "1.0.299",
+      "build": 299,
+      "date": "2026-12-22",
+      "commit": "c306322",
+      "pr": 192,
+      "title": "The update line is DM-only",
+      "tags": [
+        "dashboard",
+        "fix"
+      ],
+      "items": [
+        "The \"Updated …\" line in the dashboard header now only appears for the DM. Building it downloaded the latest change description onto every player's device, which could name things players shouldn't see yet."
+      ]
+    },
+    {
       "version": "1.0.297",
       "build": 297,
       "date": "2026-12-22",
